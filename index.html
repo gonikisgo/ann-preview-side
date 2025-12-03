@@ -20,7 +20,7 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+            background: linear-gradient(135deg, #083018 0%, #0b6b3a 50%, #2fbf91 100%);
             color: white;
             text-align: center;
             padding: 3rem 1rem;
@@ -107,7 +107,7 @@
         }
 
         input:checked + .slider {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0b6b3a 0%, #2fbf91 100%);
         }
 
         input:checked + .slider:before {
@@ -126,7 +126,7 @@
         }
 
         .search-input:focus {
-            border-color: #667eea;
+            border-color: #0b6b3a;
         }
 
         .class-grid {
@@ -152,7 +152,7 @@
         }
 
         .class-header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #083018 0%, #0b6b3a 100%);
             color: white;
             padding: 1.5rem;
             display: flex;
@@ -178,7 +178,7 @@
         }
 
         .load-more-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0b6b3a 0%, #2fbf91 100%);
             color: white;
             border: none;
             padding: 8px 16px;
@@ -210,6 +210,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             transition: filter 0.2s ease;
         }
 
@@ -266,6 +267,23 @@
             border-radius: 8px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.6);
             cursor: zoom-out;
+        }
+
+        /* BBox overlay layer */
+        .bbox-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .bbox-rect {
+            position: absolute;
+            border: 2px solid rgba(255, 80, 80, 0.95);
+            box-sizing: border-box;
+            background: rgba(255, 80, 80, 0.08);
         }
 
         .modal-caption {
@@ -326,6 +344,12 @@
                 <span class="slider"></span>
             </label>
             <span id="modeOpposite" class="mode-label" style="opacity:0.8">Multiple</span>
+            <div style="width:18px"></div>
+            <label class="switch">
+                <input type="checkbox" id="bboxToggle" aria-label="Toggle bbox overlay on images">
+                <span class="slider"></span>
+            </label>
+            <label id="bboxLabel" class="mode-label">BBoxes (Beta Feature)</label>
         </div>
 
         <div id="classGrid" class="class-grid">
@@ -337,7 +361,10 @@
     <div id="imageModal" class="modal">
         <span class="close">&times;</span>
         <div class="modal-content">
-            <img id="modalImage" src="" alt="Preview">
+            <div style="position:relative; display:inline-block;">
+                <img id="modalImage" src="" alt="Preview">
+                <div id="modalBboxLayer" class="bbox-layer" data-bboxes="[]"></div>
+            </div>
             <div id="modalCaption" class="modal-caption" aria-live="polite"></div>
         </div>
     </div>
@@ -346,6 +373,7 @@
         let allClasses = [];
         let filteredClasses = [];
         let mode = 'single'; // 'single' or 'multiple'
+        let showBboxes = false;
 
         // Load and display classes
         async function loadClasses() {
@@ -383,9 +411,10 @@
                     </div>
                     <div class="images-container">
                         <div class="images-grid" id="images-grid-${index}">
-                            ${classItem.images.slice(0, 5).map(imagePath => `
-                                <div class="image-item" onclick="openModal('${imagePath}')">
-                                    <img src="${imagePath}" alt="${classItem.class_name}" loading="lazy">
+                            ${classItem.images.slice(0, 5).map(imgObj => `
+                                <div class="image-item" onclick='openModal("${imgObj.image}", ${JSON.stringify(imgObj.bboxes||[])})'>
+                                    <img src="${imgObj.image}" alt="${classItem.class_name}" loading="lazy">
+                                    <div class="bbox-layer" data-bboxes='${JSON.stringify(imgObj.bboxes||[])}'></div>
                                 </div>
                             `).join('')}
                         </div>
@@ -397,6 +426,9 @@
                     </div>
                 </div>
             `).join('');
+
+            // After rendering, initialize image bbox overlays
+            initializeImageItems();
         }
 
         // Load more images for a specific class
@@ -407,15 +439,17 @@
             if (!originalClass || !imagesGrid) return;
             // If currently showing only 5 (initial state), expand to all
             if (imagesGrid.children.length <= 5) {
-                imagesGrid.innerHTML = originalClass.images.map(imagePath => `
-                    <div class="image-item" onclick="openModal('${imagePath}')">
-                        <img src="${imagePath}" alt="${originalClass.class_name}" loading="lazy">
+                imagesGrid.innerHTML = originalClass.images.map(imgObj => `
+                    <div class="image-item" onclick='openModal("${imgObj.image}", ${JSON.stringify(imgObj.bboxes||[])})'>
+                        <img src="${imgObj.image}" alt="${originalClass.class_name}" loading="lazy">
+                        <div class="bbox-layer" data-bboxes='${JSON.stringify(imgObj.bboxes||[])}'></div>
                     </div>
                 `).join('');
                 if (loadMoreBtn) {
                     loadMoreBtn.textContent = 'Show Less';
                     loadMoreBtn.onclick = () => loadLessImages(classIndex, classLabel);
                 }
+                initializeImageItems();
             }
         }
 
@@ -425,11 +459,13 @@
             const imagesGrid = document.getElementById(`images-grid-${classIndex}`);
             const loadMoreBtn = imagesGrid ? imagesGrid.nextElementSibling : null;
             if (!originalClass || !imagesGrid) return;
-            imagesGrid.innerHTML = originalClass.images.slice(0, 5).map(imagePath => `
-                <div class="image-item" onclick="openModal('${imagePath}')">
-                    <img src="${imagePath}" alt="${originalClass.class_name}" loading="lazy">
+            imagesGrid.innerHTML = originalClass.images.slice(0, 5).map(imgObj => `
+                <div class="image-item" onclick='openModal("${imgObj.image}", ${JSON.stringify(imgObj.bboxes||[])})'>
+                    <img src="${imgObj.image}" alt="${originalClass.class_name}" loading="lazy">
+                    <div class="bbox-layer" data-bboxes='${JSON.stringify(imgObj.bboxes||[])}'></div>
                 </div>
             `).join('');
+            initializeImageItems();
             if (loadMoreBtn) {
                 loadMoreBtn.textContent = `Load More (${Math.max(originalClass.images.length - 5, 0)} more)`;
                 loadMoreBtn.onclick = () => loadMoreImages(classIndex, classLabel);
@@ -451,14 +487,20 @@
         }
 
         // Modal functionality
-        function openModal(imagePath) {
+        function openModal(imagePath, bboxes) {
             const modal = document.getElementById('imageModal');
             const modalImg = document.getElementById('modalImage');
+            const modalLayer = document.getElementById('modalBboxLayer');
             const caption = document.getElementById('modalCaption');
             modal.style.display = 'block';
             modalImg.src = imagePath;
+            modalLayer.dataset.bboxes = JSON.stringify(bboxes || []);
             const filename = (imagePath || '').toString().split('/').pop().split('?')[0].split('#')[0];
             caption.textContent = filename || '';
+            // draw after image loads
+            modalImg.onload = function() {
+                drawBboxesOnModal();
+            }
         }
 
         // Close modal
@@ -503,6 +545,12 @@
             loadClasses();
         });
 
+        // BBox toggle wiring
+        document.getElementById('bboxToggle').addEventListener('change', function(e) {
+            showBboxes = !!e.target.checked;
+            updateAllBboxesVisibility();
+        });
+
         // Load classes when page loads
         document.addEventListener('DOMContentLoaded', function() {
             // Ensure labels and visual state are correct on initial load
@@ -521,8 +569,107 @@
                 left.classList.remove('active');
                 right.classList.add('active');
             }
+            // initialize bbox toggle
+            const bboxToggle = document.getElementById('bboxToggle');
+            bboxToggle.checked = showBboxes;
+            bboxToggle.dispatchEvent(new Event('change'));
             loadClasses();
         });
+
+        // Initialize image items: attach load handlers and draw boxes if enabled
+        function initializeImageItems() {
+            const items = document.querySelectorAll('.image-item');
+            items.forEach(item => {
+                const img = item.querySelector('img');
+                const layer = item.querySelector('.bbox-layer');
+                if (!img || !layer) return;
+                const bboxes = layer.dataset.bboxes ? JSON.parse(layer.dataset.bboxes) : [];
+                // clear any existing rects
+                layer.innerHTML = '';
+
+                function draw() {
+                    layer.innerHTML = '';
+                    if (!showBboxes || !bboxes || bboxes.length === 0) return;
+                    const nw = img.naturalWidth || img.width;
+                    const nh = img.naturalHeight || img.height;
+                    if (!nw || !nh) return;
+                    const containerW = item.clientWidth;
+                    const containerH = item.clientHeight;
+                    const dispW = img.clientWidth;
+                    const dispH = img.clientHeight;
+                    // object-fit: cover -> image fills container, possibly cropped. Use uniform scale.
+                    const scale = Math.max(dispW / nw, dispH / nh);
+                    const displayedWidth = nw * scale;
+                    const displayedHeight = nh * scale;
+                    const offsetX = (containerW - displayedWidth) / 2;
+                    const offsetY = (containerH - displayedHeight) / 2;
+                    bboxes.forEach(b => {
+                        const [x1, y1, x2, y2] = b;
+                        const left = x1 * scale + offsetX;
+                        const top = y1 * scale + offsetY;
+                        const width = Math.max(0, (x2 - x1) * scale);
+                        const height = Math.max(0, (y2 - y1) * scale);
+                        const box = document.createElement('div');
+                        box.className = 'bbox-rect';
+                        box.style.left = left + 'px';
+                        box.style.top = top + 'px';
+                        box.style.width = width + 'px';
+                        box.style.height = height + 'px';
+                        layer.appendChild(box);
+                    });
+                }
+
+                if (img.complete) draw();
+                else img.onload = draw;
+                // redraw on window resize to keep overlay aligned
+                window.addEventListener('resize', draw);
+            });
+        }
+
+        // Draw bboxes in the modal
+        function drawBboxesOnModal() {
+            const modalImg = document.getElementById('modalImage');
+            const layer = document.getElementById('modalBboxLayer');
+            layer.innerHTML = '';
+            if (!showBboxes) return;
+            const bboxes = layer.dataset.bboxes ? JSON.parse(layer.dataset.bboxes) : [];
+            if (!bboxes || bboxes.length === 0) return;
+            const nw = modalImg.naturalWidth || modalImg.width;
+            const nh = modalImg.naturalHeight || modalImg.height;
+            if (!nw || !nh) return;
+            const dispW = modalImg.clientWidth;
+            const dispH = modalImg.clientHeight;
+            // Container is same size as modalImage's rendered box; because object-fit: contain, center offsets possible
+            const wrapper = modalImg.parentElement; // the relative wrapper
+            const offsetX = (wrapper.clientWidth - dispW) / 2;
+            const offsetY = (wrapper.clientHeight - dispH) / 2;
+            const scaleX = dispW / nw;
+            const scaleY = dispH / nh;
+            bboxes.forEach(b => {
+                const [x1, y1, x2, y2] = b;
+                const left = x1 * scaleX + offsetX;
+                const top = y1 * scaleY + offsetY;
+                const width = Math.max(0, (x2 - x1) * scaleX);
+                const height = Math.max(0, (y2 - y1) * scaleY);
+                const box = document.createElement('div');
+                box.className = 'bbox-rect';
+                box.style.left = left + 'px';
+                box.style.top = top + 'px';
+                box.style.width = width + 'px';
+                box.style.height = height + 'px';
+                layer.appendChild(box);
+            });
+        }
+
+        function updateAllBboxesVisibility() {
+            // thumbnails
+            initializeImageItems();
+            // modal if open
+            const modal = document.getElementById('imageModal');
+            if (modal.style.display === 'block') {
+                drawBboxesOnModal();
+            }
+        }
     </script>
 </body>
 </html>

@@ -30,7 +30,7 @@ class ImageAnnotation:
     image_name: str
     original_class: int
     reannotated_labels: Set[int] = field(default_factory=set)
-    bboxes: Dict[int, List[Tuple[float, float, float, float]]] = field(default_factory=dict)
+    bboxes: Dict[int, List[Tuple[int, int, int, int]]] = field(default_factory=dict)
     annotator: str = ""
     file_path: Path = None
 
@@ -119,14 +119,14 @@ class AccuracyCalculator:
 
                     # Extract reannotated labels and group bboxes by label
                     reannotated_labels = set()
-                    bboxes_by_label: Dict[int, List[Tuple[float, float, float, float]]] = defaultdict(list)
+                    bboxes_by_label: Dict[int, List[Tuple[int, int, int, int]]] = defaultdict(list)
                     if "annotation_data" in data and "bboxes" in data["annotation_data"]:
                         for bbox_json in data["annotation_data"]["bboxes"]:
                             coords = bbox_json.get("coordinates", [])
-                            # Ensure we have four coordinates; cast to float
+                            # Ensure we have four coordinates; cast to int
                             if isinstance(coords, (list, tuple)) and len(coords) == 4:
-                                coords_tuple = (float(coords[0]), float(coords[1]),
-                                                float(coords[2]), float(coords[3]))
+                                coords_tuple = (int(coords[0]), int(coords[1]),
+                                                int(coords[2]), int(coords[3]))
                             else:
                                 # Skip malformed bbox
                                 continue
@@ -349,8 +349,10 @@ class AccuracyCalculator:
         annotations = self.load_annotations()
         groups = self.categorize_images(annotations)
 
-        classes_single: Dict[int, List[str]] = defaultdict(list)
-        classes_multiple: Dict[int, List[str]] = defaultdict(list)
+        # Now store image entries as dicts with their bboxes for each class.
+        # Each entry is: {"image_name": str, "bboxes": List[Tuple[int, int, int, int]]}
+        classes_single: Dict[int, List[dict]] = defaultdict(list)
+        classes_multiple: Dict[int, List[dict]] = defaultdict(list)
 
         # Build mappings
         for ann in annotations:
@@ -358,44 +360,109 @@ class AccuracyCalculator:
             # valid labels (ignore -1)
             labels = {l for l in ann.reannotated_labels if l != -1}
 
-            # N group or no valid labels -> assign to artificial -1 class
+            # N group or no valid labels -> assign to artificial -1 class (no bboxes)
             if ann in groups.get("N", []) or len(labels) == 0:
-                classes_multiple[-1].append(img)
+                classes_multiple[-1].append({"image_name": img, "bboxes": []})
                 continue
 
-            # Single-label images go into classes_single
+            # Single-label images go into classes_single (store bboxes for that class)
             if len(labels) == 1:
                 cls = next(iter(labels))
-                classes_single[cls].append(img)
+                bboxes_for_cls = ann.bboxes.get(cls, [])
+                classes_single[cls].append({"image_name": img, "bboxes": bboxes_for_cls})
 
             # For multiple mapping include any valid label (covers S and M)
             for cls in labels:
-                classes_multiple[cls].append(img)
+                bboxes_for_cls = ann.bboxes.get(cls, [])
+                classes_multiple[cls].append({"image_name": img, "bboxes": bboxes_for_cls})
 
         # Deduplicate and sort image lists, and convert keys to strings
         # Keys are emitted in numeric-sorted order for stable output
-        def _prepare(d: Dict[int, List[str]]) -> Dict[str, List[str]]:
-            prepared: List[Dict[str, List[str]]] = []
+        def _prepare(d: Dict[int, List[dict]]) -> Dict[str, List[dict]]:
+            prepared: List[Dict[str, Union[str, List[dict]]]] = []
             for k in sorted(d.keys()):
-                # remove duplicates and sort image names
-                imgs = sorted(set(d[k]))
-                img_paths = [f"{PUBLIC_URL}/{self.class_dict.get_class_1k_r(self.class_dict.get_val_img_class(img))}/{img}" for img in list(imgs)]
+                # d[k] is a list of dicts: {"image_name": ..., "bboxes": [...]}
+                # Deduplicate by image_name and merge bboxes for stability
+                merged: Dict[str, List[Tuple[int, int, int, int]]] = {}
+                for entry in d[k]:
+                    name = entry.get("image_name")
+                    bboxes = entry.get("bboxes", []) or []
+                    if name not in merged:
+                        merged[name] = []
+                    # extend with bboxes (convert to lists if tuples)
+                    for bb in bboxes:
+                        merged[name].append([int(bb[0]), int(bb[1]), int(bb[2]), int(bb[3])])
+
+                # sort image names for stable output
+                imgs_sorted = sorted(merged.keys())
+
+                img_paths: List[dict] = []
+                for img in imgs_sorted:
+                    url = f"{PUBLIC_URL}/{self.class_dict.get_class_1k_r(self.class_dict.get_val_img_class(img))}/{img}"
+                    img_paths.append({"image": url, "bboxes": merged[img]})
+
                 cls_name = self.class_dict.get_class_name(k) if k != -1 else "no_valid_label"
-                
-                record = {}
-                record["label"] = str(k)
-                record["class_name"] = cls_name
-                record["images"] = img_paths
+
+                record = {
+                    "label": str(k),
+                    "class_name": cls_name,
+                    "images": img_paths,
+                }
                 prepared.append(record)
             return prepared
 
-        single_json = _prepare(classes_single)
-        multiple_json = _prepare(classes_multiple)
+
+        def _merge_across_equal_groups(mapping: Dict[int, List[dict]]) -> Dict[int, List[dict]]:
+            merged: Dict[int, List[dict]] = {}
+
+            # Build connected equal-class groups using the class lookup
+            equal_groups: List[Set[int]] = []
+            if self.class_lookup is not None:
+                equal_groups = self.class_lookup.get_equal_groups()
+
+            # For each group, combine entries from all member classes
+            for group in equal_groups:
+                combined_by_name: Dict[str, List[Tuple[int, int, int, int]]] = {}
+                for member in group:
+                    for entry in mapping.get(member, []):
+                        name = entry.get("image_name")
+                        bboxes = entry.get("bboxes", []) or []
+                        if name not in combined_by_name:
+                            combined_by_name[name] = []
+                        for bb in bboxes:
+                            combined_by_name[name].append(tuple(bb))
+
+                # Convert combined_by_name back into list of dicts
+                combined_list: List[dict] = []
+                for name, bboxes in combined_by_name.items():
+                    # Normalize bboxes to list of 4-ints
+                    normalized = [[int(bb[0]), int(bb[1]), int(bb[2]), int(bb[3])] for bb in bboxes]
+                    combined_list.append({"image_name": name, "bboxes": normalized})
+
+                # Assign the same combined list to all members of the group
+                for member in group:
+                    merged[member] = list(combined_list)
+
+            # For classes not part of any equal group, copy as-is
+            all_grouped = set().union(*equal_groups) if equal_groups else set()
+            for k, v in mapping.items():
+                if k not in all_grouped:
+                    merged[k] = list(v)
+
+            return merged
+
+        # Apply merging for both single and multiple mappings
+        classes_single_merged = _merge_across_equal_groups(classes_single)
+        classes_multiple_merged = _merge_across_equal_groups(classes_multiple)
+
+        single_json = _prepare(classes_single_merged)
+        multiple_json = _prepare(classes_multiple_merged)
         print(f"Length of single_json: {len(single_json)}, Length of multiple_json: {len(multiple_json)}")
         num_single_images = sum(len(rec["images"]) for rec in single_json)
         unique_multiple_images = set()
         for rec in multiple_json:
-            unique_multiple_images.update(rec["images"])
+            for img_rec in rec["images"]:
+                unique_multiple_images.add(img_rec["image"])
         num_multiple_images = sum(len(rec["images"]) for rec in multiple_json)
         print(f"Number of images in single_json: {num_single_images}, in multiple_json: {num_multiple_images}")
         print(f"Number of unique images in multiple_json: {len(unique_multiple_images)}")

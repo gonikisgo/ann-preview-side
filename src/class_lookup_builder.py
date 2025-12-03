@@ -184,3 +184,44 @@ class ClassLookupBuilder:
             Annotator name if override exists, None otherwise
         """
         return self.image_overrides.get(image_name)
+
+    def get_equal_groups(self) -> List[Set[int]]:
+        """
+        Build connected groups of equal classes from the internal lookup.
+
+        Returns:
+            List of sets, each set is a connected equal-class group (includes all members).
+        """
+        groups: List[Set[int]] = []
+
+        if not self.equal_class_lookup:
+            return groups
+
+        # Consider all nodes that appear either as keys or as neighbors
+        all_nodes: Set[int] = set(self.equal_class_lookup.keys())
+        for neighbors in self.equal_class_lookup.values():
+            all_nodes.update(neighbors)
+
+        visited: Set[int] = set()
+
+        for node in all_nodes:
+            if node in visited:
+                continue
+
+            stack = [node]
+            component: Set[int] = set()
+            while stack:
+                cur = stack.pop()
+                if cur in component:
+                    continue
+                component.add(cur)
+                visited.add(cur)
+                neighbors = self.equal_class_lookup.get(cur, set())
+                for nb in neighbors:
+                    if nb not in component:
+                        stack.append(nb)
+
+            if component:
+                groups.append(component)
+
+        return groups
