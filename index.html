@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.ico">
+    <title>ImageNet Reannotation Class Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .toggle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .mode-label {
+            font-weight: 600;
+            opacity: 0.7;
+            transition: opacity 0.15s ease, color 0.15s ease;
+        }
+
+        .mode-label.active {
+            opacity: 1;
+            color: #111;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 56px;
+            height: 30px;
+        }
+
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .2s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .2s;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #667eea;
+        }
+
+        .class-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .class-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .class-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .class-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .class-label {
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .images-container {
+            padding: 1.5rem;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .load-more-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .load-more-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .image-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .image-item:hover {
+            transform: scale(1.05);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.2s ease;
+        }
+
+        .image-item:hover img {
+            filter: brightness(1.1);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 98vw;
+            max-height: 98vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-content img {
+            /* Force the image to fill most of the viewport even if source is small */
+            width: 90vw;
+            height: auto;
+            max-width: none;
+            max-height: calc(98vh - 48px);
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            cursor: zoom-out;
+        }
+
+        .modal-caption {
+            color: #fff;
+            font-size: 14px;
+            background: rgba(0,0,0,0.35);
+            padding: 6px 10px;
+            border-radius: 6px;
+            max-width: 96vw;
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #bbb;
+        }
+
+        @media (max-width: 768px) {
+            .class-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .images-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>ImageNet Reannotation Class Preview</h1>
+        <p>Explore ImageNet Validation Set Reannotations</p>
+    </div>
+
+    <div class="container">
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search for classes" id="searchInput">
+        </div>
+
+        <div class="toggle-container">
+            <label id="modeLabel" class="mode-label">Single</label>
+            <label class="switch">
+                <input type="checkbox" id="modeToggle" aria-label="Toggle single or multiple classes">
+                <span class="slider"></span>
+            </label>
+            <span id="modeOpposite" class="mode-label" style="opacity:0.8">Multiple</span>
+        </div>
+
+        <div id="classGrid" class="class-grid">
+            <div class="loading">Loading classes...</div>
+        </div>
+    </div>
+
+    <!-- Modal for image preview -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Preview">
+            <div id="modalCaption" class="modal-caption" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <script>
+        let allClasses = [];
+        let filteredClasses = [];
+        let mode = 'single'; // 'single' or 'multiple'
+
+        // Load and display classes
+        async function loadClasses() {
+            const grid = document.getElementById('classGrid');
+            grid.innerHTML = '<div class="loading">Loading classes...</div>';
+            try {
+                const filePath = mode === 'single' ? 'data/classes_single.json' : 'data/classes_multiple.json';
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                allClasses = await response.json();
+                filteredClasses = [...allClasses];
+                const searchVal = document.getElementById('searchInput').value || '';
+                if (searchVal) filterClasses(searchVal);
+                else displayClasses();
+            } catch (error) {
+                console.error('Error loading classes:', error);
+                document.getElementById('classGrid').innerHTML = 
+                    '<div class="no-results">Error loading classes. Please try refreshing the page.</div>';
+            }
+        }
+
+        // Display classes
+        function displayClasses() {
+            const grid = document.getElementById('classGrid');
+            
+            if (!filteredClasses || filteredClasses.length === 0) {
+                grid.innerHTML = '<div class="no-results">No classes found matching your search.</div>';
+                return;
+            }
+
+            grid.innerHTML = filteredClasses.map((classItem, index) => `
+                <div class="class-card" data-class-index="${index}">
+                    <div class="class-header">
+                        <div class="class-label">${classItem.label}: ${classItem.class_name}</div>
+                    </div>
+                    <div class="images-container">
+                        <div class="images-grid" id="images-grid-${index}">
+                            ${classItem.images.slice(0, 5).map(imagePath => `
+                                <div class="image-item" onclick="openModal('${imagePath}')">
+                                    <img src="${imagePath}" alt="${classItem.class_name}" loading="lazy">
+                                </div>
+                            `).join('')}
+                        </div>
+                        ${classItem.images.length > 5 ? `
+                        <button class="load-more-btn" onclick="loadMoreImages(${index}, '${classItem.label}')">
+                            Load More (${Math.max(classItem.images.length - 5, 0)} more)
+                        </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load more images for a specific class
+        function loadMoreImages(classIndex, classLabel) {
+            const originalClass = allClasses.find(c => String(c.label) === String(classLabel));
+            const imagesGrid = document.getElementById(`images-grid-${classIndex}`);
+            const loadMoreBtn = imagesGrid ? imagesGrid.nextElementSibling : null;
+            if (!originalClass || !imagesGrid) return;
+            // If currently showing only 5 (initial state), expand to all
+            if (imagesGrid.children.length <= 5) {
+                imagesGrid.innerHTML = originalClass.images.map(imagePath => `
+                    <div class="image-item" onclick="openModal('${imagePath}')">
+                        <img src="${imagePath}" alt="${originalClass.class_name}" loading="lazy">
+                    </div>
+                `).join('');
+                if (loadMoreBtn) {
+                    loadMoreBtn.textContent = 'Show Less';
+                    loadMoreBtn.onclick = () => loadLessImages(classIndex, classLabel);
+                }
+            }
+        }
+
+        // Show less images (back to 5)
+        function loadLessImages(classIndex, classLabel) {
+            const originalClass = allClasses.find(c => String(c.label) === String(classLabel));
+            const imagesGrid = document.getElementById(`images-grid-${classIndex}`);
+            const loadMoreBtn = imagesGrid ? imagesGrid.nextElementSibling : null;
+            if (!originalClass || !imagesGrid) return;
+            imagesGrid.innerHTML = originalClass.images.slice(0, 5).map(imagePath => `
+                <div class="image-item" onclick="openModal('${imagePath}')">
+                    <img src="${imagePath}" alt="${originalClass.class_name}" loading="lazy">
+                </div>
+            `).join('');
+            if (loadMoreBtn) {
+                loadMoreBtn.textContent = `Load More (${Math.max(originalClass.images.length - 5, 0)} more)`;
+                loadMoreBtn.onclick = () => loadMoreImages(classIndex, classLabel);
+            }
+        }
+
+        // Search functionality
+        function filterClasses(searchTerm) {
+            const term = (searchTerm || '').toString().trim().toLowerCase();
+            if (!term) {
+                filteredClasses = [...allClasses];
+            } else {
+                filteredClasses = allClasses.filter(classItem => 
+                    (classItem.class_name || '').toString().toLowerCase().includes(term) ||
+                    (classItem.label || '').toString().toLowerCase().includes(term)
+                );
+            }
+            displayClasses();
+        }
+
+        // Modal functionality
+        function openModal(imagePath) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const caption = document.getElementById('modalCaption');
+            modal.style.display = 'block';
+            modalImg.src = imagePath;
+            const filename = (imagePath || '').toString().split('/').pop().split('?')[0].split('#')[0];
+            caption.textContent = filename || '';
+        }
+
+        // Close modal
+        document.querySelector('.close').onclick = function() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const caption = document.getElementById('modalCaption');
+            modal.style.display = 'none';
+            modalImg.src = '';
+            caption.textContent = '';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                document.getElementById('modalImage').src = '';
+                document.getElementById('modalCaption').textContent = '';
+            }
+        }
+
+        // Wire up search and toggle
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            filterClasses(e.target.value);
+        });
+
+        document.getElementById('modeToggle').addEventListener('change', function(e) {
+            mode = e.target.checked ? 'multiple' : 'single';
+            // Keep left label as 'Single' and right as 'Multiple', highlight active one
+            const left = document.getElementById('modeLabel');
+            const right = document.getElementById('modeOpposite');
+            left.textContent = 'Single';
+            right.textContent = 'Multiple';
+            if (mode === 'single') {
+                left.classList.add('active');
+                right.classList.remove('active');
+            } else {
+                left.classList.remove('active');
+                right.classList.add('active');
+            }
+            loadClasses();
+        });
+
+        // Load classes when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure labels and visual state are correct on initial load
+            const left = document.getElementById('modeLabel');
+            const right = document.getElementById('modeOpposite');
+            // static text
+            left.textContent = 'Single';
+            right.textContent = 'Multiple';
+            // set checkbox to reflect default mode
+            const toggle = document.getElementById('modeToggle');
+            toggle.checked = (mode === 'multiple');
+            if (mode === 'single') {
+                left.classList.add('active');
+                right.classList.remove('active');
+            } else {
+                left.classList.remove('active');
+                right.classList.add('active');
+            }
+            loadClasses();
+        });
+    </script>
+</body>
+</html>
