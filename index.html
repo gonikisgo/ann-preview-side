@@ -1,560 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="styles.css">
     <title>ImageNet Annotation Preview</title>
-    <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --accent: #2fbf91;
-            --accent-dark: #0b6b3a;
-            --accent-light: #5de8b9;
-            --bg: #0d1117;
-            --surface: #161b22;
-            --surface2: #21262d;
-            --border: #30363d;
-            --text: #e6edf3;
-            --text-muted: #8b949e;
-            --red: #ff6b6b;
-            --radius: 14px;
-            --shadow: 0 8px 32px rgba(0,0,0,0.5);
-        }
-
-        html, body {
-            height: 100%;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
-
-        /* ─── HERO / START STATE ─── */
-        #hero {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(ellipse at 60% 40%, #0b3d2e 0%, #0d1117 70%);
-            z-index: 100;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-        }
-        #hero.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .hero-title {
-            font-size: clamp(1.6rem, 4vw, 2.8rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: var(--text);
-            margin-bottom: 0.4rem;
-            text-align: center;
-        }
-        .hero-subtitle {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-bottom: 2.5rem;
-            text-align: center;
-        }
-        .hero-subtitle span {
-            color: var(--accent);
-        }
-
-        /* ─── SEARCH PANEL (hero state) ─── */
-        .search-panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 2rem 2.4rem;
-            width: min(480px, 92vw);
-            box-shadow: var(--shadow), 0 0 0 0 rgba(47,191,145,0);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .search-panel:hover {
-            transform: translateY(-3px) scale(1.01);
-            box-shadow: var(--shadow), 0 0 40px rgba(47,191,145,0.18);
-        }
-        .search-label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            margin-bottom: 0.7rem;
-        }
-        .search-row {
-            display: flex;
-            gap: 0.6rem;
-        }
-        .search-input {
-            flex: 1;
-            background: var(--bg);
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
-            color: var(--text);
-            font-size: 1rem;
-            padding: 0.65rem 1rem;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .search-input:focus {
-            border-color: var(--accent);
-        }
-        .search-input::placeholder {
-            color: var(--text-muted);
-        }
-        .search-btn {
-            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 0.65rem 1.3rem;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.2s, transform 0.15s;
-            white-space: nowrap;
-        }
-        .search-btn:hover {
-            opacity: 0.88;
-            transform: scale(1.04);
-        }
-        .search-btn:active {
-            transform: scale(0.97);
-        }
-        .search-error {
-            margin-top: 0.8rem;
-            color: var(--red);
-            font-size: 0.88rem;
-            min-height: 1.2em;
-        }
-
-        /* ─── STICKY HEADER (results state) ─── */
-        #app-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 0.75rem 1.2rem;
-            display: none;
-            align-items: center;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
-        #app-header.visible {
-            display: flex;
-        }
-        .header-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--accent);
-            white-space: nowrap;
-        }
-        .header-search-row {
-            display: flex;
-            gap: 0.5rem;
-            flex: 1;
-            min-width: 180px;
-        }
-        .header-search-row .search-input {
-            font-size: 0.9rem;
-            padding: 0.45rem 0.8rem;
-        }
-        .header-search-row .search-btn {
-            font-size: 0.85rem;
-            padding: 0.45rem 0.9rem;
-        }
-        #header-error {
-            font-size: 0.8rem;
-            color: var(--red);
-            flex-basis: 100%;
-        }
-
-        /* ─── BBOX TOGGLE IN HEADER ─── */
-        .bbox-toggle-wrap {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-left: auto;
-            white-space: nowrap;
-        }
-        .bbox-toggle-label {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-        .toggle-switch {
-            position: relative;
-            width: 44px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-        .toggle-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-        .toggle-track {
-            position: absolute;
-            inset: 0;
-            background: var(--border);
-            border-radius: 12px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .toggle-track::after {
-            content: '';
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #fff;
-            transition: transform 0.2s;
-        }
-        .toggle-switch input:checked + .toggle-track {
-            background: var(--accent);
-        }
-        .toggle-switch input:checked + .toggle-track::after {
-            transform: translateX(20px);
-        }
-
-        /* ─── RESULTS SECTION ─── */
-        #results {
-            display: none;
-            padding: 1.5rem 1.2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            animation: fadeInUp 0.4s ease both;
-        }
-        #results.visible {
-            display: block;
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .results-heading {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.3rem;
-        }
-        .results-meta {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1.4rem;
-        }
-        .results-meta strong {
-            color: var(--text);
-        }
-
-        /* ─── IMAGE GRID ─── */
-        .image-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 12px;
-        }
-        .image-card {
-            position: relative;
-            border-radius: 10px;
-            overflow: hidden;
-            cursor: pointer;
-            background: var(--surface2);
-            aspect-ratio: 4/3;
-            border: 1px solid var(--border);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-        .image-card:hover {
-            transform: scale(1.04) translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border-color: var(--accent);
-            z-index: 2;
-        }
-        .image-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: opacity 0.3s;
-        }
-        .image-card .card-hover-info {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.85));
-            color: #fff;
-            font-size: 0.72rem;
-            padding: 1.2rem 0.6rem 0.5rem;
-            opacity: 0;
-            transition: opacity 0.2s;
-            pointer-events: none;
-        }
-        .image-card:hover .card-hover-info {
-            opacity: 1;
-        }
-        .card-hover-info .card-filename {
-            font-weight: 600;
-            word-break: break-all;
-        }
-        .card-hover-info .card-annotator {
-            color: var(--accent-light);
-        }
-
-        /* bbox overlay layer */
-        .bbox-layer {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-        .bbox-rect {
-            position: absolute;
-            border: 2px solid #ff5050;
-            background: rgba(255,80,80,0.08);
-            box-sizing: border-box;
-        }
-
-        /* ─── MODAL ─── */
-        #imageModal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 200;
-            background: rgba(0,0,0,0.85);
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            animation: modalIn 0.2s ease both;
-        }
-        #imageModal.open {
-            display: flex;
-        }
-        @keyframes modalIn {
-            from { opacity: 0; }
-            to   { opacity: 1; }
-        }
-        .modal-inner {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-            max-width: 900px;
-            width: 100%;
-        }
-        .modal-close {
-            position: absolute;
-            top: -40px;
-            right: 0;
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 2rem;
-            cursor: pointer;
-            line-height: 1;
-            opacity: 0.7;
-            transition: opacity 0.15s;
-        }
-        .modal-close:hover { opacity: 1; }
-        .modal-img-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            overflow: hidden;
-            max-height: 70vh;
-            flex: 1;
-            min-width: 0;
-        }
-        .modal-img-wrap img {
-            max-width: 100%;
-            max-height: 70vh;
-            display: block;
-            border-radius: 10px;
-        }
-        .modal-img-wrap .bbox-layer {
-            border-radius: 10px;
-        }
-        .modal-meta {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem 1.4rem;
-            width: 100%;
-            font-size: 0.88rem;
-            line-height: 1.7;
-        }
-        .modal-meta-row {
-            display: flex;
-            gap: 0.5rem;
-        }
-        .modal-meta-key {
-            color: var(--text-muted);
-            min-width: 160px;
-        }
-        .modal-meta-val {
-            color: var(--text);
-            font-weight: 500;
-            word-break: break-all;
-        }
-
-        /* ─── EMPTY / LOADING ─── */
-        .info-msg {
-            text-align: center;
-            padding: 3rem 1rem;
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-
-        /* ─── LIGHT THEME ─── */
-        [data-theme="light"] {
-            --bg: #f6f8fa;
-            --surface: #ffffff;
-            --surface2: #eaf0f6;
-            --border: #d0d7de;
-            --text: #1c2128;
-            --text-muted: #57606a;
-            --shadow: 0 8px 32px rgba(0,0,0,0.12);
-        }
-        [data-theme="light"] #hero {
-            background: radial-gradient(ellipse at 60% 40%, #d4f5ea 0%, #f6f8fa 70%);
-        }
-        [data-theme="light"] #imageModal {
-            background: rgba(0,0,0,0.7);
-        }
-
-        /* ─── THEME TOGGLE BUTTON ─── */
-        .theme-btn {
-            background: none;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 1.1rem;
-            padding: 0.35rem 0.55rem;
-            line-height: 1;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-            flex-shrink: 0;
-        }
-        .theme-btn:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-            background: rgba(47,191,145,0.08);
-        }
-
-        /* ─── MODAL NAVIGATION ─── */
-        .modal-nav-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            max-width: 900px;
-            justify-content: center;
-        }
-        .modal-nav {
-            background: rgba(0,0,0,0.5);
-            border: none;
-            border-radius: 50%;
-            color: #fff;
-            cursor: pointer;
-            font-size: 1.6rem;
-            width: 46px;
-            height: 46px;
-            min-width: 46px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s, transform 0.15s;
-            flex-shrink: 0;
-            line-height: 1;
-        }
-        .modal-nav:hover:not(:disabled) {
-            background: rgba(47,191,145,0.75);
-            transform: scale(1.1);
-        }
-        .modal-nav:disabled {
-            opacity: 0.22;
-            cursor: default;
-        }
-        .modal-counter {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            text-align: center;
-        }
-
-        /* ─── STATS SECTION ─── */
-        .stats-section {
-            margin-top: 1.6rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.2rem 1.4rem;
-            width: min(700px, 94vw);
-            box-shadow: var(--shadow);
-        }
-        .stats-title {
-            font-size: 0.78rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            margin-bottom: 0.8rem;
-        }
-        #statsCanvas {
-            width: 100%;
-            height: 130px;
-            display: block;
-            cursor: crosshair;
-            border-radius: 6px;
-        }
-        .stats-loading {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            padding: 1rem 0;
-        }
-        .stats-tooltip {
-            position: fixed;
-            background: var(--surface2);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.5rem 0.8rem;
-            font-size: 0.8rem;
-            line-height: 1.6;
-            pointer-events: none;
-            z-index: 300;
-            display: none;
-            max-width: 200px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-        }
-        .stats-tooltip.visible { display: block; }
-        .stats-tooltip-label { color: var(--accent); font-weight: 700; }
-
-        /* ─── RESPONSIVE ─── */
-        @media (max-width: 600px) {
-            .image-grid {
-                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            }
-            .modal-meta-key {
-                min-width: 120px;
-            }
-            .modal-nav { width: 36px; height: 36px; min-width: 36px; font-size: 1.2rem; }
-        }
-    </style>
 </head>
 <body>
 
@@ -584,7 +35,7 @@
 
     <!-- ── STICKY HEADER (shown after first search) ── -->
     <header id="app-header">
-        <span class="header-title">ImageNet Preview</span>
+        <span class="header-title" id="headerTitle" role="button" tabindex="0" title="Back to home">ImageNet Preview</span>
         <div class="header-search-row">
             <input class="search-input" id="headerInput" type="text"
                    placeholder="Label or class name…"
@@ -763,11 +214,12 @@
             if (!showBboxes) return;
             const bboxes = imgObj.bboxes || [];
             if (!bboxes.length) return;
-            const bbox = bboxes[0]; // at most one per spec
-            if (!bbox) return;
-            const coords = bbox.coordinates;
-            if (!coords || coords.length < 4) return;
-            drawRect(layer, img, coords);
+            bboxes.forEach(bbox => {
+                if (!bbox) return;
+                const coords = bbox.coordinates;
+                if (!coords || coords.length < 4) return;
+                drawRect(layer, img, coords);
+            });
         }
 
         function drawRect(layer, img, coords) {
@@ -857,11 +309,12 @@
             if (!showBboxes) return;
             const bboxes = imgObj.bboxes || [];
             if (!bboxes.length) return;
-            const bbox = bboxes[0];
-            if (!bbox) return;
-            const coords = bbox.coordinates;
-            if (!coords || coords.length < 4) return;
-            drawModalRect(layer, img, coords);
+            bboxes.forEach(bbox => {
+                if (!bbox) return;
+                const coords = bbox.coordinates;
+                if (!coords || coords.length < 4) return;
+                drawModalRect(layer, img, coords);
+            });
         }
 
         function drawModalRect(layer, img, coords) {
@@ -871,13 +324,17 @@
             if (!nw || !nh) return;
             const dw = img.clientWidth;
             const dh = img.clientHeight;
-            // object-fit: none in modal (actual displayed size = clientWidth/clientHeight)
             const scaleX = dw / nw;
             const scaleY = dh / nh;
+            // Calculate offset of image within the bbox-layer container
+            const layerRect = layer.getBoundingClientRect();
+            const imgRect = img.getBoundingClientRect();
+            const ox = imgRect.left - layerRect.left;
+            const oy = imgRect.top - layerRect.top;
             const rect = document.createElement('div');
             rect.className = 'bbox-rect';
-            rect.style.left   = (x1 * scaleX) + 'px';
-            rect.style.top    = (y1 * scaleY) + 'px';
+            rect.style.left   = (x1 * scaleX + ox) + 'px';
+            rect.style.top    = (y1 * scaleY + oy) + 'px';
             rect.style.width  = Math.max(0, (x2 - x1) * scaleX) + 'px';
             rect.style.height = Math.max(0, (y2 - y1) * scaleY) + 'px';
             layer.appendChild(rect);
@@ -933,6 +390,25 @@
             if (e.key === 'Enter') {
                 doSearch(document.getElementById('heroInput').value, document.getElementById('heroError'));
             }
+        });
+
+        // ── Header title → back to home ──
+        function goHome() {
+            const hero = document.getElementById('hero');
+            const header = document.getElementById('app-header');
+            const results = document.getElementById('results');
+            hero.classList.remove('hidden');
+            header.classList.remove('visible');
+            results.classList.remove('visible');
+            const url = new URL(window.location.href);
+            url.searchParams.delete('search');
+            history.pushState(null, '', url.toString());
+            document.getElementById('heroInput').value = '';
+            document.getElementById('heroError').textContent = '';
+        }
+        document.getElementById('headerTitle').addEventListener('click', goHome);
+        document.getElementById('headerTitle').addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goHome(); }
         });
 
         // ── Wire up header search ──
@@ -994,8 +470,8 @@
             // Re-render stats chart with updated colors
             if (statsData) renderStatsChart();
         }
-        // Apply saved theme on load (default: dark)
-        applyTheme(localStorage.getItem('theme') || 'dark');
+        // Apply saved theme on load (default: light)
+        applyTheme(localStorage.getItem('theme') || 'light');
         document.getElementById('themeBtn').addEventListener('click', () => {
             applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
         });
