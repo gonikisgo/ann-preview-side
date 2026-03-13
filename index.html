@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -371,10 +371,14 @@
         .modal-close:hover { opacity: 1; }
         .modal-img-wrap {
             position: relative;
-            display: inline-flex;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             border-radius: 10px;
             overflow: hidden;
             max-height: 70vh;
+            flex: 1;
+            min-width: 0;
         }
         .modal-img-wrap img {
             max-width: 100%;
@@ -416,6 +420,130 @@
             font-size: 1rem;
         }
 
+        /* ─── LIGHT THEME ─── */
+        [data-theme="light"] {
+            --bg: #f6f8fa;
+            --surface: #ffffff;
+            --surface2: #eaf0f6;
+            --border: #d0d7de;
+            --text: #1c2128;
+            --text-muted: #57606a;
+            --shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+        [data-theme="light"] #hero {
+            background: radial-gradient(ellipse at 60% 40%, #d4f5ea 0%, #f6f8fa 70%);
+        }
+        [data-theme="light"] #imageModal {
+            background: rgba(0,0,0,0.7);
+        }
+
+        /* ─── THEME TOGGLE BUTTON ─── */
+        .theme-btn {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0.35rem 0.55rem;
+            line-height: 1;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+            flex-shrink: 0;
+        }
+        .theme-btn:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(47,191,145,0.08);
+        }
+
+        /* ─── MODAL NAVIGATION ─── */
+        .modal-nav-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 900px;
+            justify-content: center;
+        }
+        .modal-nav {
+            background: rgba(0,0,0,0.5);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1.6rem;
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.15s;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+        .modal-nav:hover:not(:disabled) {
+            background: rgba(47,191,145,0.75);
+            transform: scale(1.1);
+        }
+        .modal-nav:disabled {
+            opacity: 0.22;
+            cursor: default;
+        }
+        .modal-counter {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ─── STATS SECTION ─── */
+        .stats-section {
+            margin-top: 1.6rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.4rem;
+            width: min(700px, 94vw);
+            box-shadow: var(--shadow);
+        }
+        .stats-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+        #statsCanvas {
+            width: 100%;
+            height: 130px;
+            display: block;
+            cursor: crosshair;
+            border-radius: 6px;
+        }
+        .stats-loading {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding: 1rem 0;
+        }
+        .stats-tooltip {
+            position: fixed;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 0.8rem;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            pointer-events: none;
+            z-index: 300;
+            display: none;
+            max-width: 200px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+        .stats-tooltip.visible { display: block; }
+        .stats-tooltip-label { color: var(--accent); font-weight: 700; }
+
         /* ─── RESPONSIVE ─── */
         @media (max-width: 600px) {
             .image-grid {
@@ -424,6 +552,7 @@
             .modal-meta-key {
                 min-width: 120px;
             }
+            .modal-nav { width: 36px; height: 36px; min-width: 36px; font-size: 1.2rem; }
         }
     </style>
 </head>
@@ -443,7 +572,15 @@
             </div>
             <div class="search-error" id="heroError" role="alert" aria-live="polite"></div>
         </div>
+        <div class="stats-section" id="statsSection">
+            <div class="stats-title">Dataset Overview &mdash; Images per Class (0–999)</div>
+            <div class="stats-loading" id="statsLoading">Loading statistics…</div>
+            <canvas id="statsCanvas" role="img" style="display:none" aria-label="Bar chart of image counts per class (0–999). Hover to see details, click to search that class."></canvas>
+        </div>
     </div>
+
+    <!-- Stats tooltip (global, outside hero) -->
+    <div class="stats-tooltip" id="statsTooltip"></div>
 
     <!-- ── STICKY HEADER (shown after first search) ── -->
     <header id="app-header">
@@ -461,6 +598,7 @@
                 <span class="toggle-track"></span>
             </label>
         </div>
+        <button class="theme-btn" id="themeBtn" title="Toggle light/dark theme" aria-label="Toggle theme">☀️</button>
         <div id="header-error" role="alert" aria-live="polite"></div>
     </header>
 
@@ -475,10 +613,15 @@
     <div id="imageModal" role="dialog" aria-modal="true" aria-label="Image preview">
         <div class="modal-inner">
             <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-            <div class="modal-img-wrap" id="modalImgWrap">
-                <img id="modalImg" src="" alt="">
-                <div class="bbox-layer" id="modalBboxLayer"></div>
+            <div class="modal-nav-row">
+                <button class="modal-nav" id="modalPrev" aria-label="Previous image">&#8249;</button>
+                <div class="modal-img-wrap" id="modalImgWrap">
+                    <img id="modalImg" src="" alt="">
+                    <div class="bbox-layer" id="modalBboxLayer"></div>
+                </div>
+                <button class="modal-nav" id="modalNext" aria-label="Next image">&#8250;</button>
             </div>
+            <div class="modal-counter" id="modalCounter"></div>
             <div class="modal-meta" id="modalMeta"></div>
         </div>
     </div>
@@ -490,6 +633,9 @@
         let labelData = null;   // the loaded JSON
         let showBboxes = false;
         let currentImages = []; // images for current search result
+        let currentModalIndex = -1; // currently open modal image index
+        let imgObserver = null; // IntersectionObserver for lazy loading
+        let statsData = null;   // per-class stats for chart
 
         // ── Load JSON once ──
         async function ensureData() {
@@ -498,6 +644,7 @@
                 const res = await fetch('data/label_to_images.json');
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 labelData = await res.json();
+                buildStatsData();
                 return true;
             } catch (e) {
                 return false;
@@ -539,6 +686,24 @@
             return PUBLIC_URL + '/' + imgObj.original_class + '/' + imgObj.image;
         }
 
+        // ── IntersectionObserver for lazy loading ──
+        function getImgObserver() {
+            if (imgObserver) return imgObserver;
+            imgObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            delete img.dataset.src;
+                            imgObserver.unobserve(img);
+                        }
+                    }
+                });
+            }, { rootMargin: '300px' });
+            return imgObserver;
+        }
+
         // ── Render results ──
         function renderResults(entry) {
             currentImages = entry.images || [];
@@ -558,15 +723,17 @@
                 return;
             }
 
+            const observer = getImgObserver();
             currentImages.forEach((imgObj, i) => {
                 const card = document.createElement('div');
                 card.className = 'image-card';
                 card.dataset.index = i;
 
                 const img = document.createElement('img');
-                img.src = imageUrl(imgObj);
+                // Use IntersectionObserver lazy loading with prefetch ahead of viewport
+                img.dataset.src = imageUrl(imgObj);
                 img.alt = imgObj.original_class_name || entry.class_name;
-                img.loading = 'lazy';
+                observer.observe(img);
 
                 const bboxLayer = document.createElement('div');
                 bboxLayer.className = 'bbox-layer';
@@ -644,14 +811,24 @@
             const imgObj = currentImages[index];
             if (!imgObj) return;
 
+            currentModalIndex = index;
+
             const modal = document.getElementById('imageModal');
             const img = document.getElementById('modalImg');
             const layer = document.getElementById('modalBboxLayer');
             const meta = document.getElementById('modalMeta');
+            const counter = document.getElementById('modalCounter');
+            const prevBtn = document.getElementById('modalPrev');
+            const nextBtn = document.getElementById('modalNext');
 
             img.src = imageUrl(imgObj);
             img.alt = imgObj.original_class_name || '';
             layer.innerHTML = '';
+
+            // Update navigation buttons and counter
+            prevBtn.disabled = index <= 0;
+            nextBtn.disabled = index >= currentImages.length - 1;
+            counter.textContent = 'Image ' + (index + 1) + ' / ' + currentImages.length;
 
             // Metadata
             const rows = [
@@ -712,6 +889,7 @@
             document.body.style.overflow = '';
             document.getElementById('modalImg').src = '';
             document.getElementById('modalBboxLayer').innerHTML = '';
+            currentModalIndex = -1;
         }
 
         // ── Search logic ──
@@ -727,6 +905,11 @@
                 errorEl.textContent = 'No results found or invalid query.';
                 return;
             }
+            // Update URL with resolved label
+            const url = new URL(window.location.href);
+            url.searchParams.set('search', entry.label);
+            history.pushState(null, '', url.toString());
+
             // First successful search: hide hero, show header+results
             const hero = document.getElementById('hero');
             const header = document.getElementById('app-header');
@@ -768,23 +951,141 @@
             refreshAllCardBboxes();
             // Redraw modal bbox if open
             const modal = document.getElementById('imageModal');
-            if (modal.classList.contains('open')) {
+            if (modal.classList.contains('open') && currentModalIndex >= 0) {
                 const img = document.getElementById('modalImg');
                 const layer = document.getElementById('modalBboxLayer');
-                // find current image object from src
-                const src = img.src;
-                const imgObj = currentImages.find(o => imageUrl(o) === src);
+                const imgObj = currentImages[currentModalIndex];
                 if (imgObj) drawModalBbox(img, layer, imgObj);
             }
         });
 
-        // ── Modal close ──
+        // ── Modal close & navigation ──
         document.getElementById('modalClose').addEventListener('click', closeModal);
         document.getElementById('imageModal').addEventListener('click', e => {
             if (e.target === document.getElementById('imageModal')) closeModal();
         });
+        document.getElementById('modalPrev').addEventListener('click', () => {
+            if (currentModalIndex > 0) openModal(currentModalIndex - 1);
+        });
+        document.getElementById('modalNext').addEventListener('click', () => {
+            if (currentModalIndex < currentImages.length - 1) openModal(currentModalIndex + 1);
+        });
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeModal();
+            const modal = document.getElementById('imageModal');
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'Escape') {
+                closeModal();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (currentModalIndex > 0) openModal(currentModalIndex - 1);
+            } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (currentModalIndex < currentImages.length - 1) openModal(currentModalIndex + 1);
+            }
+        });
+
+        // ── Theme toggle ──
+        function applyTheme(theme) {
+            document.documentElement.dataset.theme = theme;
+            const btn = document.getElementById('themeBtn');
+            btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+            btn.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+            localStorage.setItem('theme', theme);
+            // Re-render stats chart with updated colors
+            if (statsData) renderStatsChart();
+        }
+        // Apply saved theme on load (default: dark)
+        applyTheme(localStorage.getItem('theme') || 'dark');
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+        });
+
+        // ── Dataset Statistics ──
+
+        function buildStatsData() {
+            if (!labelData) return;
+            statsData = [];
+            for (let i = 0; i < 1000; i++) {
+                const entry = labelData[String(i)];
+                statsData.push({
+                    label: i,
+                    class_name: entry ? (entry.class_name || '—') : '—',
+                    count: entry ? (entry.images || []).length : 0
+                });
+            }
+            document.getElementById('statsLoading').style.display = 'none';
+            const canvas = document.getElementById('statsCanvas');
+            canvas.style.display = 'block';
+            // Defer render until browser has laid out the canvas
+            requestAnimationFrame(renderStatsChart);
+        }
+
+        function lerpColor(c1, c2, t) {
+            const r1 = parseInt(c1.slice(1, 3), 16), g1 = parseInt(c1.slice(3, 5), 16), b1 = parseInt(c1.slice(5, 7), 16);
+            const r2 = parseInt(c2.slice(1, 3), 16), g2 = parseInt(c2.slice(3, 5), 16), b2 = parseInt(c2.slice(5, 7), 16);
+            return 'rgb(' + Math.round(r1 + (r2 - r1) * t) + ',' + Math.round(g1 + (g2 - g1) * t) + ',' + Math.round(b1 + (b2 - b1) * t) + ')';
+        }
+
+        function renderStatsChart() {
+            const canvas = document.getElementById('statsCanvas');
+            if (!canvas || !statsData) return;
+            const dpr = window.devicePixelRatio || 1;
+            const w = canvas.offsetWidth;
+            const h = canvas.offsetHeight;
+            if (!w || !h) return;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            const maxCount = Math.max(...statsData.map(d => d.count), 1);
+            const barW = w / statsData.length;
+            const isDark = document.documentElement.dataset.theme !== 'light';
+            const colorLow  = isDark ? '#0b4d2a' : '#b7ecd4';
+            const colorHigh = '#2fbf91';
+            ctx.clearRect(0, 0, w, h);
+            statsData.forEach((d, i) => {
+                const t = d.count / maxCount;
+                const barH = t * h;
+                ctx.fillStyle = lerpColor(colorLow, colorHigh, t);
+                ctx.fillRect(i * barW, h - barH, Math.max(barW, 0.5), barH);
+            });
+        }
+
+        // Stats canvas interactions
+        const statsCanvas = document.getElementById('statsCanvas');
+        const statsTooltip = document.getElementById('statsTooltip');
+        const TOOLTIP_SAFE_MARGIN = 210; // max tooltip width + offset buffer
+
+        function statsBarIndexFromEvent(e) {
+            const rect = statsCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            return Math.min(Math.floor(x / rect.width * statsData.length), statsData.length - 1);
+        }
+
+        statsCanvas.addEventListener('mousemove', e => {
+            if (!statsData) return;
+            const idx = statsBarIndexFromEvent(e);
+            if (idx < 0) return;
+            const d = statsData[idx];
+            statsTooltip.innerHTML =
+                '<span class="stats-tooltip-label">Class ' + d.label + '</span><br>' +
+                escHtml(d.class_name) + '<br>Images: ' + d.count;
+            statsTooltip.classList.add('visible');
+            // Position tooltip near cursor but keep it on screen
+            const tx = Math.min(e.clientX + 14, window.innerWidth - TOOLTIP_SAFE_MARGIN);
+            statsTooltip.style.left = tx + 'px';
+            statsTooltip.style.top  = (e.clientY - 10) + 'px';
+        });
+        statsCanvas.addEventListener('mouseleave', () => {
+            statsTooltip.classList.remove('visible');
+        });
+        statsCanvas.addEventListener('click', e => {
+            if (!statsData) return;
+            const idx = statsBarIndexFromEvent(e);
+            if (idx < 0) return;
+            const d = statsData[idx];
+            document.getElementById('heroInput').value = String(d.label);
+            doSearch(String(d.label), document.getElementById('heroError'));
         });
 
         // ── Utility ──
@@ -796,8 +1097,24 @@
                 .replace(/"/g, '&quot;');
         }
 
-        // Redraw bboxes on window resize
-        window.addEventListener('resize', refreshAllCardBboxes);
+        // Redraw bboxes and stats chart on window resize
+        window.addEventListener('resize', () => {
+            refreshAllCardBboxes();
+            if (statsData) renderStatsChart();
+        });
+
+        // ── URL routing: auto-search on page load ──
+        (async function initFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const searchParam = params.get('search');
+            if (searchParam) {
+                document.getElementById('heroInput').value = searchParam;
+                await doSearch(searchParam, document.getElementById('heroError'));
+            } else {
+                // Pre-load data in background so stats chart appears immediately
+                ensureData();
+            }
+        })();
     </script>
 </body>
 </html>
