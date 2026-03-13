@@ -4,672 +4,800 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="assets/favicon.ico">
-    <title>ImageNet Reannotation Class Preview</title>
+    <title>ImageNet Annotation Preview</title>
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
+        :root {
+            --accent: #2fbf91;
+            --accent-dark: #0b6b3a;
+            --accent-light: #5de8b9;
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #21262d;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text-muted: #8b949e;
+            --red: #ff6b6b;
+            --radius: 14px;
+            --shadow: 0 8px 32px rgba(0,0,0,0.5);
         }
 
-        .header {
-            background: linear-gradient(135deg, #083018 0%, #0b6b3a 50%, #2fbf91 100%);
-            color: white;
-            text-align: center;
-            padding: 3rem 1rem;
-            margin-bottom: 2rem;
+        html, body {
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
         }
 
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .header p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-
-        .search-container {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .toggle-container {
+        /* ─── HERO / START STATE ─── */
+        #hero {
+            position: fixed;
+            inset: 0;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 1rem;
+            justify-content: center;
+            background: radial-gradient(ellipse at 60% 40%, #0b3d2e 0%, #0d1117 70%);
+            z-index: 100;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        #hero.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .hero-title {
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+            text-align: center;
+        }
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+        .hero-subtitle span {
+            color: var(--accent);
         }
 
-        .mode-label {
+        /* ─── SEARCH PANEL (hero state) ─── */
+        .search-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem 2.4rem;
+            width: min(480px, 92vw);
+            box-shadow: var(--shadow), 0 0 0 0 rgba(47,191,145,0);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .search-panel:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: var(--shadow), 0 0 40px rgba(47,191,145,0.18);
+        }
+        .search-label {
+            display: block;
+            font-size: 0.8rem;
             font-weight: 600;
-            opacity: 0.7;
-            transition: opacity 0.15s ease, color 0.15s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 0.7rem;
+        }
+        .search-row {
+            display: flex;
+            gap: 0.6rem;
+        }
+        .search-input {
+            flex: 1;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            padding: 0.65rem 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus {
+            border-color: var(--accent);
+        }
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        .search-btn {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.65rem 1.3rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s;
+            white-space: nowrap;
+        }
+        .search-btn:hover {
+            opacity: 0.88;
+            transform: scale(1.04);
+        }
+        .search-btn:active {
+            transform: scale(0.97);
+        }
+        .search-error {
+            margin-top: 0.8rem;
+            color: var(--red);
+            font-size: 0.88rem;
+            min-height: 1.2em;
         }
 
-        .mode-label.active {
-            opacity: 1;
-            color: #111;
+        /* ─── STICKY HEADER (results state) ─── */
+        #app-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.2rem;
+            display: none;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        #app-header.visible {
+            display: flex;
+        }
+        .header-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .header-search-row {
+            display: flex;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 180px;
+        }
+        .header-search-row .search-input {
+            font-size: 0.9rem;
+            padding: 0.45rem 0.8rem;
+        }
+        .header-search-row .search-btn {
+            font-size: 0.85rem;
+            padding: 0.45rem 0.9rem;
+        }
+        #header-error {
+            font-size: 0.8rem;
+            color: var(--red);
+            flex-basis: 100%;
         }
 
-        .switch {
+        /* ─── BBOX TOGGLE IN HEADER ─── */
+        .bbox-toggle-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+        .bbox-toggle-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .toggle-switch {
             position: relative;
-            display: inline-block;
-            width: 56px;
-            height: 30px;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
         }
-
-        .switch input { 
+        .toggle-switch input {
             opacity: 0;
             width: 0;
             height: 0;
         }
-
-        .slider {
+        .toggle-track {
             position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #ccc;
-            transition: .2s;
-            border-radius: 34px;
-        }
-
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 22px;
-            width: 22px;
-            left: 4px;
-            bottom: 4px;
-            background-color: white;
-            transition: .2s;
-            border-radius: 50%;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        }
-
-        input:checked + .slider {
-            background: linear-gradient(135deg, #0b6b3a 0%, #2fbf91 100%);
-        }
-
-        input:checked + .slider:before {
-            transform: translateX(26px);
-        }
-
-        .search-input {
-            width: 100%;
-            max-width: 500px;
-            padding: 12px 20px;
-            font-size: 16px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
-            outline: none;
-            transition: border-color 0.3s ease;
-        }
-
-        .search-input:focus {
-            border-color: #0b6b3a;
-        }
-
-        .class-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .class-card {
-            background: white;
+            inset: 0;
+            background: var(--border);
             border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            display: flex;
-            flex-direction: column;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .toggle-track::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            transition: transform 0.2s;
+        }
+        .toggle-switch input:checked + .toggle-track {
+            background: var(--accent);
+        }
+        .toggle-switch input:checked + .toggle-track::after {
+            transform: translateX(20px);
         }
 
-        .class-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        /* ─── RESULTS SECTION ─── */
+        #results {
+            display: none;
+            padding: 1.5rem 1.2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: fadeInUp 0.4s ease both;
         }
-
-        .class-header {
-            background: linear-gradient(135deg, #083018 0%, #0b6b3a 100%);
-            color: white;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+        #results.visible {
+            display: block;
         }
-
-        .class-label {
-            font-size: 1.3rem;
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .results-heading {
+            font-size: 1.5rem;
             font-weight: 700;
-            line-height: 1.4;
-            text-align: left;
+            margin-bottom: 0.3rem;
+        }
+        .results-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.4rem;
+        }
+        .results-meta strong {
+            color: var(--text);
         }
 
-        .images-container {
-            padding: 1.5rem;
-        }
-
-        .images-grid {
+        /* ─── IMAGE GRID ─── */
+        .image-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
         }
-
-        .load-more-btn {
-            background: linear-gradient(135deg, #0b6b3a 0%, #2fbf91 100%);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-top: 12px;
-            transition: transform 0.2s ease;
-        }
-
-        .load-more-btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .image-item {
+        .image-card {
             position: relative;
-            aspect-ratio: 1;
+            border-radius: 10px;
             overflow: hidden;
-            border-radius: 8px;
             cursor: pointer;
-            transition: transform 0.2s ease;
+            background: var(--surface2);
+            aspect-ratio: 4/3;
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
-
-        .image-item:hover {
-            transform: scale(1.05);
+        .image-card:hover {
+            transform: scale(1.04) translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: var(--accent);
+            z-index: 2;
         }
-
-        .image-item img {
+        .image-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
-            transition: filter 0.2s ease;
+            display: block;
+            transition: opacity 0.3s;
+        }
+        .image-card .card-hover-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 1.2rem 0.6rem 0.5rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+        .image-card:hover .card-hover-info {
+            opacity: 1;
+        }
+        .card-hover-info .card-filename {
+            font-weight: 600;
+            word-break: break-all;
+        }
+        .card-hover-info .card-annotator {
+            color: var(--accent-light);
         }
 
-        .image-item:hover img {
-            filter: brightness(1.1);
+        /* bbox overlay layer */
+        .bbox-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .bbox-rect {
+            position: absolute;
+            border: 2px solid #ff5050;
+            background: rgba(255,80,80,0.08);
+            box-sizing: border-box;
         }
 
-        .loading {
-            text-align: center;
-            padding: 2rem;
-            font-size: 1.2rem;
-            color: #666;
-        }
-
-        .no-results {
-            text-align: center;
-            padding: 2rem;
-            font-size: 1.2rem;
-            color: #666;
-        }
-
-        .modal {
+        /* ─── MODAL ─── */
+        #imageModal {
             display: none;
             position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(6px);
+            inset: 0;
+            z-index: 200;
+            background: rgba(0,0,0,0.85);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: modalIn 0.2s ease both;
         }
-
-        .modal-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            max-width: 98vw;
-            max-height: 98vh;
+        #imageModal.open {
+            display: flex;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+        .modal-inner {
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
-        }
-
-        .modal-content img {
-            /* Force the image to fill most of the viewport even if source is small */
-            width: 90vw;
-            height: auto;
-            max-width: none;
-            max-height: calc(98vh - 48px);
-            object-fit: contain;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            cursor: zoom-out;
-        }
-
-        /* BBox overlay layer */
-        .bbox-layer {
-            position: absolute;
-            top: 0;
-            left: 0;
+            gap: 1rem;
+            max-width: 900px;
             width: 100%;
-            height: 100%;
-            pointer-events: none;
         }
-
-        .bbox-rect {
+        .modal-close {
             position: absolute;
-            border: 2px solid rgba(255, 80, 80, 0.95);
-            box-sizing: border-box;
-            background: rgba(255, 80, 80, 0.08);
-        }
-
-        .modal-caption {
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
             color: #fff;
-            font-size: 14px;
-            background: rgba(0,0,0,0.35);
-            padding: 6px 10px;
-            border-radius: 6px;
-            max-width: 96vw;
-            text-align: center;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            opacity: 0.7;
+            transition: opacity 0.15s;
+        }
+        .modal-close:hover { opacity: 1; }
+        .modal-img-wrap {
+            position: relative;
+            display: inline-flex;
+            border-radius: 10px;
+            overflow: hidden;
+            max-height: 70vh;
+        }
+        .modal-img-wrap img {
+            max-width: 100%;
+            max-height: 70vh;
+            display: block;
+            border-radius: 10px;
+        }
+        .modal-img-wrap .bbox-layer {
+            border-radius: 10px;
+        }
+        .modal-meta {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.4rem;
+            width: 100%;
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+        .modal-meta-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .modal-meta-key {
+            color: var(--text-muted);
+            min-width: 160px;
+        }
+        .modal-meta-val {
+            color: var(--text);
+            font-weight: 500;
             word-break: break-all;
         }
 
-        .close {
-            position: absolute;
-            top: 15px;
-            right: 35px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
+        /* ─── EMPTY / LOADING ─── */
+        .info-msg {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            font-size: 1rem;
         }
 
-        .close:hover {
-            color: #bbb;
-        }
-
-        @media (max-width: 768px) {
-            .class-grid {
-                grid-template-columns: 1fr;
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 600px) {
+            .image-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             }
-            
-            .images-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-            
-            .header h1 {
-                font-size: 2rem;
+            .modal-meta-key {
+                min-width: 120px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>ImageNet Reannotation Class Preview</h1>
-        <p>Explore ImageNet Validation Set Reannotations</p>
-    </div>
 
-    <div class="container">
-        <div class="search-container">
-            <input type="text" class="search-input" placeholder="Search for classes" id="searchInput">
-        </div>
-
-        <div class="toggle-container">
-            <label id="modeLabel" class="mode-label">Single</label>
-            <label class="switch">
-                <input type="checkbox" id="modeToggle" aria-label="Toggle single or multiple classes">
-                <span class="slider"></span>
-            </label>
-            <span id="modeOpposite" class="mode-label" style="opacity:0.8">Multiple</span>
-            <div style="width:18px"></div>
-            <label class="switch">
-                <input type="checkbox" id="bboxToggle" aria-label="Toggle bbox overlay on images">
-                <span class="slider"></span>
-            </label>
-            <label id="bboxLabel" class="mode-label">BBoxes (Beta Feature)</label>
-        </div>
-
-        <div id="classGrid" class="class-grid">
-            <div class="loading">Loading classes...</div>
-        </div>
-    </div>
-
-    <!-- Modal for image preview -->
-    <div id="imageModal" class="modal">
-        <span class="close">&times;</span>
-        <div class="modal-content">
-            <div style="position:relative; display:inline-block;">
-                <img id="modalImage" src="" alt="Preview">
-                <div id="modalBboxLayer" class="bbox-layer" data-bboxes="[]"></div>
+    <!-- ── HERO / START PAGE ── -->
+    <div id="hero">
+        <div class="hero-title">ImageNet Annotation Preview</div>
+        <div class="hero-subtitle">Explore <span>1,000+ classes</span> and their reannotations</div>
+        <div class="search-panel" id="heroPanel">
+            <span class="search-label">Search by label or class name</span>
+            <div class="search-row">
+                <input class="search-input" id="heroInput" type="text"
+                       placeholder="e.g. 34  or  leatherback sea turtle"
+                       autocomplete="off" spellcheck="false">
+                <button class="search-btn" id="heroBtn">Search</button>
             </div>
-            <div id="modalCaption" class="modal-caption" aria-live="polite"></div>
+            <div class="search-error" id="heroError" role="alert" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <!-- ── STICKY HEADER (shown after first search) ── -->
+    <header id="app-header">
+        <span class="header-title">ImageNet Preview</span>
+        <div class="header-search-row">
+            <input class="search-input" id="headerInput" type="text"
+                   placeholder="Label or class name…"
+                   autocomplete="off" spellcheck="false">
+            <button class="search-btn" id="headerBtn">Search</button>
+        </div>
+        <div class="bbox-toggle-wrap">
+            <span class="bbox-toggle-label">Show Bounding Boxes</span>
+            <label class="toggle-switch" title="Toggle bounding box overlays">
+                <input type="checkbox" id="bboxToggle" aria-label="Toggle bounding box overlays">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+        <div id="header-error" role="alert" aria-live="polite"></div>
+    </header>
+
+    <!-- ── RESULTS ── -->
+    <main id="results">
+        <div class="results-heading" id="resultsHeading"></div>
+        <div class="results-meta" id="resultsMeta"></div>
+        <div class="image-grid" id="imageGrid"></div>
+    </main>
+
+    <!-- ── MODAL ── -->
+    <div id="imageModal" role="dialog" aria-modal="true" aria-label="Image preview">
+        <div class="modal-inner">
+            <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+            <div class="modal-img-wrap" id="modalImgWrap">
+                <img id="modalImg" src="" alt="">
+                <div class="bbox-layer" id="modalBboxLayer"></div>
+            </div>
+            <div class="modal-meta" id="modalMeta"></div>
         </div>
     </div>
 
     <script>
-        let allClasses = [];
-        let filteredClasses = [];
-        let mode = 'single'; // 'single' or 'multiple'
-        let showBboxes = false;
+        'use strict';
 
-        // Load and display classes
-        async function loadClasses() {
-            const grid = document.getElementById('classGrid');
-            grid.innerHTML = '<div class="loading">Loading classes...</div>';
+        const PUBLIC_URL = 'https://pub-08af02dcf9a74f79aa2af9c163360c90.r2.dev';
+        let labelData = null;   // the loaded JSON
+        let showBboxes = false;
+        let currentImages = []; // images for current search result
+
+        // ── Load JSON once ──
+        async function ensureData() {
+            if (labelData) return true;
             try {
-                const filePath = mode === 'single' ? 'data/classes_single.json' : 'data/classes_multiple.json';
-                const response = await fetch(filePath);
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                allClasses = await response.json();
-                filteredClasses = [...allClasses];
-                const searchVal = document.getElementById('searchInput').value || '';
-                if (searchVal) filterClasses(searchVal);
-                else displayClasses();
-            } catch (error) {
-                console.error('Error loading classes:', error);
-                document.getElementById('classGrid').innerHTML = 
-                    '<div class="no-results">Error loading classes. Please try refreshing the page.</div>';
+                const res = await fetch('data/label_to_images.json');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                labelData = await res.json();
+                return true;
+            } catch (e) {
+                return false;
             }
         }
 
-        // Display classes
-        function displayClasses() {
-            const grid = document.getElementById('classGrid');
-            
-            if (!filteredClasses || filteredClasses.length === 0) {
-                grid.innerHTML = '<div class="no-results">No classes found matching your search.</div>';
+        // ── Resolve query → label entry ──
+        function resolveQuery(raw) {
+            if (!labelData) return null;
+            const q = (raw || '').trim();
+            if (!q) return null;
+
+            // Try integer label first (including -1 and -2)
+            const num = Number(q);
+            if (Number.isInteger(num) && String(num) in labelData) {
+                return { label: String(num), ...labelData[String(num)] };
+            }
+
+            // Try exact class_name match (case-insensitive)
+            const lower = q.toLowerCase();
+            for (const [label, entry] of Object.entries(labelData)) {
+                if ((entry.class_name || '').toLowerCase() === lower) {
+                    return { label, ...entry };
+                }
+            }
+
+            // Try partial class_name match
+            for (const [label, entry] of Object.entries(labelData)) {
+                if ((entry.class_name || '').toLowerCase().includes(lower)) {
+                    return { label, ...entry };
+                }
+            }
+
+            return null;
+        }
+
+        // ── Build image URL ──
+        function imageUrl(imgObj) {
+            return PUBLIC_URL + '/' + imgObj.original_class + '/' + imgObj.image;
+        }
+
+        // ── Render results ──
+        function renderResults(entry) {
+            currentImages = entry.images || [];
+
+            // Heading
+            document.getElementById('resultsHeading').textContent =
+                'Label ' + entry.label + ': ' + entry.class_name;
+            document.getElementById('resultsMeta').innerHTML =
+                '<strong>' + currentImages.length + '</strong> image' +
+                (currentImages.length !== 1 ? 's' : '');
+
+            const grid = document.getElementById('imageGrid');
+            grid.innerHTML = '';
+
+            if (currentImages.length === 0) {
+                grid.innerHTML = '<div class="info-msg">No images for this class.</div>';
                 return;
             }
 
-            grid.innerHTML = filteredClasses.map((classItem, index) => `
-                <div class="class-card" data-class-index="${index}">
-                    <div class="class-header">
-                        <div class="class-label">${classItem.label}: ${classItem.class_name}</div>
-                    </div>
-                    <div class="images-container">
-                        <div class="images-grid" id="images-grid-${index}">
-                            ${classItem.images.slice(0, 5).map(imgObj => `
-                                <div class="image-item" onclick='openModal("${imgObj.image}", ${JSON.stringify(imgObj.bboxes||[])})'>
-                                    <img src="${imgObj.image}" alt="${classItem.class_name}" loading="lazy">
-                                    <div class="bbox-layer" data-bboxes='${JSON.stringify(imgObj.bboxes||[])}'></div>
-                                </div>
-                            `).join('')}
-                        </div>
-                        ${classItem.images.length > 5 ? `
-                        <button class="load-more-btn" onclick="loadMoreImages(${index}, '${classItem.label}')">
-                            Load More (${Math.max(classItem.images.length - 5, 0)} more)
-                        </button>
-                        ` : ''}
-                    </div>
-                </div>
-            `).join('');
+            currentImages.forEach((imgObj, i) => {
+                const card = document.createElement('div');
+                card.className = 'image-card';
+                card.dataset.index = i;
 
-            // After rendering, initialize image bbox overlays
-            initializeImageItems();
-        }
+                const img = document.createElement('img');
+                img.src = imageUrl(imgObj);
+                img.alt = imgObj.original_class_name || entry.class_name;
+                img.loading = 'lazy';
 
-        // Load more images for a specific class
-        function loadMoreImages(classIndex, classLabel) {
-            const originalClass = allClasses.find(c => String(c.label) === String(classLabel));
-            const imagesGrid = document.getElementById(`images-grid-${classIndex}`);
-            const loadMoreBtn = imagesGrid ? imagesGrid.nextElementSibling : null;
-            if (!originalClass || !imagesGrid) return;
-            // If currently showing only 5 (initial state), expand to all
-            if (imagesGrid.children.length <= 5) {
-                imagesGrid.innerHTML = originalClass.images.map(imgObj => `
-                    <div class="image-item" onclick='openModal("${imgObj.image}", ${JSON.stringify(imgObj.bboxes||[])})'>
-                        <img src="${imgObj.image}" alt="${originalClass.class_name}" loading="lazy">
-                        <div class="bbox-layer" data-bboxes='${JSON.stringify(imgObj.bboxes||[])}'></div>
-                    </div>
-                `).join('');
-                if (loadMoreBtn) {
-                    loadMoreBtn.textContent = 'Show Less';
-                    loadMoreBtn.onclick = () => loadLessImages(classIndex, classLabel);
-                }
-                initializeImageItems();
-            }
-        }
+                const bboxLayer = document.createElement('div');
+                bboxLayer.className = 'bbox-layer';
 
-        // Show less images (back to 5)
-        function loadLessImages(classIndex, classLabel) {
-            const originalClass = allClasses.find(c => String(c.label) === String(classLabel));
-            const imagesGrid = document.getElementById(`images-grid-${classIndex}`);
-            const loadMoreBtn = imagesGrid ? imagesGrid.nextElementSibling : null;
-            if (!originalClass || !imagesGrid) return;
-            imagesGrid.innerHTML = originalClass.images.slice(0, 5).map(imgObj => `
-                <div class="image-item" onclick='openModal("${imgObj.image}", ${JSON.stringify(imgObj.bboxes||[])})'>
-                    <img src="${imgObj.image}" alt="${originalClass.class_name}" loading="lazy">
-                    <div class="bbox-layer" data-bboxes='${JSON.stringify(imgObj.bboxes||[])}'></div>
-                </div>
-            `).join('');
-            initializeImageItems();
-            if (loadMoreBtn) {
-                loadMoreBtn.textContent = `Load More (${Math.max(originalClass.images.length - 5, 0)} more)`;
-                loadMoreBtn.onclick = () => loadMoreImages(classIndex, classLabel);
-            }
-        }
+                const hoverInfo = document.createElement('div');
+                hoverInfo.className = 'card-hover-info';
+                hoverInfo.innerHTML =
+                    '<div class="card-filename">' + escHtml(imgObj.image) + '</div>' +
+                    '<div class="card-annotator">by ' + escHtml(imgObj.annotator || '—') + '</div>';
 
-        // Search functionality
-        function filterClasses(searchTerm) {
-            const term = (searchTerm || '').toString().trim().toLowerCase();
-            if (!term) {
-                filteredClasses = [...allClasses];
-            } else {
-                filteredClasses = allClasses.filter(classItem => 
-                    (classItem.class_name || '').toString().toLowerCase().includes(term) ||
-                    (classItem.label || '').toString().toLowerCase().includes(term)
-                );
-            }
-            displayClasses();
-        }
+                card.appendChild(img);
+                card.appendChild(bboxLayer);
+                card.appendChild(hoverInfo);
+                grid.appendChild(card);
 
-        // Modal functionality
-        function openModal(imagePath, bboxes) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            const modalLayer = document.getElementById('modalBboxLayer');
-            const caption = document.getElementById('modalCaption');
-            modal.style.display = 'block';
-            modalImg.src = imagePath;
-            modalLayer.dataset.bboxes = JSON.stringify(bboxes || []);
-            const filename = (imagePath || '').toString().split('/').pop().split('?')[0].split('#')[0];
-            caption.textContent = filename || '';
-            // draw after image loads
-            modalImg.onload = function() {
-                drawBboxesOnModal();
-            }
-        }
+                card.addEventListener('click', () => openModal(i));
 
-        // Close modal
-        document.querySelector('.close').onclick = function() {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            const caption = document.getElementById('modalCaption');
-            modal.style.display = 'none';
-            modalImg.src = '';
-            caption.textContent = '';
-        }
-
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            const modal = document.getElementById('imageModal');
-            if (event.target === modal) {
-                modal.style.display = 'none';
-                document.getElementById('modalImage').src = '';
-                document.getElementById('modalCaption').textContent = '';
-            }
-        }
-
-        // Wire up search and toggle
-        document.getElementById('searchInput').addEventListener('input', function(e) {
-            filterClasses(e.target.value);
-        });
-
-        document.getElementById('modeToggle').addEventListener('change', function(e) {
-            mode = e.target.checked ? 'multiple' : 'single';
-            // Keep left label as 'Single' and right as 'Multiple', highlight active one
-            const left = document.getElementById('modeLabel');
-            const right = document.getElementById('modeOpposite');
-            left.textContent = 'Single';
-            right.textContent = 'Multiple';
-            if (mode === 'single') {
-                left.classList.add('active');
-                right.classList.remove('active');
-            } else {
-                left.classList.remove('active');
-                right.classList.add('active');
-            }
-            loadClasses();
-        });
-
-        // BBox toggle wiring
-        document.getElementById('bboxToggle').addEventListener('change', function(e) {
-            showBboxes = !!e.target.checked;
-            updateAllBboxesVisibility();
-        });
-
-        // Load classes when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            // Ensure labels and visual state are correct on initial load
-            const left = document.getElementById('modeLabel');
-            const right = document.getElementById('modeOpposite');
-            // static text
-            left.textContent = 'Single';
-            right.textContent = 'Multiple';
-            // set checkbox to reflect default mode
-            const toggle = document.getElementById('modeToggle');
-            toggle.checked = (mode === 'multiple');
-            if (mode === 'single') {
-                left.classList.add('active');
-                right.classList.remove('active');
-            } else {
-                left.classList.remove('active');
-                right.classList.add('active');
-            }
-            // initialize bbox toggle
-            const bboxToggle = document.getElementById('bboxToggle');
-            bboxToggle.checked = showBboxes;
-            bboxToggle.dispatchEvent(new Event('change'));
-            loadClasses();
-        });
-
-        // Initialize image items: attach load handlers and draw boxes if enabled
-        function initializeImageItems() {
-            const items = document.querySelectorAll('.image-item');
-            items.forEach(item => {
-                const img = item.querySelector('img');
-                const layer = item.querySelector('.bbox-layer');
-                if (!img || !layer) return;
-                const bboxes = layer.dataset.bboxes ? JSON.parse(layer.dataset.bboxes) : [];
-                // clear any existing rects
-                layer.innerHTML = '';
-
-                function draw() {
-                    layer.innerHTML = '';
-                    if (!showBboxes || !bboxes || bboxes.length === 0) return;
-                    const nw = img.naturalWidth || img.width;
-                    const nh = img.naturalHeight || img.height;
-                    if (!nw || !nh) return;
-                    const containerW = item.clientWidth;
-                    const containerH = item.clientHeight;
-                    const dispW = img.clientWidth;
-                    const dispH = img.clientHeight;
-                    // object-fit: cover -> image fills container, possibly cropped. Use uniform scale.
-                    const scale = Math.max(dispW / nw, dispH / nh);
-                    const displayedWidth = nw * scale;
-                    const displayedHeight = nh * scale;
-                    const offsetX = (containerW - displayedWidth) / 2;
-                    const offsetY = (containerH - displayedHeight) / 2;
-                    bboxes.forEach(b => {
-                        const [x1, y1, x2, y2] = b;
-                        const left = x1 * scale + offsetX;
-                        const top = y1 * scale + offsetY;
-                        const width = Math.max(0, (x2 - x1) * scale);
-                        const height = Math.max(0, (y2 - y1) * scale);
-                        const box = document.createElement('div');
-                        box.className = 'bbox-rect';
-                        box.style.left = left + 'px';
-                        box.style.top = top + 'px';
-                        box.style.width = width + 'px';
-                        box.style.height = height + 'px';
-                        layer.appendChild(box);
-                    });
-                }
-
-                if (img.complete) draw();
-                else img.onload = draw;
-                // redraw on window resize to keep overlay aligned
-                window.addEventListener('resize', draw);
+                // Draw bboxes when image loads
+                img.addEventListener('load', () => drawCardBbox(card, img, bboxLayer, imgObj));
+                if (img.complete) drawCardBbox(card, img, bboxLayer, imgObj);
             });
         }
 
-        // Draw bboxes in the modal
-        function drawBboxesOnModal() {
-            const modalImg = document.getElementById('modalImage');
-            const layer = document.getElementById('modalBboxLayer');
+        // ── Draw bbox on a card ──
+        function drawCardBbox(card, img, layer, imgObj) {
             layer.innerHTML = '';
             if (!showBboxes) return;
-            const bboxes = layer.dataset.bboxes ? JSON.parse(layer.dataset.bboxes) : [];
-            if (!bboxes || bboxes.length === 0) return;
-            const nw = modalImg.naturalWidth || modalImg.width;
-            const nh = modalImg.naturalHeight || modalImg.height;
+            const bboxes = imgObj.bboxes || [];
+            if (!bboxes.length) return;
+            const bbox = bboxes[0]; // at most one per spec
+            if (!bbox) return;
+            const coords = bbox.coordinates;
+            if (!coords || coords.length < 4) return;
+            drawRect(layer, img, coords);
+        }
+
+        function drawRect(layer, img, coords) {
+            const [x1, y1, x2, y2] = coords;
+            const nw = img.naturalWidth;
+            const nh = img.naturalHeight;
             if (!nw || !nh) return;
-            const dispW = modalImg.clientWidth;
-            const dispH = modalImg.clientHeight;
-            // Container is same size as modalImage's rendered box; because object-fit: contain, center offsets possible
-            const wrapper = modalImg.parentElement; // the relative wrapper
-            const offsetX = (wrapper.clientWidth - dispW) / 2;
-            const offsetY = (wrapper.clientHeight - dispH) / 2;
-            const scaleX = dispW / nw;
-            const scaleY = dispH / nh;
-            bboxes.forEach(b => {
-                const [x1, y1, x2, y2] = b;
-                const left = x1 * scaleX + offsetX;
-                const top = y1 * scaleY + offsetY;
-                const width = Math.max(0, (x2 - x1) * scaleX);
-                const height = Math.max(0, (y2 - y1) * scaleY);
-                const box = document.createElement('div');
-                box.className = 'bbox-rect';
-                box.style.left = left + 'px';
-                box.style.top = top + 'px';
-                box.style.width = width + 'px';
-                box.style.height = height + 'px';
-                layer.appendChild(box);
+            const dw = img.clientWidth;
+            const dh = img.clientHeight;
+            // object-fit: cover → uniform scale that fills container
+            const scale = Math.max(dw / nw, dh / nh);
+            const dispW = nw * scale;
+            const dispH = nh * scale;
+            const ox = (dw - dispW) / 2;
+            const oy = (dh - dispH) / 2;
+            const rect = document.createElement('div');
+            rect.className = 'bbox-rect';
+            rect.style.left   = (x1 * scale + ox) + 'px';
+            rect.style.top    = (y1 * scale + oy) + 'px';
+            rect.style.width  = Math.max(0, (x2 - x1) * scale) + 'px';
+            rect.style.height = Math.max(0, (y2 - y1) * scale) + 'px';
+            layer.appendChild(rect);
+        }
+
+        // ── Redraw all card bboxes ──
+        function refreshAllCardBboxes() {
+            const grid = document.getElementById('imageGrid');
+            const cards = grid.querySelectorAll('.image-card');
+            cards.forEach(card => {
+                const i = Number(card.dataset.index);
+                const imgObj = currentImages[i];
+                if (!imgObj) return;
+                const img = card.querySelector('img');
+                const layer = card.querySelector('.bbox-layer');
+                drawCardBbox(card, img, layer, imgObj);
             });
         }
 
-        function updateAllBboxesVisibility() {
-            // thumbnails
-            initializeImageItems();
-            // modal if open
+        // ── Modal ──
+        function openModal(index) {
+            const imgObj = currentImages[index];
+            if (!imgObj) return;
+
             const modal = document.getElementById('imageModal');
-            if (modal.style.display === 'block') {
-                drawBboxesOnModal();
-            }
+            const img = document.getElementById('modalImg');
+            const layer = document.getElementById('modalBboxLayer');
+            const meta = document.getElementById('modalMeta');
+
+            img.src = imageUrl(imgObj);
+            img.alt = imgObj.original_class_name || '';
+            layer.innerHTML = '';
+
+            // Metadata
+            const rows = [
+                ['Image name', imgObj.image],
+                ['Original class name', imgObj.original_class_name || '—'],
+                ['Annotator', imgObj.annotator || '—'],
+                ['Original class', imgObj.original_class || '—'],
+            ];
+            meta.innerHTML = rows.map(([k, v]) =>
+                '<div class="modal-meta-row">' +
+                '<span class="modal-meta-key">' + escHtml(k) + '</span>' +
+                '<span class="modal-meta-val">' + escHtml(v) + '</span>' +
+                '</div>'
+            ).join('');
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            // Draw bbox after image load
+            img.onload = () => drawModalBbox(img, layer, imgObj);
+            if (img.complete) drawModalBbox(img, layer, imgObj);
         }
+
+        function drawModalBbox(img, layer, imgObj) {
+            layer.innerHTML = '';
+            if (!showBboxes) return;
+            const bboxes = imgObj.bboxes || [];
+            if (!bboxes.length) return;
+            const bbox = bboxes[0];
+            if (!bbox) return;
+            const coords = bbox.coordinates;
+            if (!coords || coords.length < 4) return;
+            drawModalRect(layer, img, coords);
+        }
+
+        function drawModalRect(layer, img, coords) {
+            const [x1, y1, x2, y2] = coords;
+            const nw = img.naturalWidth;
+            const nh = img.naturalHeight;
+            if (!nw || !nh) return;
+            const dw = img.clientWidth;
+            const dh = img.clientHeight;
+            // object-fit: none in modal (actual displayed size = clientWidth/clientHeight)
+            const scaleX = dw / nw;
+            const scaleY = dh / nh;
+            const rect = document.createElement('div');
+            rect.className = 'bbox-rect';
+            rect.style.left   = (x1 * scaleX) + 'px';
+            rect.style.top    = (y1 * scaleY) + 'px';
+            rect.style.width  = Math.max(0, (x2 - x1) * scaleX) + 'px';
+            rect.style.height = Math.max(0, (y2 - y1) * scaleY) + 'px';
+            layer.appendChild(rect);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+            document.getElementById('modalImg').src = '';
+            document.getElementById('modalBboxLayer').innerHTML = '';
+        }
+
+        // ── Search logic ──
+        async function doSearch(query, errorEl) {
+            errorEl.textContent = '';
+            const ok = await ensureData();
+            if (!ok) {
+                errorEl.textContent = 'No results found or invalid query.';
+                return;
+            }
+            const entry = resolveQuery(query);
+            if (!entry) {
+                errorEl.textContent = 'No results found or invalid query.';
+                return;
+            }
+            // First successful search: hide hero, show header+results
+            const hero = document.getElementById('hero');
+            const header = document.getElementById('app-header');
+            const results = document.getElementById('results');
+            hero.classList.add('hidden');
+            header.classList.add('visible');
+            results.classList.add('visible');
+            // Sync header input
+            document.getElementById('headerInput').value = query;
+            document.getElementById('header-error').textContent = '';
+            // Render
+            renderResults(entry);
+            window.scrollTo({ top: 0 });
+        }
+
+        // ── Wire up hero search ──
+        document.getElementById('heroBtn').addEventListener('click', () => {
+            doSearch(document.getElementById('heroInput').value, document.getElementById('heroError'));
+        });
+        document.getElementById('heroInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                doSearch(document.getElementById('heroInput').value, document.getElementById('heroError'));
+            }
+        });
+
+        // ── Wire up header search ──
+        document.getElementById('headerBtn').addEventListener('click', () => {
+            doSearch(document.getElementById('headerInput').value, document.getElementById('header-error'));
+        });
+        document.getElementById('headerInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                doSearch(document.getElementById('headerInput').value, document.getElementById('header-error'));
+            }
+        });
+
+        // ── BBox toggle ──
+        document.getElementById('bboxToggle').addEventListener('change', function () {
+            showBboxes = this.checked;
+            refreshAllCardBboxes();
+            // Redraw modal bbox if open
+            const modal = document.getElementById('imageModal');
+            if (modal.classList.contains('open')) {
+                const img = document.getElementById('modalImg');
+                const layer = document.getElementById('modalBboxLayer');
+                // find current image object from src
+                const src = img.src;
+                const imgObj = currentImages.find(o => imageUrl(o) === src);
+                if (imgObj) drawModalBbox(img, layer, imgObj);
+            }
+        });
+
+        // ── Modal close ──
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        document.getElementById('imageModal').addEventListener('click', e => {
+            if (e.target === document.getElementById('imageModal')) closeModal();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ── Utility ──
+        function escHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Redraw bboxes on window resize
+        window.addEventListener('resize', refreshAllCardBboxes);
     </script>
 </body>
 </html>
