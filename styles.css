@@ -90,7 +90,6 @@ html, body {
     gap: 0.6rem;
 }
 .search-input {
-    flex: 1;
     background: var(--bg);
     border: 1.5px solid var(--border);
     border-radius: 8px;
@@ -130,6 +129,62 @@ html, body {
     color: var(--red);
     font-size: 0.88rem;
     min-height: 1.2em;
+}
+
+/* ─── AUTOCOMPLETE DROPDOWN ─── */
+.autocomplete-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+.autocomplete-wrap .search-input {
+    width: 100%;
+}
+.autocomplete-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    z-index: 1000;
+    max-height: 260px;
+    overflow-y: auto;
+    display: none;
+}
+.autocomplete-dropdown.open {
+    display: block;
+}
+.autocomplete-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+}
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+.autocomplete-item:hover,
+.autocomplete-item.active {
+    background: rgba(47,191,145,0.12);
+}
+.autocomplete-item-label {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.78rem;
+    min-width: 28px;
+    flex-shrink: 0;
+}
+.autocomplete-item-name {
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* ─── STICKY HEADER (results state) ─── */
@@ -319,8 +374,7 @@ html, body {
 }
 .bbox-rect {
     position: absolute;
-    border: 2px solid #ff5050;
-    background: rgba(255,80,80,0.08);
+    border: 2px solid;
     box-sizing: border-box;
 }
 
@@ -432,6 +486,69 @@ html, body {
 }
 [data-theme="light"] #imageModal {
     background: rgba(0,0,0,0.7);
+}
+
+/* ─── BBOX FLAG FILTERS ─── */
+.bbox-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    flex-basis: 100%;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--border);
+}
+.bbox-filter-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    margin-right: 0.2rem;
+}
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem 0.2rem 0.4rem;
+    border: 1.5px solid var(--c, #888);
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.15s, background 0.15s;
+    background: transparent;
+}
+.filter-chip:has(input:not(:checked)) {
+    opacity: 0.35;
+}
+.filter-chip input {
+    display: none;
+}
+.filter-all-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.2rem 0.6rem;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+    margin-left: 0.2rem;
+}
+.filter-all-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.filter-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c, #888);
+    flex-shrink: 0;
 }
 
 /* ─── THEME TOGGLE BUTTON ─── */
