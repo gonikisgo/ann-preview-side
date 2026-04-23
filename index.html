@@ -257,7 +257,7 @@
 
                 card.addEventListener('click', () => openImagePage(i));
                 card.addEventListener('mouseenter', () => {
-                    hoverTimeout = setTimeout(() => showHoverPreview(imgObj), 1500);
+                    hoverTimeout = setTimeout(() => showHoverPreview(imgObj), 1000);
                 });
                 card.addEventListener('mouseleave', () => hideHoverPreview());
 
