@@ -395,98 +395,124 @@ html, body {
     pointer-events: none;
 }
 
-/* ─── MODAL ─── */
-#imageModal {
+/* ─── IMAGE PAGE ─── */
+#image-page {
     display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: rgba(0,0,0,0.85);
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    animation: modalIn 0.2s ease both;
+    padding: 1.5rem 1.2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeInUp 0.3s ease both;
 }
-#imageModal.open {
+#image-page.visible {
+    display: block;
+}
+.img-page-topbar {
     display: flex;
-}
-@keyframes modalIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-.modal-inner {
-    position: relative;
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 1rem;
-    max-width: 900px;
-    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
 }
-.modal-close {
-    position: absolute;
-    top: -40px;
-    right: 0;
+.img-page-back {
     background: none;
-    border: none;
-    color: #fff;
-    font-size: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
     cursor: pointer;
-    line-height: 1;
-    opacity: 0.7;
-    transition: opacity 0.15s;
+    font-size: 0.88rem;
+    padding: 0.35rem 0.8rem;
+    transition: color 0.15s, border-color 0.15s;
 }
-.modal-close:hover { opacity: 1; }
-.modal-img-wrap {
-    position: relative;
+.img-page-back:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.img-page-counter {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+.img-page-frame {
     display: flex;
     align-items: center;
+    gap: 12px;
     justify-content: center;
+    margin-bottom: 1.2rem;
+}
+.img-page-img-wrap {
+    position: relative;
     border-radius: 10px;
     overflow: hidden;
-    max-height: 70vh;
     flex: 1;
     min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface2);
 }
-.modal-img-wrap img {
+.img-page-img-wrap img {
     max-width: 100%;
-    max-height: 70vh;
+    max-height: 72vh;
     display: block;
     border-radius: 10px;
 }
-.modal-img-wrap .bbox-layer {
+.img-page-img-wrap .bbox-layer {
     border-radius: 10px;
 }
-.modal-meta {
+.img-page-arrow {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1.6rem;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    flex-shrink: 0;
+    line-height: 1;
+}
+.img-page-arrow:hover:not(:disabled) {
+    background: rgba(47,191,145,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: scale(1.1);
+}
+.img-page-arrow:disabled {
+    opacity: 0.22;
+    cursor: default;
+}
+.img-page-meta {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 1rem 1.4rem;
-    width: 100%;
     font-size: 0.88rem;
     line-height: 1.7;
 }
-.modal-meta-row {
+.img-page-meta-row {
     display: flex;
     gap: 0.5rem;
 }
-.modal-meta-key {
+.img-page-meta-key {
     color: var(--text-muted);
     min-width: 160px;
 }
-.modal-meta-val {
+.img-page-meta-val {
     color: var(--text);
     font-weight: 500;
     word-break: break-all;
 }
 
-/* ─── ALL-LABELS LEGEND (modal) ─── */
-.modal-label-legend {
+/* ─── ALL-LABELS LEGEND (image page) ─── */
+.img-page-label-legend {
     margin-top: 0.75rem;
     padding-top: 0.75rem;
     border-top: 1px solid var(--border);
 }
-.modal-label-legend-title {
+.img-page-label-legend-title {
     font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -494,22 +520,21 @@ html, body {
     color: var(--text-muted);
     margin-bottom: 0.5rem;
 }
-.modal-label-legend-items {
+.img-page-label-legend-items {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
 }
-.modal-label-chip {
+.img-page-label-chip {
     display: inline-block;
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
     font-size: 0.72rem;
     font-weight: 600;
-    border: 1.5px solid var(--accent);
-    color: var(--accent);
+    border: 1.5px solid;
     white-space: nowrap;
 }
-.modal-label-chip-count {
+.img-page-label-chip-count {
     opacity: 0.65;
     font-weight: 400;
 }
@@ -534,9 +559,6 @@ html, body {
 }
 [data-theme="light"] #hero {
     background: radial-gradient(ellipse at 60% 40%, #d4f5ea 0%, #f6f8fa 70%);
-}
-[data-theme="light"] #imageModal {
-    background: rgba(0,0,0,0.7);
 }
 
 /* ─── BBOX FLAG FILTERS ─── */
@@ -626,46 +648,6 @@ html, body {
     background: rgba(47,191,145,0.08);
 }
 
-/* ─── MODAL NAVIGATION ─── */
-.modal-nav-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    max-width: 900px;
-    justify-content: center;
-}
-.modal-nav {
-    background: rgba(0,0,0,0.5);
-    border: none;
-    border-radius: 50%;
-    color: #fff;
-    cursor: pointer;
-    font-size: 1.6rem;
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s, transform 0.15s;
-    flex-shrink: 0;
-    line-height: 1;
-}
-.modal-nav:hover:not(:disabled) {
-    background: rgba(47,191,145,0.75);
-    transform: scale(1.1);
-}
-.modal-nav:disabled {
-    opacity: 0.22;
-    cursor: default;
-}
-.modal-counter {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    text-align: center;
-}
-
 /* ─── STATS SECTION ─── */
 .stats-section {
     margin-top: 1.6rem;
@@ -719,8 +701,8 @@ html, body {
     .image-grid {
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     }
-    .modal-meta-key {
+    .img-page-meta-key {
         min-width: 120px;
     }
-    .modal-nav { width: 36px; height: 36px; min-width: 36px; font-size: 1.2rem; }
+    .img-page-arrow { width: 36px; height: 36px; min-width: 36px; font-size: 1.2rem; }
 }
