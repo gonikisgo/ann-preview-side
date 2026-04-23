@@ -539,6 +539,70 @@ html, body {
     font-weight: 400;
 }
 
+/* ─── HOVER PREVIEW ─── */
+#hover-preview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.8);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    pointer-events: none;
+    animation: fadeInUp 0.18s ease both;
+}
+#hover-preview.visible {
+    display: flex;
+}
+.hover-preview-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 860px;
+    width: 100%;
+}
+.hover-preview-img-wrap {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hover-preview-img-wrap img {
+    max-width: 100%;
+    max-height: 65vh;
+    display: block;
+    border-radius: 10px;
+}
+.hover-preview-img-wrap .bbox-layer {
+    border-radius: 10px;
+}
+.hover-preview-meta {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1.2rem;
+    width: 100%;
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+.hover-preview-meta-row {
+    display: flex;
+    gap: 0.5rem;
+}
+.hover-preview-meta-key {
+    color: var(--text-muted);
+    min-width: 140px;
+}
+.hover-preview-meta-val {
+    color: var(--text);
+    font-weight: 500;
+    word-break: break-all;
+}
+
 /* ─── EMPTY / LOADING ─── */
 .info-msg {
     text-align: center;

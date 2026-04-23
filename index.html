@@ -99,6 +99,17 @@
         <div class="img-page-meta" id="imgPageMeta"></div>
     </div>
 
+    <!-- ── HOVER PREVIEW ── -->
+    <div id="hover-preview">
+        <div class="hover-preview-inner">
+            <div class="hover-preview-img-wrap">
+                <img id="hoverPreviewImg" src="" alt="">
+                <div class="bbox-layer" id="hoverPreviewBboxLayer"></div>
+            </div>
+            <div class="hover-preview-meta" id="hoverPreviewMeta"></div>
+        </div>
+    </div>
+
     <script>
         'use strict';
 
@@ -111,6 +122,7 @@
         let currentImages = []; // images for current search result
         let currentEntry = null;
         let currentImageIndex = -1; // index of currently viewed image on image page
+        let hoverTimeout = null;
         let imgObserver = null; // IntersectionObserver for lazy loading
         let statsData = null;   // per-class stats for chart
 
@@ -244,6 +256,10 @@
                 grid.appendChild(card);
 
                 card.addEventListener('click', () => openImagePage(i));
+                card.addEventListener('mouseenter', () => {
+                    hoverTimeout = setTimeout(() => showHoverPreview(imgObj), 1500);
+                });
+                card.addEventListener('mouseleave', () => hideHoverPreview());
 
                 // Draw bboxes when image loads
                 img.addEventListener('load', () => drawCardBbox(card, img, bboxLayer, imgObj));
@@ -426,8 +442,38 @@
             });
         }
 
+        // ── Hover preview ──
+        function showHoverPreview(imgObj) {
+            const img = document.getElementById('hoverPreviewImg');
+            const layer = document.getElementById('hoverPreviewBboxLayer');
+            img.src = imageUrl(imgObj);
+            img.alt = imgObj.original_class_name || '';
+            layer.innerHTML = '';
+            const rows = [
+                ['Image name', imgObj.image],
+                ['Original class', imgObj.original_class_name || '—'],
+                ['Annotator', imgObj.annotator || '—'],
+            ];
+            document.getElementById('hoverPreviewMeta').innerHTML = rows.map(([k, v]) =>
+                '<div class="hover-preview-meta-row">' +
+                '<span class="hover-preview-meta-key">' + escHtml(k) + '</span>' +
+                '<span class="hover-preview-meta-val">' + escHtml(v) + '</span>' +
+                '</div>'
+            ).join('');
+            document.getElementById('hover-preview').classList.add('visible');
+            img.onload = () => drawImagePageBbox(img, layer, imgObj);
+            if (img.complete && img.naturalWidth) drawImagePageBbox(img, layer, imgObj);
+        }
+
+        function hideHoverPreview() {
+            clearTimeout(hoverTimeout);
+            hoverTimeout = null;
+            document.getElementById('hover-preview').classList.remove('visible');
+        }
+
         // ── Image page ──
         function openImagePage(index) {
+            hideHoverPreview();
             currentImageIndex = index;
             const url = new URL(window.location.href);
             url.searchParams.set('img', index);
