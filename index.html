@@ -357,22 +357,6 @@
             return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
         }
 
-        // ── Per-label colors for "All Labels" mode ──
-        function hslToHex(h, s, l) {
-            s /= 100; l /= 100;
-            const a = s * Math.min(l, 1 - l);
-            const f = n => {
-                const k = (n + h / 30) % 12;
-                return Math.round(255 * (l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1)));
-            };
-            return '#' + [f(0), f(8), f(4)].map(v => v.toString(16).padStart(2, '0')).join('');
-        }
-
-        function getLabelColor(label) {
-            const hue = ((Number(label) * 137.508) % 360 + 360) % 360;
-            return hslToHex(hue, 65, 55);
-        }
-
         // ── Draw bbox on a card ──
         function drawCardBbox(card, img, layer, imgObj) {
             layer.innerHTML = '';
@@ -384,7 +368,7 @@
                         if (!bbox || !bboxPassesFilter(bbox)) return;
                         const coords = bbox.coordinates;
                         if (!coords || coords.length < 4) return;
-                        drawRect(layer, img, coords, getLabelColor(ann.label));
+                        drawRect(layer, img, coords, getBboxColor(bbox));
                     });
                 });
             } else {
@@ -545,8 +529,7 @@
                         '<div class="img-page-label-legend-items">' +
                         annotations.map(ann => {
                             const count = ann.bboxes.filter(b => b && bboxPassesFilter(b)).length;
-                            const color = getLabelColor(ann.label);
-                            return '<span class="img-page-label-chip" style="border-color:' + color + ';color:' + color + '">' +
+                            return '<span class="img-page-label-chip">' +
                                 escHtml(ann.label) + ': ' + escHtml(ann.class_name) +
                                 ' <span class="img-page-label-chip-count">(' + count + ')</span>' +
                                 '</span>';
@@ -567,7 +550,7 @@
                         if (!bbox || !bboxPassesFilter(bbox)) return;
                         const coords = bbox.coordinates;
                         if (!coords || coords.length < 4) return;
-                        drawImagePageRect(layer, img, coords, getLabelColor(ann.label), ann.label + ': ' + ann.class_name);
+                        drawImagePageRect(layer, img, coords, getBboxColor(bbox), ann.label + ': ' + ann.class_name);
                     });
                 });
             } else {
