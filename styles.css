@@ -377,6 +377,23 @@ html, body {
     border: 2px solid;
     box-sizing: border-box;
 }
+.bbox-label-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 0.05rem 0.3rem;
+    border-radius: 0 0 4px 0;
+    color: #fff;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    pointer-events: none;
+}
 
 /* ─── MODAL ─── */
 #imageModal {
@@ -465,6 +482,40 @@ html, body {
     word-break: break-all;
 }
 
+/* ─── ALL-LABELS LEGEND (modal) ─── */
+.modal-label-legend {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+.modal-label-legend-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+.modal-label-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+.modal-label-chip {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    white-space: nowrap;
+}
+.modal-label-chip-count {
+    opacity: 0.65;
+    font-weight: 400;
+}
+
 /* ─── EMPTY / LOADING ─── */
 .info-msg {
     text-align: center;
@@ -525,6 +576,11 @@ html, body {
 }
 .filter-chip:has(input:not(:checked)) {
     opacity: 0.35;
+}
+.flag-img-count {
+    font-size: 0.7rem;
+    font-weight: 400;
+    opacity: 0.6;
 }
 .filter-chip input {
     display: none;
