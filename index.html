@@ -82,20 +82,31 @@
         <div class="image-grid" id="imageGrid"></div>
     </main>
 
-    <!-- ── MODAL ── -->
-    <div id="imageModal" role="dialog" aria-modal="true" aria-label="Image preview">
-        <div class="modal-inner">
-            <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-            <div class="modal-nav-row">
-                <button class="modal-nav" id="modalPrev" aria-label="Previous image">&#8249;</button>
-                <div class="modal-img-wrap" id="modalImgWrap">
-                    <img id="modalImg" src="" alt="">
-                    <div class="bbox-layer" id="modalBboxLayer"></div>
-                </div>
-                <button class="modal-nav" id="modalNext" aria-label="Next image">&#8250;</button>
+    <!-- ── IMAGE PAGE ── -->
+    <div id="image-page">
+        <div class="img-page-topbar">
+            <button class="img-page-back" id="imgPageBack">&#8592; Back to gallery</button>
+            <span class="img-page-counter" id="imgPageCounter"></span>
+        </div>
+        <div class="img-page-frame">
+            <button class="img-page-arrow" id="imgPagePrev" aria-label="Previous image">&#8249;</button>
+            <div class="img-page-img-wrap" id="imgPageImgWrap">
+                <img id="imgPageImg" src="" alt="">
+                <div class="bbox-layer" id="imgPageBboxLayer"></div>
             </div>
-            <div class="modal-counter" id="modalCounter"></div>
-            <div class="modal-meta" id="modalMeta"></div>
+            <button class="img-page-arrow" id="imgPageNext" aria-label="Next image">&#8250;</button>
+        </div>
+        <div class="img-page-meta" id="imgPageMeta"></div>
+    </div>
+
+    <!-- ── HOVER PREVIEW ── -->
+    <div id="hover-preview">
+        <div class="hover-preview-inner">
+            <div class="hover-preview-img-wrap">
+                <img id="hoverPreviewImg" src="" alt="">
+                <div class="bbox-layer" id="hoverPreviewBboxLayer"></div>
+            </div>
+            <div class="hover-preview-meta" id="hoverPreviewMeta"></div>
         </div>
     </div>
 
@@ -110,7 +121,8 @@
         const visibleFlags = new Set(['none', 'crowd', 'reflected', 'rendition', 'text']);
         let currentImages = []; // images for current search result
         let currentEntry = null;
-        let currentModalIndex = -1; // currently open modal image index
+        let currentImageIndex = -1; // index of currently viewed image on image page
+        let hoverTimeout = null;
         let imgObserver = null; // IntersectionObserver for lazy loading
         let statsData = null;   // per-class stats for chart
 
@@ -163,6 +175,15 @@
             }
 
             return null;
+        }
+
+        // ── View management ──
+        function showView(view) {
+            // view: 'hero' | 'gallery' | 'image'
+            document.getElementById('hero').classList.toggle('hidden', view !== 'hero');
+            document.getElementById('app-header').classList.toggle('visible', view !== 'hero');
+            document.getElementById('results').classList.toggle('visible', view === 'gallery');
+            document.getElementById('image-page').classList.toggle('visible', view === 'image');
         }
 
         // ── Build image URL ──
@@ -234,7 +255,11 @@
                 card.appendChild(hoverInfo);
                 grid.appendChild(card);
 
-                card.addEventListener('click', () => openModal(i));
+                card.addEventListener('click', () => openImagePage(i));
+                card.addEventListener('mouseenter', () => {
+                    hoverTimeout = setTimeout(() => showHoverPreview(imgObj), 1000);
+                });
+                card.addEventListener('mouseleave', () => hideHoverPreview());
 
                 // Draw bboxes when image loads
                 img.addEventListener('load', () => drawCardBbox(card, img, bboxLayer, imgObj));
@@ -332,22 +357,6 @@
             return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
         }
 
-        // ── Per-label colors for "All Labels" mode ──
-        function hslToHex(h, s, l) {
-            s /= 100; l /= 100;
-            const a = s * Math.min(l, 1 - l);
-            const f = n => {
-                const k = (n + h / 30) % 12;
-                return Math.round(255 * (l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1)));
-            };
-            return '#' + [f(0), f(8), f(4)].map(v => v.toString(16).padStart(2, '0')).join('');
-        }
-
-        function getLabelColor(label) {
-            const hue = ((Number(label) * 137.508) % 360 + 360) % 360;
-            return hslToHex(hue, 65, 55);
-        }
-
         // ── Draw bbox on a card ──
         function drawCardBbox(card, img, layer, imgObj) {
             layer.innerHTML = '';
@@ -359,7 +368,7 @@
                         if (!bbox || !bboxPassesFilter(bbox)) return;
                         const coords = bbox.coordinates;
                         if (!coords || coords.length < 4) return;
-                        drawRect(layer, img, coords, getLabelColor(ann.label));
+                        drawRect(layer, img, coords, getBboxColor(bbox));
                     });
                 });
             } else {
@@ -417,42 +426,89 @@
             });
         }
 
-        // ── Modal ──
-        function openModal(index) {
+        // ── Hover preview ──
+        function showHoverPreview(imgObj) {
+            const img = document.getElementById('hoverPreviewImg');
+            const layer = document.getElementById('hoverPreviewBboxLayer');
+            img.src = imageUrl(imgObj);
+            img.alt = imgObj.original_class_name || '';
+            layer.innerHTML = '';
+            const rows = [
+                ['Image name', imgObj.image],
+                ['Original class', imgObj.original_class_name || '—'],
+                ['Annotator', imgObj.annotator || '—'],
+            ];
+            document.getElementById('hoverPreviewMeta').innerHTML = rows.map(([k, v]) =>
+                '<div class="hover-preview-meta-row">' +
+                '<span class="hover-preview-meta-key">' + escHtml(k) + '</span>' +
+                '<span class="hover-preview-meta-val">' + escHtml(v) + '</span>' +
+                '</div>'
+            ).join('');
+            document.getElementById('hover-preview').classList.add('visible');
+            img.onload = () => drawImagePageBbox(img, layer, imgObj);
+            if (img.complete && img.naturalWidth) drawImagePageBbox(img, layer, imgObj);
+        }
+
+        function hideHoverPreview() {
+            clearTimeout(hoverTimeout);
+            hoverTimeout = null;
+            document.getElementById('hover-preview').classList.remove('visible');
+        }
+
+        // ── Image page ──
+        function openImagePage(index) {
+            hideHoverPreview();
+            currentImageIndex = index;
+            const url = new URL(window.location.href);
+            url.searchParams.set('img', index);
+            history.pushState(null, '', url.toString());
+            renderImagePage(index);
+            showView('image');
+            window.scrollTo({ top: 0 });
+        }
+
+        function navigateImagePage(index) {
+            if (index < 0 || index >= currentImages.length) return;
+            currentImageIndex = index;
+            const url = new URL(window.location.href);
+            url.searchParams.set('img', index);
+            history.pushState(null, '', url.toString());
+            renderImagePage(index);
+            window.scrollTo({ top: 0 });
+        }
+
+        function renderImagePage(index) {
             const imgObj = currentImages[index];
             if (!imgObj) return;
+            currentImageIndex = index;
 
-            currentModalIndex = index;
-
-            const modal = document.getElementById('imageModal');
-            const img = document.getElementById('modalImg');
-            const layer = document.getElementById('modalBboxLayer');
-            const meta = document.getElementById('modalMeta');
-            const counter = document.getElementById('modalCounter');
-            const prevBtn = document.getElementById('modalPrev');
-            const nextBtn = document.getElementById('modalNext');
+            const img = document.getElementById('imgPageImg');
+            const layer = document.getElementById('imgPageBboxLayer');
 
             img.src = imageUrl(imgObj);
             img.alt = imgObj.original_class_name || '';
             layer.innerHTML = '';
 
-            // Update navigation buttons and counter
-            prevBtn.disabled = index <= 0;
-            nextBtn.disabled = index >= currentImages.length - 1;
-            counter.textContent = 'Image ' + (index + 1) + ' / ' + currentImages.length;
+            document.getElementById('imgPagePrev').disabled = index <= 0;
+            document.getElementById('imgPageNext').disabled = index >= currentImages.length - 1;
+            document.getElementById('imgPageCounter').textContent =
+                'Image ' + (index + 1) + ' / ' + currentImages.length;
 
-            // Metadata
-            renderModalMeta(meta, imgObj);
+            renderImagePageMeta(document.getElementById('imgPageMeta'), imgObj);
 
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-
-            // Draw bbox after image load
-            img.onload = () => drawModalBbox(img, layer, imgObj);
-            if (img.complete) drawModalBbox(img, layer, imgObj);
+            img.onload = () => drawImagePageBbox(img, layer, imgObj);
+            if (img.complete && img.naturalWidth) drawImagePageBbox(img, layer, imgObj);
         }
 
-        function renderModalMeta(meta, imgObj) {
+        function goBackToGallery() {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('img');
+            history.pushState(null, '', url.toString());
+            showView('gallery');
+            window.scrollTo({ top: 0 });
+        }
+
+        function renderImagePageMeta(meta, imgObj) {
             const rows = [
                 ['Image name', imgObj.image],
                 ['Original class name', imgObj.original_class_name || '—'],
@@ -460,22 +516,22 @@
                 ['Original class', imgObj.original_class || '—'],
             ];
             let html = rows.map(([k, v]) =>
-                '<div class="modal-meta-row">' +
-                '<span class="modal-meta-key">' + escHtml(k) + '</span>' +
-                '<span class="modal-meta-val">' + escHtml(v) + '</span>' +
+                '<div class="img-page-meta-row">' +
+                '<span class="img-page-meta-key">' + escHtml(k) + '</span>' +
+                '<span class="img-page-meta-val">' + escHtml(v) + '</span>' +
                 '</div>'
             ).join('');
             if (showAllLabelBboxes && imageAnnotationIndex) {
                 const annotations = imageAnnotationIndex.get(imgObj.image) || [];
                 if (annotations.length > 0) {
-                    html += '<div class="modal-label-legend">' +
-                        '<div class="modal-label-legend-title">Labels on this image:</div>' +
-                        '<div class="modal-label-legend-items">' +
+                    html += '<div class="img-page-label-legend">' +
+                        '<div class="img-page-label-legend-title">Labels on this image:</div>' +
+                        '<div class="img-page-label-legend-items">' +
                         annotations.map(ann => {
                             const count = ann.bboxes.filter(b => b && bboxPassesFilter(b)).length;
-                            return '<span class="modal-label-chip">' +
+                            return '<span class="img-page-label-chip">' +
                                 escHtml(ann.label) + ': ' + escHtml(ann.class_name) +
-                                ' <span class="modal-label-chip-count">(' + count + ')</span>' +
+                                ' <span class="img-page-label-chip-count">(' + count + ')</span>' +
                                 '</span>';
                         }).join('') +
                         '</div></div>';
@@ -484,7 +540,7 @@
             meta.innerHTML = html;
         }
 
-        function drawModalBbox(img, layer, imgObj) {
+        function drawImagePageBbox(img, layer, imgObj) {
             layer.innerHTML = '';
             if (!showBboxes) return;
             if (showAllLabelBboxes && imageAnnotationIndex) {
@@ -494,7 +550,7 @@
                         if (!bbox || !bboxPassesFilter(bbox)) return;
                         const coords = bbox.coordinates;
                         if (!coords || coords.length < 4) return;
-                        drawModalRect(layer, img, coords, getLabelColor(ann.label), ann.label + ': ' + ann.class_name);
+                        drawImagePageRect(layer, img, coords, getBboxColor(bbox), ann.label + ': ' + ann.class_name);
                     });
                 });
             } else {
@@ -504,12 +560,12 @@
                     if (!bbox) return;
                     const coords = bbox.coordinates;
                     if (!coords || coords.length < 4) return;
-                    drawModalRect(layer, img, coords, getBboxColor(bbox));
+                    drawImagePageRect(layer, img, coords, getBboxColor(bbox));
                 });
             }
         }
 
-        function drawModalRect(layer, img, coords, color, labelText) {
+        function drawImagePageRect(layer, img, coords, color, labelText) {
             color = color || '#ff5050';
             const [x1, y1, x2, y2] = coords;
             const nw = img.naturalWidth;
@@ -519,7 +575,6 @@
             const dh = img.clientHeight;
             const scaleX = dw / nw;
             const scaleY = dh / nh;
-            // Calculate offset of image within the bbox-layer container
             const layerRect = layer.getBoundingClientRect();
             const imgRect = img.getBoundingClientRect();
             const ox = imgRect.left - layerRect.left;
@@ -542,15 +597,6 @@
             layer.appendChild(rect);
         }
 
-        function closeModal() {
-            const modal = document.getElementById('imageModal');
-            modal.classList.remove('open');
-            document.body.style.overflow = '';
-            document.getElementById('modalImg').src = '';
-            document.getElementById('modalBboxLayer').innerHTML = '';
-            currentModalIndex = -1;
-        }
-
         // ── Search logic ──
         async function doSearch(query, errorEl) {
             errorEl.textContent = '';
@@ -564,23 +610,16 @@
                 errorEl.textContent = 'No results found or invalid query.';
                 return;
             }
-            // Update URL with resolved label
+            // Update URL with resolved label, clear any open image
             const url = new URL(window.location.href);
             url.searchParams.set('search', entry.label);
+            url.searchParams.delete('img');
             history.pushState(null, '', url.toString());
 
-            // First successful search: hide hero, show header+results
-            const hero = document.getElementById('hero');
-            const header = document.getElementById('app-header');
-            const results = document.getElementById('results');
-            hero.classList.add('hidden');
-            header.classList.add('visible');
-            results.classList.add('visible');
-            // Sync header input
             document.getElementById('headerInput').value = query;
             document.getElementById('header-error').textContent = '';
-            // Render
             renderResults(entry);
+            showView('gallery');
             window.scrollTo({ top: 0 });
         }
 
@@ -710,14 +749,10 @@
 
         // ── Header title → back to home ──
         function goHome() {
-            const hero = document.getElementById('hero');
-            const header = document.getElementById('app-header');
-            const results = document.getElementById('results');
-            hero.classList.remove('hidden');
-            header.classList.remove('visible');
-            results.classList.remove('visible');
+            showView('hero');
             const url = new URL(window.location.href);
             url.searchParams.delete('search');
+            url.searchParams.delete('img');
             history.pushState(null, '', url.toString());
             document.getElementById('heroInput').value = '';
             document.getElementById('heroError').textContent = '';
@@ -736,12 +771,12 @@
         function redrawAllBboxes() {
             updateCardVisibility();
             refreshAllCardBboxes();
-            const modal = document.getElementById('imageModal');
-            if (modal.classList.contains('open') && currentModalIndex >= 0) {
-                const img = document.getElementById('modalImg');
-                const layer = document.getElementById('modalBboxLayer');
-                const imgObj = currentImages[currentModalIndex];
-                if (imgObj) drawModalBbox(img, layer, imgObj);
+            const imagePage = document.getElementById('image-page');
+            if (imagePage.classList.contains('visible') && currentImageIndex >= 0) {
+                const img = document.getElementById('imgPageImg');
+                const layer = document.getElementById('imgPageBboxLayer');
+                const imgObj = currentImages[currentImageIndex];
+                if (imgObj) drawImagePageBbox(img, layer, imgObj);
             }
         }
 
@@ -759,10 +794,10 @@
         document.getElementById('allLabelsToggle').addEventListener('change', function () {
             showAllLabelBboxes = this.checked;
             redrawAllBboxes();
-            // Refresh modal meta (legend) if modal is open
-            if (document.getElementById('imageModal').classList.contains('open') && currentModalIndex >= 0) {
-                const imgObj = currentImages[currentModalIndex];
-                if (imgObj) renderModalMeta(document.getElementById('modalMeta'), imgObj);
+            const imagePage = document.getElementById('image-page');
+            if (imagePage.classList.contains('visible') && currentImageIndex >= 0) {
+                const imgObj = currentImages[currentImageIndex];
+                if (imgObj) renderImagePageMeta(document.getElementById('imgPageMeta'), imgObj);
             }
         });
 
@@ -794,28 +829,25 @@
             redrawAllBboxes();
         });
 
-        // ── Modal close & navigation ──
-        document.getElementById('modalClose').addEventListener('click', closeModal);
-        document.getElementById('imageModal').addEventListener('click', e => {
-            if (e.target === document.getElementById('imageModal')) closeModal();
+        // ── Image page navigation ──
+        document.getElementById('imgPageBack').addEventListener('click', goBackToGallery);
+        document.getElementById('imgPagePrev').addEventListener('click', () => {
+            if (currentImageIndex > 0) navigateImagePage(currentImageIndex - 1);
         });
-        document.getElementById('modalPrev').addEventListener('click', () => {
-            if (currentModalIndex > 0) openModal(currentModalIndex - 1);
-        });
-        document.getElementById('modalNext').addEventListener('click', () => {
-            if (currentModalIndex < currentImages.length - 1) openModal(currentModalIndex + 1);
+        document.getElementById('imgPageNext').addEventListener('click', () => {
+            if (currentImageIndex < currentImages.length - 1) navigateImagePage(currentImageIndex + 1);
         });
         document.addEventListener('keydown', e => {
-            const modal = document.getElementById('imageModal');
-            if (!modal.classList.contains('open')) return;
+            const imagePage = document.getElementById('image-page');
+            if (!imagePage.classList.contains('visible')) return;
             if (e.key === 'Escape') {
-                closeModal();
+                goBackToGallery();
             } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
                 e.preventDefault();
-                if (currentModalIndex > 0) openModal(currentModalIndex - 1);
+                if (currentImageIndex > 0) navigateImagePage(currentImageIndex - 1);
             } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
                 e.preventDefault();
-                if (currentModalIndex < currentImages.length - 1) openModal(currentModalIndex + 1);
+                if (currentImageIndex < currentImages.length - 1) navigateImagePage(currentImageIndex + 1);
             }
         });
 
@@ -936,19 +968,82 @@
         window.addEventListener('resize', () => {
             refreshAllCardBboxes();
             if (statsData) renderStatsChart();
+            const imagePage = document.getElementById('image-page');
+            if (imagePage.classList.contains('visible') && currentImageIndex >= 0) {
+                const img = document.getElementById('imgPageImg');
+                const layer = document.getElementById('imgPageBboxLayer');
+                const imgObj = currentImages[currentImageIndex];
+                if (imgObj) drawImagePageBbox(img, layer, imgObj);
+            }
+        });
+
+        // ── Browser back/forward ──
+        window.addEventListener('popstate', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const searchParam = params.get('search');
+            const imgParam = params.get('img');
+
+            if (!searchParam) {
+                showView('hero');
+                return;
+            }
+
+            await ensureData();
+            const entry = resolveQuery(searchParam);
+            if (!entry) return;
+
+            if (!currentEntry || currentEntry.label !== entry.label) {
+                renderResults(entry);
+                document.getElementById('headerInput').value = searchParam;
+            }
+
+            if (imgParam !== null) {
+                const index = parseInt(imgParam, 10);
+                if (!isNaN(index) && index >= 0 && index < currentImages.length) {
+                    renderImagePage(index);
+                    showView('image');
+                    return;
+                }
+            }
+            showView('gallery');
+            window.scrollTo({ top: 0 });
         });
 
         // ── URL routing: auto-search on page load ──
         (async function initFromUrl() {
             const params = new URLSearchParams(window.location.search);
             const searchParam = params.get('search');
-            if (searchParam) {
-                document.getElementById('heroInput').value = searchParam;
-                await doSearch(searchParam, document.getElementById('heroError'));
-            } else {
-                // Pre-load data in background so stats chart appears immediately
+            const imgParam = params.get('img');
+
+            if (!searchParam) {
                 ensureData();
+                return;
             }
+
+            document.getElementById('heroInput').value = searchParam;
+            const ok = await ensureData();
+            if (!ok) return;
+
+            const entry = resolveQuery(searchParam);
+            if (!entry) return;
+
+            // Canonicalise URL on load (use resolved label, preserve img if present)
+            const url = new URL(window.location.href);
+            url.searchParams.set('search', entry.label);
+            history.replaceState(null, '', url.toString());
+
+            document.getElementById('headerInput').value = searchParam;
+            renderResults(entry);
+
+            if (imgParam !== null) {
+                const index = parseInt(imgParam, 10);
+                if (!isNaN(index) && index >= 0 && index < currentImages.length) {
+                    renderImagePage(index);
+                    showView('image');
+                    return;
+                }
+            }
+            showView('gallery');
         })();
     </script>
 </body>
