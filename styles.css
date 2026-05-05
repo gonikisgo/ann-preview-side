@@ -693,6 +693,35 @@ html, body {
     flex-shrink: 0;
 }
 
+/* ─── COMPARE LINK ─── */
+.compare-link-hero {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.45rem 1rem;
+    transition: color 0.15s, border-color 0.15s;
+}
+.compare-link-hero:hover { color: var(--accent); border-color: var(--accent); }
+
+.compare-link-header {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.35rem 0.7rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s, border-color 0.15s;
+}
+.compare-link-header:hover { color: var(--accent); border-color: var(--accent); }
+
 /* ─── THEME TOGGLE BUTTON ─── */
 .theme-btn {
     background: none;
