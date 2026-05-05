@@ -693,6 +693,24 @@ html, body {
     flex-shrink: 0;
 }
 
+/* ─── COMPARE DATASETS LINK ─── */
+.compare-link {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.35rem 0.7rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s, border-color 0.15s;
+}
+.compare-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
 /* ─── THEME TOGGLE BUTTON ─── */
 .theme-btn {
     background: none;
