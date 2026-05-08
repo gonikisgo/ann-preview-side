@@ -627,20 +627,65 @@ html, body {
 
 [data-theme="hc-dark"] {
     --bg:          #000000;
-    --surface:     #0d0d0d;
-    --surface2:    #1a1a1a;
-    --border:      #444444;
+    --surface:     #000000;
+    --surface2:    #000000;
+    --border:      #ffffff;
     --text:        #ffffff;
-    --text-muted:  #bbbbbb;
-    --accent:      #00ff99;
-    --accent-dark: #00cc77;
-    --accent-light:#33ffaa;
+    --text-muted:  #cccccc;
+    --accent:      #ffffff;
+    --accent-dark: #ffffff;
+    --accent-light:#ffffff;
     --red:         #ff5555;
     --radius:      14px;
-    --shadow:      0 8px 32px rgba(0,0,0,0.95);
+    --shadow:      0 0 0 1px #ffffff;
 }
 [data-theme="hc-dark"] #hero {
     background: #000000;
+}
+
+/* Search button: drop green gradient, use black + white outline */
+[data-theme="hc-dark"] .search-btn {
+    background: #000000;
+    border: 1.5px solid #ffffff;
+    color: #ffffff;
+}
+[data-theme="hc-dark"] .search-btn:hover { opacity: 0.75; transform: none; }
+
+/* Toggle: unchecked = black fill + white ring; checked = white fill + black knob */
+[data-theme="hc-dark"] .toggle-track {
+    background: #000000;
+    box-shadow: inset 0 0 0 1.5px #ffffff;
+}
+[data-theme="hc-dark"] .toggle-switch input:checked + .toggle-track {
+    background: #ffffff;
+    box-shadow: none;
+}
+[data-theme="hc-dark"] .toggle-switch input:checked + .toggle-track::after {
+    background: #000000;
+}
+
+/* Image page arrows and back button */
+[data-theme="hc-dark"] .img-page-arrow:hover:not(:disabled) {
+    background: rgba(255,255,255,0.08);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* Autocomplete highlight */
+[data-theme="hc-dark"] .autocomplete-item:hover,
+[data-theme="hc-dark"] .autocomplete-item.active {
+    background: rgba(255,255,255,0.12);
+}
+
+/* Card hover: use white border accent */
+[data-theme="hc-dark"] .image-card:hover {
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* Hover preview backdrop */
+[data-theme="hc-dark"] #hover-preview {
+    background: rgba(0,0,0,0.96);
 }
 
 /* ─── BBOX FLAG FILTERS ─── */
