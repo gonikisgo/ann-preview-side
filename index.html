@@ -852,19 +852,24 @@
         });
 
         // ── Theme toggle ──
+        const THEMES = ['light', 'dark', 'hc-dark'];
+        const THEME_ICONS  = { light: '☀️', dark: '🌙', 'hc-dark': '★☽' };
+        const THEME_TITLES = { light: 'Light mode', dark: 'Dark mode', 'hc-dark': 'High contrast dark' };
+
         function applyTheme(theme) {
             document.documentElement.dataset.theme = theme;
             const btn = document.getElementById('themeBtn');
-            btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-            btn.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+            btn.textContent = THEME_ICONS[theme];
+            btn.title = THEME_TITLES[theme] + ' — click to switch';
+            btn.setAttribute('aria-label', THEME_TITLES[theme]);
             localStorage.setItem('theme', theme);
-            // Re-render stats chart with updated colors
             if (statsData) renderStatsChart();
         }
-        // Apply saved theme on load (default: light)
         applyTheme(localStorage.getItem('theme') || 'light');
         document.getElementById('themeBtn').addEventListener('click', () => {
-            applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+            const current = document.documentElement.dataset.theme;
+            const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+            applyTheme(next);
         });
 
         // ── Dataset Statistics ──

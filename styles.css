@@ -625,6 +625,24 @@ html, body {
     background: radial-gradient(ellipse at 60% 40%, #d4f5ea 0%, #f6f8fa 70%);
 }
 
+[data-theme="hc-dark"] {
+    --bg:          #000000;
+    --surface:     #0d0d0d;
+    --surface2:    #1a1a1a;
+    --border:      #444444;
+    --text:        #ffffff;
+    --text-muted:  #bbbbbb;
+    --accent:      #00ff99;
+    --accent-dark: #00cc77;
+    --accent-light:#33ffaa;
+    --red:         #ff5555;
+    --radius:      14px;
+    --shadow:      0 8px 32px rgba(0,0,0,0.95);
+}
+[data-theme="hc-dark"] #hero {
+    background: #000000;
+}
+
 /* ─── BBOX FLAG FILTERS ─── */
 .bbox-filters {
     display: flex;
