@@ -722,27 +722,65 @@ html, body {
 #hcBrightnessWrap {
     display: none;
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 6px);
     right: 0;
     background: #000000;
     border: 1px solid var(--hc-white, #ffffff);
-    border-radius: 8px;
-    padding: 7px 12px;
+    border-radius: 6px;
+    padding: 5px 8px;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     z-index: 300;
     white-space: nowrap;
 }
 #hcBrightnessWrap.visible { display: flex; }
+
 #hcBrightness {
-    width: 90px;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 64px;
+    height: 2px;
+    background: transparent;
+    border: none;
+    outline: none;
     cursor: pointer;
-    accent-color: var(--hc-white, #ffffff);
 }
+#hcBrightness::-webkit-slider-runnable-track {
+    height: 1.5px;
+    background: transparent;
+    border: 1px solid var(--hc-white, #ffffff);
+    border-radius: 1px;
+}
+#hcBrightness::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 9px;
+    height: 9px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px solid var(--hc-white, #ffffff);
+    cursor: pointer;
+}
+#hcBrightness::-moz-range-track {
+    height: 1.5px;
+    background: transparent;
+    border: 1px solid var(--hc-white, #ffffff);
+    border-radius: 1px;
+}
+#hcBrightness::-moz-range-thumb {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px solid var(--hc-white, #ffffff);
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
 #hcBrightnessVal {
-    font-size: 0.72rem;
+    font-size: 0.65rem;
     color: var(--hc-white, #ffffff);
-    min-width: 32px;
+    min-width: 28px;
     text-align: right;
 }
 
