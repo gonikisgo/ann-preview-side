@@ -629,15 +629,15 @@ html, body {
     --bg:          #000000;
     --surface:     #000000;
     --surface2:    #000000;
-    --border:      #ffffff;
-    --text:        #ffffff;
-    --text-muted:  #cccccc;
-    --accent:      #ffffff;
-    --accent-dark: #ffffff;
-    --accent-light:#ffffff;
+    --border:      var(--hc-white, #ffffff);
+    --text:        var(--hc-white, #ffffff);
+    --text-muted:  var(--hc-white, #ffffff);
+    --accent:      var(--hc-white, #ffffff);
+    --accent-dark: var(--hc-white, #ffffff);
+    --accent-light:var(--hc-white, #ffffff);
     --red:         #ff5555;
     --radius:      14px;
-    --shadow:      0 0 0 1px #ffffff;
+    --shadow:      0 0 0 1px var(--hc-white, #ffffff);
 }
 [data-theme="hc-dark"] #hero {
     background: #000000;
@@ -646,34 +646,34 @@ html, body {
 /* Search button: drop green gradient, use black + white outline */
 [data-theme="hc-dark"] .search-btn {
     background: #000000;
-    border: 1.5px solid #ffffff;
-    color: #ffffff;
+    border: 1.5px solid var(--hc-white, #ffffff);
+    color: var(--hc-white, #ffffff);
 }
 [data-theme="hc-dark"] .search-btn:hover { opacity: 0.75; transform: none; }
 
 /* Toggle: outline track always; knob is hollow when off, filled when on */
 [data-theme="hc-dark"] .toggle-track {
     background: transparent;
-    box-shadow: inset 0 0 0 1.5px #ffffff;
+    box-shadow: inset 0 0 0 1.5px var(--hc-white, #ffffff);
 }
 [data-theme="hc-dark"] .toggle-track::after {
     background: transparent;
-    box-shadow: inset 0 0 0 1.5px #ffffff;
+    box-shadow: inset 0 0 0 1.5px var(--hc-white, #ffffff);
 }
 [data-theme="hc-dark"] .toggle-switch input:checked + .toggle-track {
     background: transparent;
-    box-shadow: inset 0 0 0 1.5px #ffffff;
+    box-shadow: inset 0 0 0 1.5px var(--hc-white, #ffffff);
 }
 [data-theme="hc-dark"] .toggle-switch input:checked + .toggle-track::after {
-    background: #ffffff;
+    background: var(--hc-white, #ffffff);
     box-shadow: none;
 }
 
-/* Image page arrows and back button */
+/* Image page arrows */
 [data-theme="hc-dark"] .img-page-arrow:hover:not(:disabled) {
     background: rgba(255,255,255,0.08);
-    border-color: #ffffff;
-    color: #ffffff;
+    border-color: var(--hc-white, #ffffff);
+    color: var(--hc-white, #ffffff);
     transform: scale(1.1);
 }
 
@@ -683,9 +683,9 @@ html, body {
     background: rgba(255,255,255,0.12);
 }
 
-/* Card hover: use white border accent */
+/* Card hover */
 [data-theme="hc-dark"] .image-card:hover {
-    box-shadow: 0 0 0 2px #ffffff;
+    box-shadow: 0 0 0 2px var(--hc-white, #ffffff);
 }
 
 /* Hover preview backdrop */
@@ -693,27 +693,57 @@ html, body {
     background: rgba(0,0,0,0.96);
 }
 
-/* Dim displayed images */
+/* Images: brightness controlled by slider (default 1 = 100%) */
 [data-theme="hc-dark"] .image-card img,
 [data-theme="hc-dark"] .img-page-img-wrap img,
 [data-theme="hc-dark"] .hover-preview-img-wrap img {
-    filter: brightness(0.65);
+    filter: brightness(var(--hc-brightness, 1));
 }
 
-/* Logo as white outline text */
+/* Logo as scaled outline text */
 [data-theme="hc-dark"] .hero-title {
     color: transparent;
-    -webkit-text-stroke: 1px #ffffff;
+    -webkit-text-stroke: 1px var(--hc-white, #ffffff);
 }
 [data-theme="hc-dark"] .header-title {
     color: transparent;
-    -webkit-text-stroke: 0.4px #ffffff;
+    -webkit-text-stroke: 0.4px var(--hc-white, #ffffff);
 }
-
-/* Results heading as white outline text */
 [data-theme="hc-dark"] .results-heading {
     color: transparent;
-    -webkit-text-stroke: 0.7px #ffffff;
+    -webkit-text-stroke: 0.7px var(--hc-white, #ffffff);
+}
+
+/* ─── BRIGHTNESS SLIDER (HC dark only) ─── */
+.theme-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+#hcBrightnessWrap {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #000000;
+    border: 1px solid var(--hc-white, #ffffff);
+    border-radius: 8px;
+    padding: 7px 12px;
+    align-items: center;
+    gap: 8px;
+    z-index: 300;
+    white-space: nowrap;
+}
+#hcBrightnessWrap.visible { display: flex; }
+#hcBrightness {
+    width: 90px;
+    cursor: pointer;
+    accent-color: var(--hc-white, #ffffff);
+}
+#hcBrightnessVal {
+    font-size: 0.72rem;
+    color: var(--hc-white, #ffffff);
+    min-width: 32px;
+    text-align: right;
 }
 
 /* ─── BBOX FLAG FILTERS ─── */
