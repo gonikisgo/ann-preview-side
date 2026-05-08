@@ -783,6 +783,19 @@ html, body {
     min-width: 28px;
     text-align: right;
 }
+#hcRedBtn {
+    background: none;
+    border: 1px solid var(--hc-white, #ffffff);
+    border-radius: 4px;
+    color: var(--hc-white, #ffffff);
+    cursor: pointer;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    transition: opacity .15s;
+}
+#hcRedBtn:hover { opacity: 0.7; }
 
 /* ─── BBOX FLAG FILTERS ─── */
 .bbox-filters {
