@@ -651,17 +651,22 @@ html, body {
 }
 [data-theme="hc-dark"] .search-btn:hover { opacity: 0.75; transform: none; }
 
-/* Toggle: unchecked = black fill + white ring; checked = white fill + black knob */
+/* Toggle: outline track always; knob is hollow when off, filled when on */
 [data-theme="hc-dark"] .toggle-track {
-    background: #000000;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px #ffffff;
+}
+[data-theme="hc-dark"] .toggle-track::after {
+    background: transparent;
     box-shadow: inset 0 0 0 1.5px #ffffff;
 }
 [data-theme="hc-dark"] .toggle-switch input:checked + .toggle-track {
-    background: #ffffff;
-    box-shadow: none;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px #ffffff;
 }
 [data-theme="hc-dark"] .toggle-switch input:checked + .toggle-track::after {
-    background: #000000;
+    background: #ffffff;
+    box-shadow: none;
 }
 
 /* Image page arrows and back button */
