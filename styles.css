@@ -688,6 +688,20 @@ html, body {
     background: rgba(0,0,0,0.96);
 }
 
+/* Dim displayed images */
+[data-theme="hc-dark"] .image-card img,
+[data-theme="hc-dark"] .img-page-img-wrap img,
+[data-theme="hc-dark"] .hover-preview-img-wrap img {
+    filter: brightness(0.65);
+}
+
+/* Logo as white outline text */
+[data-theme="hc-dark"] .hero-title,
+[data-theme="hc-dark"] .header-title {
+    color: transparent;
+    -webkit-text-stroke: 1px #ffffff;
+}
+
 /* ─── BBOX FLAG FILTERS ─── */
 .bbox-filters {
     display: flex;
