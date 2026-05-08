@@ -696,10 +696,19 @@ html, body {
 }
 
 /* Logo as white outline text */
-[data-theme="hc-dark"] .hero-title,
-[data-theme="hc-dark"] .header-title {
+[data-theme="hc-dark"] .hero-title {
     color: transparent;
     -webkit-text-stroke: 1px #ffffff;
+}
+[data-theme="hc-dark"] .header-title {
+    color: transparent;
+    -webkit-text-stroke: 0.4px #ffffff;
+}
+
+/* Results heading as white outline text */
+[data-theme="hc-dark"] .results-heading {
+    color: transparent;
+    -webkit-text-stroke: 0.7px #ffffff;
 }
 
 /* ─── BBOX FLAG FILTERS ─── */
