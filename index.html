@@ -67,12 +67,6 @@
             <div id="hcBrightnessWrap">
                 <input type="range" id="hcBrightness" min="40" max="100" value="100" aria-label="Brightness">
                 <span id="hcBrightnessVal">100%</span>
-                <button id="hcRedBtn" title="Toggle red mode" aria-label="Toggle red mode">
-                    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-                        <path d="M1 5 C3.5 0.5 10.5 0.5 13 5 C10.5 9.5 3.5 9.5 1 5 Z"/>
-                        <circle id="hcRedBtnPupil" cx="7" cy="5" r="2"/>
-                    </svg>
-                </button>
             </div>
         </div>
         <div id="header-error" role="alert" aria-live="polite"></div>
@@ -869,15 +863,10 @@
         const THEME_TITLES = { light: 'Light mode', dark: 'Dark mode', 'hc-dark': 'High contrast dark' };
         const ROOT = document.documentElement;
 
-        let hcRedMode = false;
-
         function applyHcBrightness(value) {
             const b = value / 100;
             const v = Math.round(255 * b);
-            const color = hcRedMode
-                ? `rgb(${v},${Math.round(30 * b)},${Math.round(30 * b)})`
-                : `rgb(${v},${v},${v})`;
-            ROOT.style.setProperty('--hc-white', color);
+            ROOT.style.setProperty('--hc-white', `rgb(${v},${v},${v})`);
             ROOT.style.setProperty('--hc-brightness', b);
             document.getElementById('hcBrightnessVal').textContent = value + '%';
             localStorage.setItem('hc-brightness', value);
@@ -910,11 +899,6 @@
         });
         document.getElementById('hcBrightness').addEventListener('input', function () {
             applyHcBrightness(Number(this.value));
-        });
-        document.getElementById('hcRedBtn').addEventListener('click', function () {
-            hcRedMode = !hcRedMode;
-            document.getElementById('hcRedBtnPupil').style.fill = hcRedMode ? 'currentColor' : 'none';
-            applyHcBrightness(Number(document.getElementById('hcBrightness').value));
         });
 
         // ── Dataset Statistics ──
