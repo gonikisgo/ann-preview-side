@@ -26,7 +26,6 @@
             </div>
             <div class="search-error" id="heroError" role="alert" aria-live="polite"></div>
         </div>
-        <a href="https://gonikisgo.github.io/imagenet-prior-annotation/" target="_blank" rel="noopener" class="compare-link-hero">Compare Prior vs ReGT →</a>
         <div class="stats-section" id="statsSection">
             <div class="stats-title">Dataset Overview &mdash; Images per Class (0–999)</div>
             <div class="stats-loading" id="statsLoading">Loading statistics…</div>
@@ -49,13 +48,6 @@
             </div>
             <button class="search-btn" id="headerBtn">Search</button>
         </div>
-        <div class="bbox-toggle-wrap">
-            <span class="bbox-toggle-label">Show Bounding Boxes</span>
-            <label class="toggle-switch" title="Toggle bounding box overlays">
-                <input type="checkbox" id="bboxToggle" aria-label="Toggle bounding box overlays">
-                <span class="toggle-track"></span>
-            </label>
-        </div>
         <div class="bbox-toggle-wrap" id="allLabelsWrap" style="display:none">
             <span class="bbox-toggle-label">All Labels</span>
             <label class="toggle-switch" title="Show bounding boxes from all labels simultaneously">
@@ -63,7 +55,13 @@
                 <span class="toggle-track"></span>
             </label>
         </div>
-        <a href="https://gonikisgo.github.io/imagenet-prior-annotation/" target="_blank" rel="noopener" class="compare-link-header">Compare datasets</a>
+        <div class="bbox-toggle-wrap">
+            <span class="bbox-toggle-label">Show Bounding Boxes</span>
+            <label class="toggle-switch" title="Toggle bounding box overlays">
+                <input type="checkbox" id="bboxToggle" aria-label="Toggle bounding box overlays">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
         <button class="theme-btn" id="themeBtn" title="Toggle light/dark theme" aria-label="Toggle theme">☀️</button>
         <div id="header-error" role="alert" aria-live="polite"></div>
         <div id="bbox-filters" class="bbox-filters" style="display:none">
@@ -249,8 +247,7 @@
                 const hoverInfo = document.createElement('div');
                 hoverInfo.className = 'card-hover-info';
                 hoverInfo.innerHTML =
-                    '<div class="card-filename">' + escHtml(imgObj.image) + '</div>' +
-                    '<div class="card-annotator">by ' + escHtml(imgObj.annotator || '—') + '</div>';
+                    '<div class="card-filename">' + escHtml(imgObj.image) + '</div>';
 
                 card.appendChild(img);
                 card.appendChild(bboxLayer);
@@ -438,7 +435,6 @@
             const rows = [
                 ['Image name', imgObj.image],
                 ['Original class', imgObj.original_class_name || '—'],
-                ['Annotator', imgObj.annotator || '—'],
             ];
             document.getElementById('hoverPreviewMeta').innerHTML = rows.map(([k, v]) =>
                 '<div class="hover-preview-meta-row">' +
@@ -514,7 +510,6 @@
             const rows = [
                 ['Image name', imgObj.image],
                 ['Original class name', imgObj.original_class_name || '—'],
-                ['Annotator', imgObj.annotator || '—'],
                 ['Original class', imgObj.original_class || '—'],
             ];
             let html = rows.map(([k, v]) =>
@@ -786,7 +781,10 @@
             showBboxes = this.checked;
             document.getElementById('bbox-filters').style.display = showBboxes ? 'flex' : 'none';
             document.getElementById('allLabelsWrap').style.display = showBboxes ? 'flex' : 'none';
-            if (!showBboxes) {
+            if (showBboxes) {
+                showAllLabelBboxes = true;
+                document.getElementById('allLabelsToggle').checked = true;
+            } else {
                 showAllLabelBboxes = false;
                 document.getElementById('allLabelsToggle').checked = false;
             }
@@ -844,10 +842,10 @@
             if (!imagePage.classList.contains('visible')) return;
             if (e.key === 'Escape') {
                 goBackToGallery();
-            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            } else if (e.key === 'ArrowLeft') {
                 e.preventDefault();
                 if (currentImageIndex > 0) navigateImagePage(currentImageIndex - 1);
-            } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            } else if (e.key === 'ArrowRight') {
                 e.preventDefault();
                 if (currentImageIndex < currentImages.length - 1) navigateImagePage(currentImageIndex + 1);
             }
