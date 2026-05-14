@@ -115,8 +115,7 @@ function renderResults(entry) {
         const hoverInfo = document.createElement('div');
         hoverInfo.className = 'card-hover-info';
         hoverInfo.innerHTML =
-            '<div class="card-filename">' + escHtml(imgObj.image) + '</div>' +
-            '<div class="card-annotator">by ' + escHtml(imgObj.annotator || '—') + '</div>';
+            '<div class="card-filename">' + escHtml(imgObj.image) + '</div>';
 
         card.appendChild(img);
         card.appendChild(bboxLayer);
@@ -284,7 +283,6 @@ function openModal(index) {
     const rows = [
         ['Image name', imgObj.image],
         ['Original class name', imgObj.original_class_name || '—'],
-        ['Annotator', imgObj.annotator || '—'],
         ['Original class', imgObj.original_class || '—'],
     ];
     meta.innerHTML = rows.map(([k, v]) =>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="assets/favicon.ico">
+<link rel="icon" href="../assets/favicon.ico">
 <title>ReImageNet — Equi Classes</title>
 <script>
   try {
@@ -199,7 +199,7 @@ html, body {
 </head>
 <body>
 <div class="topbar">
-    <a class="back-btn" href="index.html">&#8592; Back</a>
+    <a class="back-btn" href="../index.html">&#8592; Back</a>
     <span class="topbar-title">Equi Classes</span>
     <div class="topbar-right">
         <div class="bbox-toggle-wrap">
@@ -395,9 +395,9 @@ function buildGroupHtml(name, labels, labelData) {
 
 async function load() {
     const [configRes, labelRes, annRes] = await Promise.all([
-        fetch('data/class_update_config.json'),
-        fetch('data/label_to_images.json'),
-        fetch('data/image_to_annotations.json').catch(() => null),
+        fetch('../data/class_update_config.json'),
+        fetch('../data/label_to_images.json'),
+        fetch('../data/image_to_annotations.json').catch(() => null),
     ]);
     if (!configRes.ok) throw new Error('Failed to load class_update_config.json');
     if (!labelRes.ok)  throw new Error('Failed to load label_to_images.json');
