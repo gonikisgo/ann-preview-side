@@ -592,10 +592,10 @@ document.addEventListener('keydown', e => {
     if (!modal.classList.contains('open')) return;
     if (e.key === 'Escape') {
         closeModal();
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         if (currentModalIndex > 0) openModal(currentModalIndex - 1);
-    } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         if (currentModalIndex < currentImages.length - 1) openModal(currentModalIndex + 1);
     }
