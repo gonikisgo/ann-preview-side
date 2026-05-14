@@ -167,6 +167,7 @@ html, body {
     width: 100%;
     aspect-ratio: 1;
     background: var(--surface2);
+    overflow: hidden;
 }
 .eq-img-wrap img {
     width: 100%;
@@ -243,11 +244,25 @@ function shuffle(arr) {
 }
 
 function flagColor(bbox) {
-    const flags = bbox.flags || [];
-    if (flags.includes('crowd'))     return '#9933cc';
-    if (flags.includes('reflected')) return '#00bbcc';
-    if (flags.includes('rendition')) return '#ff5500';
-    if (flags.includes('text'))      return '#aaaaaa';
+    const C = bbox.crowd_flag      || false;
+    const R = bbox.reflected_flag  || false;
+    const N = bbox.rendition_flag  || false;
+    const T = bbox.ocr_needed_flag || false;
+    if ( C && R && N && T) return '#bfcc70';
+    if ( C && R && N     ) return '#44bb55';
+    if ( C && R &&  T    ) return '#aa66bb';
+    if ( C &&  N && T    ) return '#ccbb33';
+    if (  R && N && T    ) return '#ff99bb';
+    if ( C && R          ) return '#3344cc';
+    if ( C &&  N         ) return '#cc88ff';
+    if ( C &&       T    ) return '#bb55dd';
+    if (  R && N         ) return '#ff6633';
+    if (  R &&      T    ) return '#77ccaa';
+    if (       N && T    ) return '#ffaa88';
+    if ( C               ) return '#9933cc';
+    if (  R              ) return '#00bbcc';
+    if (       N         ) return '#ff5500';
+    if (            T    ) return '#aaaaaa';
     return '#ff5050';
 }
 
