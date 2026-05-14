@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/favicon.ico">
+<title>ReImageNet — Class Definitions</title>
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch(e) {}
+</script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --accent: #2fbf91;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --radius: 10px;
+}
+[data-theme="light"] {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --surface2: #eaf0f6;
+    --border: #d0d7de;
+    --text: #1c2128;
+    --text-muted: #57606a;
+}
+html, body {
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+.topbar {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    z-index: 10;
+    flex-wrap: wrap;
+}
+.back-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 0.35rem 0.8rem;
+    cursor: pointer;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+}
+.back-btn:hover { border-color: var(--accent); color: var(--accent); }
+.topbar-title { font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+.topbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.filter-input {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.88rem;
+    padding: 0.4rem 0.8rem;
+    outline: none;
+    width: 220px;
+    transition: border-color 0.2s;
+}
+.filter-input:focus { border-color: var(--accent); }
+.theme-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.35rem 0.5rem;
+    line-height: 1;
+    transition: color 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+}
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+.container { max-width: 1100px; margin: 0 auto; padding: 1.8rem 1.4rem; }
+.page-header { margin-bottom: 1.5rem; }
+.page-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; }
+.page-title .accent { color: var(--accent); }
+.page-subtitle { color: var(--text-muted); font-size: 0.92rem; }
+.status { color: var(--text-muted); padding: 3rem; text-align: center; font-size: 0.95rem; }
+.table-wrap {
+    overflow: auto;
+    max-height: calc(100vh - 190px);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+thead th {
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 0.7rem 1rem;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--surface2); }
+td { padding: 0.6rem 1rem; vertical-align: top; }
+td:first-child {
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+td:nth-child(2) { font-weight: 600; min-width: 160px; }
+td:nth-child(n+3) { color: var(--text-muted); }
+.row-count {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-top: 0.9rem;
+    padding-left: 0.2rem;
+}
+mark {
+    background: rgba(47,191,145,0.22);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+    <a class="back-btn" href="index.html">&#8592; Back</a>
+    <span class="topbar-title">Class Definitions</span>
+    <div class="topbar-right">
+        <input class="filter-input" id="filterInput" type="text" placeholder="Filter classes…" autocomplete="off">
+        <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+    </div>
+</div>
+<div class="container">
+    <div class="page-header">
+        <div class="page-title"><span class="accent">Re</span>ImageNet — Class Definitions</div>
+        <div class="page-subtitle">Definitions for all 1,000 ImageNet classes used in reannotation</div>
+    </div>
+    <div id="tableWrap"><div class="status">Loading class definitions…</div></div>
+    <div class="row-count" id="rowCount"></div>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+'use strict';
+let allRows = [];
+let headers = [];
+let cleanNames = []; // indexed 0-999, from imagenet_clean_names.json
+
+function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function highlight(s, q) {
+    const str = String(s);
+    if (!q) return escHtml(str);
+    const idx = str.toLowerCase().indexOf(q.toLowerCase());
+    if (idx < 0) return escHtml(str);
+    return escHtml(str.slice(0, idx)) +
+           '<mark>' + escHtml(str.slice(idx, idx + q.length)) + '</mark>' +
+           escHtml(str.slice(idx + q.length));
+}
+
+function renderTable(rows, query) {
+    const wrap = document.getElementById('tableWrap');
+    if (!rows.length) {
+        wrap.innerHTML = '<div class="status">No matching classes.</div>';
+        document.getElementById('rowCount').textContent = '';
+        return;
+    }
+    const numColIdx  = headers.findIndex(h => h === '#');
+    const propColIdx = headers.findIndex(h => String(h).toLowerCase().includes('proposed'));
+
+    let html = '<div class="table-wrap"><table><thead><tr>';
+    headers.forEach(h => { html += '<th>' + escHtml(String(h)) + '</th>'; });
+    html += '</tr></thead><tbody>';
+
+    rows.forEach(row => {
+        html += '<tr>';
+        headers.forEach((_, ci) => {
+            let val = row[ci] != null ? row[ci] : '';
+
+            // Fill empty "Proposed Class Name" with clean name from package
+            if (ci === propColIdx && val === '' && numColIdx >= 0) {
+                const idx = Number(row[numColIdx]);
+                if (!isNaN(idx) && idx >= 0 && idx < cleanNames.length && cleanNames[idx]) {
+                    val = cleanNames[idx];
+                }
+            }
+
+            if (ci === 1 && row[ci] != null && String(row[ci]).trim() !== '') {
+                // ImageNet class name column — link to annotation preview
+                const labelNum = numColIdx >= 0 && row[numColIdx] !== '' ? row[numColIdx] : '';
+                const searchVal = labelNum !== '' ? encodeURIComponent(labelNum) : encodeURIComponent(val);
+                html += '<td><a href="index.html?search=' + searchVal +
+                    '" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--border)"' +
+                    ' onmouseover="this.style.color=\'var(--accent)\';this.style.borderBottomColor=\'var(--accent)\'"' +
+                    ' onmouseout="this.style.color=\'inherit\';this.style.borderBottomColor=\'var(--border)\'">'+
+                    highlight(String(row[ci]), query) + '</a></td>';
+            } else {
+                html += '<td>' + highlight(val, query) + '</td>';
+            }
+        });
+        html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    wrap.innerHTML = html;
+    document.getElementById('rowCount').textContent =
+        rows.length + ' class' + (rows.length !== 1 ? 'es' : '');
+}
+
+async function loadXlsx() {
+    try {
+        const [xlsxResp, namesResp] = await Promise.all([
+            fetch('data/class_deinitions_anon.xlsx'),
+            fetch('data/imagenet_clean_names.json'),
+        ]);
+        if (!xlsxResp.ok) throw new Error('HTTP ' + xlsxResp.status);
+        if (namesResp.ok) cleanNames = await namesResp.json();
+
+        const buf = await xlsxResp.arrayBuffer();
+        const wb = XLSX.read(buf, { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+
+        // Row 0 = headers, rest = data
+        headers = (raw[0] || []).map(h => {
+            const s = String(h).trim().toLowerCase();
+            if (s === 'f name' || s === 'fname' || s === 'f_name' || s === 'f' || s === '#') return '#';
+            return String(h).trim();
+        });
+
+        // All data rows, skip only fully blank rows
+        allRows = raw.slice(1).filter(r => r.some(c => c !== ''));
+
+        renderTable(allRows, '');
+    } catch (e) {
+        document.getElementById('tableWrap').innerHTML =
+            '<div class="status">Failed to load class definitions: ' + escHtml(e.message) + '</div>';
+    }
+}
+
+document.getElementById('filterInput').addEventListener('input', function() {
+    const q = this.value.trim();
+    if (!q) { renderTable(allRows, ''); return; }
+    const ql = q.toLowerCase();
+    const numColIdx  = headers.findIndex(h => h === '#');
+    const propColIdx = headers.findIndex(h => String(h).toLowerCase().includes('proposed'));
+    const filtered = allRows.filter(row => {
+        if (headers.some((_, ci) => String(row[ci] != null ? row[ci] : '').toLowerCase().includes(ql))) return true;
+        // Also search filled-in proposed names
+        if (propColIdx >= 0 && (row[propColIdx] === '' || row[propColIdx] == null) && numColIdx >= 0) {
+            const idx = Number(row[numColIdx]);
+            if (!isNaN(idx) && idx >= 0 && idx < cleanNames.length && cleanNames[idx]) {
+                return cleanNames[idx].toLowerCase().includes(ql);
+            }
+        }
+        return false;
+    });
+    renderTable(filtered, q);
+});
+
+function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', t);
+}
+document.getElementById('themeBtn').addEventListener('click', () => {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+
+loadXlsx();
+</script>
+</body>
+</html>

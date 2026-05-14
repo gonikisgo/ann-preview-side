@@ -5,13 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="assets/favicon.ico">
     <link rel="stylesheet" href="styles.css">
-    <title>ImageNet Annotation Preview</title>
+    <title>ReImageNet</title>
 </head>
 <body>
 
+    <!-- ── LANDING PAGE ── -->
+    <div id="landing">
+        <div class="landing-title"><span class="accent">Re</span>ImageNet</div>
+        <div class="landing-subtitle">A reannotated benchmark for ImageNet — explore classes, definitions, and annotation guidelines</div>
+        <div class="landing-nav">
+            <button class="landing-card" id="landingAnnotation">
+                <div class="landing-card-icon">🔍</div>
+                <div class="landing-card-title">Annotation Preview</div>
+                <div class="landing-card-desc">Browse 1,000 classes and their reannotated images with bounding boxes</div>
+            </button>
+            <a class="landing-card" href="class-definitions.html">
+                <div class="landing-card-icon">📋</div>
+                <div class="landing-card-title">Class Definitions</div>
+                <div class="landing-card-desc">View class names and their definitions for all 1,000 ImageNet categories</div>
+            </a>
+            <a class="landing-card" href="equi-classes.html">
+                <div class="landing-card-icon">🔀</div>
+                <div class="landing-card-title">Equi Classes</div>
+                <div class="landing-card-desc">Explore equivalent class pairs with example images from our reannotations</div>
+            </a>
+            <a class="landing-card" href="guidelines_html/annotation-guidelines.html">
+                <div class="landing-card-icon">📖</div>
+                <div class="landing-card-title">Guidelines</div>
+                <div class="landing-card-desc">Read the annotation guidelines used by our annotators</div>
+            </a>
+        </div>
+    </div>
+
     <!-- ── HERO / START PAGE ── -->
-    <div id="hero">
-        <div class="hero-title">ImageNet Annotation Preview</div>
+    <div id="hero" class="hidden">
+        <button class="hero-back-btn" id="heroBackBtn">&#8592; Back</button>
+        <div class="hero-title"><span style="color:var(--accent)">Re</span>ImageNet Annotation Preview</div>
         <div class="hero-subtitle">Explore <span>1,000 classes</span> and their reannotations</div>
         <div class="search-panel" id="heroPanel">
             <span class="search-label">Search by label or class name</span>
@@ -38,7 +67,7 @@
 
     <!-- ── STICKY HEADER (shown after first search) ── -->
     <header id="app-header">
-        <span class="header-title" id="headerTitle" role="button" tabindex="0" title="Back to home">ImageNet Preview</span>
+        <span class="header-title" id="headerTitle" role="button" tabindex="0" title="Back to home">ReImageNet Preview</span>
         <div class="header-search-row">
             <div class="autocomplete-wrap">
                 <input class="search-input" id="headerInput" type="text"
@@ -51,20 +80,20 @@
         <div class="bbox-toggle-wrap">
             <span class="bbox-toggle-label">Show Bounding Boxes</span>
             <label class="toggle-switch" title="Toggle bounding box overlays">
-                <input type="checkbox" id="bboxToggle" aria-label="Toggle bounding box overlays">
+                <input type="checkbox" id="bboxToggle" checked aria-label="Toggle bounding box overlays">
                 <span class="toggle-track"></span>
             </label>
         </div>
-        <div class="bbox-toggle-wrap" id="allLabelsWrap" style="display:none">
+        <div class="bbox-toggle-wrap" id="allLabelsWrap">
             <span class="bbox-toggle-label">All Labels</span>
             <label class="toggle-switch" title="Show bounding boxes from all labels simultaneously">
-                <input type="checkbox" id="allLabelsToggle" aria-label="Show bounding boxes from all labels">
+                <input type="checkbox" id="allLabelsToggle" checked aria-label="Show bounding boxes from all labels">
                 <span class="toggle-track"></span>
             </label>
         </div>
         <button class="theme-btn" id="themeBtn" title="Toggle light/dark theme" aria-label="Toggle theme">☀️</button>
         <div id="header-error" role="alert" aria-live="polite"></div>
-        <div id="bbox-filters" class="bbox-filters" style="display:none">
+        <div id="bbox-filters" class="bbox-filters" style="display:flex">
             <span class="bbox-filter-title">Flags:</span>
             <label class="filter-chip" style="--c:#ff5050"><input type="checkbox" data-flag="none" checked><span class="filter-dot"></span>No flags<span class="flag-img-count" id="flag-count-none"></span></label>
             <label class="filter-chip" style="--c:#9933cc"><input type="checkbox" data-flag="crowd" checked><span class="filter-dot"></span>Crowd<span class="flag-img-count" id="flag-count-crowd"></span></label>
@@ -115,8 +144,8 @@
 
         const PUBLIC_URL = 'https://pub-08af02dcf9a74f79aa2af9c163360c90.r2.dev';
         let labelData = null;   // the loaded JSON
-        let showBboxes = false;
-        let showAllLabelBboxes = false;
+        let showBboxes = true;
+        let showAllLabelBboxes = true;
         let imageAnnotationIndex = null; // Map: filename → [{label, class_name, bboxes}] (precomputed)
         const visibleFlags = new Set(['none', 'crowd', 'reflected', 'rendition', 'text']);
         let currentImages = []; // images for current search result
@@ -179,9 +208,10 @@
 
         // ── View management ──
         function showView(view) {
-            // view: 'hero' | 'gallery' | 'image'
+            // view: 'landing' | 'hero' | 'gallery' | 'image'
+            document.getElementById('landing').classList.toggle('hidden', view !== 'landing');
             document.getElementById('hero').classList.toggle('hidden', view !== 'hero');
-            document.getElementById('app-header').classList.toggle('visible', view !== 'hero');
+            document.getElementById('app-header').classList.toggle('visible', view !== 'hero' && view !== 'landing');
             document.getElementById('results').classList.toggle('visible', view === 'gallery');
             document.getElementById('image-page').classList.toggle('visible', view === 'image');
         }
@@ -247,8 +277,7 @@
                 const hoverInfo = document.createElement('div');
                 hoverInfo.className = 'card-hover-info';
                 hoverInfo.innerHTML =
-                    '<div class="card-filename">' + escHtml(imgObj.image) + '</div>' +
-                    '<div class="card-annotator">by ' + escHtml(imgObj.annotator || '—') + '</div>';
+                    '<div class="card-filename">' + escHtml(imgObj.image) + '</div>';
 
                 card.appendChild(img);
                 card.appendChild(bboxLayer);
@@ -436,7 +465,6 @@
             const rows = [
                 ['Image name', imgObj.image],
                 ['Original class', imgObj.original_class_name || '—'],
-                ['Annotator', imgObj.annotator || '—'],
             ];
             document.getElementById('hoverPreviewMeta').innerHTML = rows.map(([k, v]) =>
                 '<div class="hover-preview-meta-row">' +
@@ -512,7 +540,6 @@
             const rows = [
                 ['Image name', imgObj.image],
                 ['Original class name', imgObj.original_class_name || '—'],
-                ['Annotator', imgObj.annotator || '—'],
                 ['Original class', imgObj.original_class || '—'],
             ];
             let html = rows.map(([k, v]) =>
@@ -747,9 +774,9 @@
             }
         });
 
-        // ── Header title → back to home ──
+        // ── Header title → back to landing ──
         function goHome() {
-            showView('hero');
+            showView('landing');
             const url = new URL(window.location.href);
             url.searchParams.delete('search');
             url.searchParams.delete('img');
@@ -757,6 +784,21 @@
             document.getElementById('heroInput').value = '';
             document.getElementById('heroError').textContent = '';
         }
+
+        // ── Landing → Annotation Preview ──
+        document.getElementById('landingAnnotation').addEventListener('click', () => {
+            showView('hero');
+            ensureData();
+        });
+
+        // ── Hero back → Landing ──
+        document.getElementById('heroBackBtn').addEventListener('click', () => {
+            showView('landing');
+            const url = new URL(window.location.href);
+            url.searchParams.delete('search');
+            url.searchParams.delete('img');
+            history.pushState(null, '', url.toString());
+        });
         document.getElementById('headerTitle').addEventListener('click', goHome);
         document.getElementById('headerTitle').addEventListener('keydown', e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goHome(); }
@@ -984,7 +1026,7 @@
             const imgParam = params.get('img');
 
             if (!searchParam) {
-                showView('hero');
+                showView('landing');
                 return;
             }
 
@@ -1016,9 +1058,13 @@
             const imgParam = params.get('img');
 
             if (!searchParam) {
+                showView('landing');
                 ensureData();
                 return;
             }
+
+            // Has a search param — hide landing immediately to avoid flash
+            document.getElementById('landing').classList.add('hidden');
 
             document.getElementById('heroInput').value = searchParam;
             const ok = await ensureData();
