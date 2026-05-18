@@ -1,0 +1,131 @@
+{
+  "session_id": "20250909_164152",
+  "username": "filip",
+  "start_time": "2025-09-09T16:41:52.031150",
+  "class_sessions": [
+    {
+      "class_id": "513",
+      "class_name": "cornet, horn, trumpet, trump",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-09-09T16:44:22.482891",
+      "end_time": "2025-09-09T17:00:02.631302",
+      "duration_seconds": 940,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 3,
+      "activities": [
+        {
+          "timestamp": "2025-09-09T16:45:11.345413",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025733.JPEG",
+            "image_index": 25678,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-09-09T16:54:56.150264",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025733.JPEG",
+            "duration_seconds": 584
+          }
+        },
+        {
+          "timestamp": "2025-09-09T16:54:56.154777",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00028681.JPEG",
+            "image_index": 25679,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-09T16:59:18.997342",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00028681.JPEG",
+            "duration_seconds": 262
+          }
+        },
+        {
+          "timestamp": "2025-09-09T16:59:18.997342",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00030597.JPEG",
+            "image_index": 25680,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-09T16:59:51.167475",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00030597.JPEG",
+            "duration_seconds": 32
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00025733.JPEG",
+          "image_index": 25678,
+          "persistent_visit_number": 2,
+          "start_time": "2025-09-09T16:45:11.331026",
+          "end_time": "2025-09-09T16:54:56.150264",
+          "duration_seconds": 584
+        },
+        {
+          "image_name": "ILSVRC2012_val_00028681.JPEG",
+          "image_index": 25679,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-09T16:54:56.150264",
+          "end_time": "2025-09-09T16:59:18.997342",
+          "duration_seconds": 262
+        },
+        {
+          "image_name": "ILSVRC2012_val_00030597.JPEG",
+          "image_index": 25680,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-09T16:59:18.997343",
+          "end_time": "2025-09-09T16:59:51.167475",
+          "duration_seconds": 32
+        }
+      ]
+    },
+    {
+      "class_id": "687",
+      "class_name": "organ, pipe organ",
+      "visit_number": 1,
+      "persistent_visit_number": 7,
+      "start_time": "2025-09-09T17:39:36.239908",
+      "end_time": "2025-09-09T17:39:46.050095",
+      "duration_seconds": 9,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [
+        {
+          "timestamp": "2025-09-09T17:39:37.548221",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00028681.JPEG",
+            "duration_seconds": 23
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00028681.JPEG",
+          "image_index": null,
+          "persistent_visit_number": null,
+          "start_time": "2025-09-09T17:39:13.790750",
+          "end_time": "2025-09-09T17:39:37.548221",
+          "duration_seconds": 23
+        }
+      ]
+    }
+  ],
+  "end_time": "2025-09-09T17:39:46.065818"
+}

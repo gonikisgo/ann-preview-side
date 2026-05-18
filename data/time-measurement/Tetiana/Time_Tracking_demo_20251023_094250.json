@@ -1,0 +1,186 @@
+{
+  "session_id": "20251023_094250",
+  "username": "demo",
+  "start_time": "2025-10-23T09:42:50.236793",
+  "class_sessions": [
+    {
+      "class_id": "407",
+      "class_name": "ambulance",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-23T10:00:32.413563",
+      "end_time": "2025-10-23T10:00:41.437397",
+      "duration_seconds": 9,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "565",
+      "class_name": "freight car",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-23T10:00:41.443505",
+      "end_time": "2025-10-23T10:01:02.231761",
+      "duration_seconds": 20,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "555",
+      "class_name": "fire engine, fire truck",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-23T10:01:02.241982",
+      "end_time": "2025-10-23T10:02:00.705633",
+      "duration_seconds": 58,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "407",
+      "class_name": "ambulance",
+      "visit_number": 2,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-23T10:02:00.713402",
+      "end_time": "2025-10-23T10:05:18.673743",
+      "duration_seconds": 197,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2025-10-23T10:02:24.232322",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00004496.JPEG",
+            "image_index": 20353,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-10-23T10:03:53.714338",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00004496.JPEG",
+            "duration_seconds": 89
+          }
+        },
+        {
+          "timestamp": "2025-10-23T10:04:05.236381",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001910.JPEG",
+            "image_index": 20350,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-10-23T10:04:50.117272",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001910.JPEG",
+            "duration_seconds": 44
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00004496.JPEG",
+          "image_index": 20353,
+          "persistent_visit_number": 1,
+          "start_time": "2025-10-23T10:02:24.216860",
+          "end_time": "2025-10-23T10:03:53.714328",
+          "duration_seconds": 89
+        },
+        {
+          "image_name": "ILSVRC2012_val_00001910.JPEG",
+          "image_index": 20350,
+          "persistent_visit_number": 1,
+          "start_time": "2025-10-23T10:04:05.227750",
+          "end_time": "2025-10-23T10:04:50.117262",
+          "duration_seconds": 44
+        }
+      ]
+    },
+    {
+      "class_id": "524",
+      "class_name": "cuirass",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-23T10:13:29.434216",
+      "end_time": "2025-10-23T10:13:56.356517",
+      "duration_seconds": 26,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "777",
+      "class_name": "scabbard",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-23T10:13:56.370249",
+      "end_time": "2025-10-23T10:14:00.875779",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "715",
+      "class_name": "pickelhaube",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-23T10:14:00.887124",
+      "end_time": "2025-10-23T10:15:36.688392",
+      "duration_seconds": 95,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "461",
+      "class_name": "breastplate, aegis, egis",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-23T10:15:36.700308",
+      "end_time": "2025-10-23T12:30:14.087519",
+      "duration_seconds": 8077,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "829",
+      "class_name": "streetcar, tram, tramcar, trolley, trolley car",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-23T12:30:14.096225",
+      "end_time": "2025-10-23T17:33:19.213956",
+      "duration_seconds": 18185,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2025-10-23T17:33:19.216131"
+}

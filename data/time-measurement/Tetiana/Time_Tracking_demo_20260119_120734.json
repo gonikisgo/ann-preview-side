@@ -1,0 +1,182 @@
+{
+  "session_id": "20260119_120734",
+  "username": "demo",
+  "start_time": "2026-01-19T12:07:34.953671",
+  "class_sessions": [
+    {
+      "class_id": "406",
+      "class_name": "altar",
+      "visit_number": 1,
+      "persistent_visit_number": 11,
+      "start_time": "2026-01-19T12:07:43.794792",
+      "end_time": "2026-01-19T12:17:35.857724",
+      "duration_seconds": 592,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2026-01-19T12:17:06.313269",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00044658.JPEG",
+            "image_index": 20346,
+            "persistent_visit_number": 3
+          }
+        },
+        {
+          "timestamp": "2026-01-19T12:17:28.917218",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00044658.JPEG",
+            "duration_seconds": 22
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00044658.JPEG",
+          "image_index": 20346,
+          "persistent_visit_number": 3,
+          "start_time": "2026-01-19T12:17:06.294688",
+          "end_time": "2026-01-19T12:17:28.917207",
+          "duration_seconds": 22
+        }
+      ]
+    },
+    {
+      "class_id": "706",
+      "class_name": "patio, terrace",
+      "visit_number": 1,
+      "persistent_visit_number": 14,
+      "start_time": "2026-01-19T12:17:35.873055",
+      "end_time": "2026-01-19T12:18:02.594164",
+      "duration_seconds": 26,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "406",
+      "class_name": "altar",
+      "visit_number": 2,
+      "persistent_visit_number": 12,
+      "start_time": "2026-01-19T12:18:02.610905",
+      "end_time": "2026-01-19T12:18:45.188891",
+      "duration_seconds": 42,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "706",
+      "class_name": "patio, terrace",
+      "visit_number": 2,
+      "persistent_visit_number": 15,
+      "start_time": "2026-01-19T12:18:45.206812",
+      "end_time": "2026-01-19T12:25:44.328836",
+      "duration_seconds": 419,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 3,
+      "activities": [
+        {
+          "timestamp": "2026-01-19T12:19:55.008347",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002624.JPEG",
+            "image_index": 35302,
+            "persistent_visit_number": 3
+          }
+        },
+        {
+          "timestamp": "2026-01-19T12:20:32.600847",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002624.JPEG",
+            "duration_seconds": 37
+          }
+        },
+        {
+          "timestamp": "2026-01-19T12:21:19.230692",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00011183.JPEG",
+            "image_index": 35310,
+            "persistent_visit_number": 4
+          }
+        },
+        {
+          "timestamp": "2026-01-19T12:21:31.227426",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00011183.JPEG",
+            "duration_seconds": 12
+          }
+        },
+        {
+          "timestamp": "2026-01-19T12:24:32.449222",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00042992.JPEG",
+            "image_index": 35341,
+            "persistent_visit_number": 4
+          }
+        },
+        {
+          "timestamp": "2026-01-19T12:24:43.986217",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00042992.JPEG",
+            "duration_seconds": 11
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00002624.JPEG",
+          "image_index": 35302,
+          "persistent_visit_number": 3,
+          "start_time": "2026-01-19T12:19:54.988296",
+          "end_time": "2026-01-19T12:20:32.600839",
+          "duration_seconds": 37
+        },
+        {
+          "image_name": "ILSVRC2012_val_00011183.JPEG",
+          "image_index": 35310,
+          "persistent_visit_number": 4,
+          "start_time": "2026-01-19T12:21:19.212624",
+          "end_time": "2026-01-19T12:21:31.227420",
+          "duration_seconds": 12
+        },
+        {
+          "image_name": "ILSVRC2012_val_00042992.JPEG",
+          "image_index": 35341,
+          "persistent_visit_number": 4,
+          "start_time": "2026-01-19T12:24:32.428864",
+          "end_time": "2026-01-19T12:24:43.986207",
+          "duration_seconds": 11
+        }
+      ]
+    },
+    {
+      "class_id": "425",
+      "class_name": "barn",
+      "visit_number": 1,
+      "persistent_visit_number": 6,
+      "start_time": "2026-01-19T12:25:44.348681",
+      "end_time": "2026-01-19T12:26:59.902347",
+      "duration_seconds": 75,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2026-01-19T12:26:59.903678"
+}

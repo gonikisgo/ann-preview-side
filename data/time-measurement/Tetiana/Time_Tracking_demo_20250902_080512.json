@@ -1,0 +1,77 @@
+{
+  "session_id": "20250902_080512",
+  "username": "demo",
+  "start_time": "2025-09-02T08:05:12.871702",
+  "class_sessions": [
+    {
+      "class_id": "663",
+      "class_name": "monastery",
+      "visit_number": 1,
+      "persistent_visit_number": 13,
+      "start_time": "2025-09-02T08:05:23.927076",
+      "end_time": "2025-09-02T08:19:20.240694",
+      "duration_seconds": 836,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "509",
+      "class_name": "confectionery, confectionary, candy store",
+      "visit_number": 1,
+      "persistent_visit_number": 12,
+      "start_time": "2025-09-02T08:19:20.918239",
+      "end_time": "2025-09-02T08:37:40.967342",
+      "duration_seconds": 1100,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "663",
+      "class_name": "monastery",
+      "visit_number": 2,
+      "persistent_visit_number": 14,
+      "start_time": "2025-09-02T08:37:40.970647",
+      "end_time": "2025-09-02T08:42:56.762853",
+      "duration_seconds": 315,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-09-02T08:41:24.720818",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00008955.JPEG",
+            "image_index": 33159,
+            "persistent_visit_number": 5
+          }
+        },
+        {
+          "timestamp": "2025-09-02T08:42:37.723256",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00008955.JPEG",
+            "duration_seconds": 73
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00008955.JPEG",
+          "image_index": 33159,
+          "persistent_visit_number": 5,
+          "start_time": "2025-09-02T08:41:24.713090",
+          "end_time": "2025-09-02T08:42:37.723245",
+          "duration_seconds": 73
+        }
+      ]
+    }
+  ],
+  "end_time": "2025-09-02T08:42:56.763333"
+}

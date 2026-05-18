@@ -1,0 +1,210 @@
+{
+  "session_id": "20260119_174152",
+  "username": "demo",
+  "start_time": "2026-01-19T17:41:52.866471",
+  "class_sessions": [
+    {
+      "class_id": "997",
+      "class_name": "bolete",
+      "visit_number": 1,
+      "persistent_visit_number": 9,
+      "start_time": "2026-01-19T17:42:00.194827",
+      "end_time": "2026-01-19T17:43:08.895548",
+      "duration_seconds": 68,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "992",
+      "class_name": "agaric",
+      "visit_number": 1,
+      "persistent_visit_number": 8,
+      "start_time": "2026-01-19T17:43:08.925435",
+      "end_time": "2026-01-19T17:45:28.199120",
+      "duration_seconds": 139,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "994",
+      "class_name": "stinkhorn, carrion fungus",
+      "visit_number": 1,
+      "persistent_visit_number": 6,
+      "start_time": "2026-01-19T17:45:28.217491",
+      "end_time": "2026-01-19T17:50:24.095462",
+      "duration_seconds": 295,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2026-01-19T17:47:35.244877",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00010863.JPEG",
+            "image_index": 49711,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2026-01-19T17:48:08.487238",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00010863.JPEG",
+            "duration_seconds": 33
+          }
+        },
+        {
+          "timestamp": "2026-01-19T17:48:16.485452",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00012049.JPEG",
+            "image_index": 49712,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2026-01-19T17:49:37.275167",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00012049.JPEG",
+            "duration_seconds": 80
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00010863.JPEG",
+          "image_index": 49711,
+          "persistent_visit_number": 2,
+          "start_time": "2026-01-19T17:47:35.225049",
+          "end_time": "2026-01-19T17:48:08.487230",
+          "duration_seconds": 33
+        },
+        {
+          "image_name": "ILSVRC2012_val_00012049.JPEG",
+          "image_index": 49712,
+          "persistent_visit_number": 2,
+          "start_time": "2026-01-19T17:48:16.434847",
+          "end_time": "2026-01-19T17:49:37.275158",
+          "duration_seconds": 80
+        }
+      ]
+    },
+    {
+      "class_id": "993",
+      "class_name": "gyromitra",
+      "visit_number": 1,
+      "persistent_visit_number": 7,
+      "start_time": "2026-01-19T17:50:24.116103",
+      "end_time": "2026-01-19T17:50:49.334337",
+      "duration_seconds": 25,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "995",
+      "class_name": "earthstar",
+      "visit_number": 1,
+      "persistent_visit_number": 8,
+      "start_time": "2026-01-19T17:50:49.354403",
+      "end_time": "2026-01-19T18:02:11.582435",
+      "duration_seconds": 682,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2026-01-19T17:54:43.521801",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005288.JPEG",
+            "image_index": 49752,
+            "persistent_visit_number": 3
+          }
+        },
+        {
+          "timestamp": "2026-01-19T17:58:22.998966",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005288.JPEG",
+            "duration_seconds": 219
+          }
+        },
+        {
+          "timestamp": "2026-01-19T17:58:28.302070",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00007306.JPEG",
+            "image_index": 49753,
+            "persistent_visit_number": 3
+          }
+        },
+        {
+          "timestamp": "2026-01-19T18:00:49.173131",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00007306.JPEG",
+            "duration_seconds": 140
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00005288.JPEG",
+          "image_index": 49752,
+          "persistent_visit_number": 3,
+          "start_time": "2026-01-19T17:54:43.503839",
+          "end_time": "2026-01-19T17:58:22.998957",
+          "duration_seconds": 219
+        },
+        {
+          "image_name": "ILSVRC2012_val_00007306.JPEG",
+          "image_index": 49753,
+          "persistent_visit_number": 3,
+          "start_time": "2026-01-19T17:58:28.282355",
+          "end_time": "2026-01-19T18:00:49.173120",
+          "duration_seconds": 140
+        }
+      ]
+    },
+    {
+      "class_id": "991",
+      "class_name": "coral fungus",
+      "visit_number": 1,
+      "persistent_visit_number": 7,
+      "start_time": "2026-01-19T18:02:11.613648",
+      "end_time": "2026-01-19T18:04:59.093412",
+      "duration_seconds": 167,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "995",
+      "class_name": "earthstar",
+      "visit_number": 2,
+      "persistent_visit_number": 9,
+      "start_time": "2026-01-19T18:04:59.115208",
+      "end_time": "2026-01-19T18:12:08.654018",
+      "duration_seconds": 429,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2026-01-19T18:13:52.182878"
+}

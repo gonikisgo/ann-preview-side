@@ -1,0 +1,63 @@
+{
+  "session_id": "20251014_170545",
+  "username": "kacka",
+  "start_time": "2025-10-14T17:05:45.839073",
+  "class_sessions": [
+    {
+      "class_id": "327",
+      "class_name": "starfish, sea star",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T17:05:49.295016",
+      "end_time": "2025-10-14T17:06:19.683353",
+      "duration_seconds": 30,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "17",
+      "class_name": "jay",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-14T17:07:55.364598",
+      "end_time": "2025-10-14T17:09:08.273431",
+      "duration_seconds": 72,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-10-14T17:08:02.106721",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001084.JPEG",
+            "image_index": 851,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-10-14T17:09:02.516650",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001084.JPEG",
+            "duration_seconds": 60
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00001084.JPEG",
+          "image_index": 851,
+          "persistent_visit_number": 1,
+          "start_time": "2025-10-14T17:08:02.106081",
+          "end_time": "2025-10-14T17:09:02.516650",
+          "duration_seconds": 60
+        }
+      ]
+    }
+  ],
+  "end_time": "2025-10-14T17:09:08.277404"
+}

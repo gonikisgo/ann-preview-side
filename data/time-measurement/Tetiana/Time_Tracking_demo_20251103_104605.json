@@ -1,0 +1,88 @@
+{
+  "session_id": "20251103_104605",
+  "username": "demo",
+  "start_time": "2025-11-03T10:46:05.323041",
+  "class_sessions": [
+    {
+      "class_id": "403",
+      "class_name": "aircraft carrier, carrier, flattop, attack aircraft carrier",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-11-03T10:46:15.102526",
+      "end_time": "2025-11-03T10:46:23.276761",
+      "duration_seconds": 8,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "478",
+      "class_name": "carton",
+      "visit_number": 1,
+      "persistent_visit_number": 5,
+      "start_time": "2025-11-03T10:46:23.282647",
+      "end_time": "2025-11-03T10:49:06.584192",
+      "duration_seconds": 163,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2025-11-03T10:48:03.514605",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00041798.JPEG",
+            "image_index": 23942,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-03T10:48:36.699348",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00041798.JPEG",
+            "duration_seconds": 33
+          }
+        },
+        {
+          "timestamp": "2025-11-03T10:48:36.732406",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00041631.JPEG",
+            "image_index": 23941,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-03T10:48:41.600778",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00041631.JPEG",
+            "duration_seconds": 4
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00041798.JPEG",
+          "image_index": 23942,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-03T10:48:03.501059",
+          "end_time": "2025-11-03T10:48:36.699337",
+          "duration_seconds": 33
+        },
+        {
+          "image_name": "ILSVRC2012_val_00041631.JPEG",
+          "image_index": 23941,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-03T10:48:36.699354",
+          "end_time": "2025-11-03T10:48:41.600770",
+          "duration_seconds": 4
+        }
+      ]
+    }
+  ],
+  "end_time": "2025-11-03T10:49:06.586032"
+}

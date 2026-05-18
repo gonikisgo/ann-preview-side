@@ -1,0 +1,63 @@
+{
+  "session_id": "20260209_080937",
+  "username": "demo",
+  "start_time": "2026-02-09T08:09:37.496732",
+  "class_sessions": [
+    {
+      "class_id": "884",
+      "class_name": "vault",
+      "visit_number": 1,
+      "persistent_visit_number": 10,
+      "start_time": "2026-02-09T08:09:46.957775",
+      "end_time": "2026-02-09T09:38:50.215987",
+      "duration_seconds": 5343,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "678",
+      "class_name": "neck brace",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2026-02-09T09:38:50.229705",
+      "end_time": "2026-02-09T09:43:36.443076",
+      "duration_seconds": 286,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2026-02-09T09:39:16.666685",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002650.JPEG",
+            "image_index": 33904,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2026-02-09T09:43:08.824444",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002650.JPEG",
+            "duration_seconds": 232
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00002650.JPEG",
+          "image_index": 33904,
+          "persistent_visit_number": 2,
+          "start_time": "2026-02-09T09:39:16.646389",
+          "end_time": "2026-02-09T09:43:08.824439",
+          "duration_seconds": 232
+        }
+      ]
+    }
+  ],
+  "end_time": "2026-02-09T09:43:36.443642"
+}

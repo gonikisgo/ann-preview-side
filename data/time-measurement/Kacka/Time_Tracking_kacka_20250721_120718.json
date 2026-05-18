@@ -1,0 +1,51 @@
+{
+  "session_id": "20250721_120718",
+  "username": "kacka",
+  "start_time": "2025-07-21T12:07:18.005238",
+  "class_sessions": [
+    {
+      "class_id": "0",
+      "class_name": "tench, Tinca tinca",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-07-21T12:07:44.278757",
+      "end_time": "2025-07-21T12:09:13.198082",
+      "duration_seconds": 88,
+      "grid_annotations": 2,
+      "grid_deannotations": 2,
+      "detail_views": 0,
+      "activities": [
+        {
+          "timestamp": "2025-07-21T12:08:53.710470",
+          "activity_type": "grid_annotation",
+          "details": {
+            "image_name": "ILSVRC2012_val_00011233.JPEG"
+          }
+        },
+        {
+          "timestamp": "2025-07-21T12:08:53.710470",
+          "activity_type": "grid_annotation",
+          "details": {
+            "image_name": "ILSVRC2012_val_00011993.JPEG"
+          }
+        },
+        {
+          "timestamp": "2025-07-21T12:09:10.342954",
+          "activity_type": "grid_deannotation",
+          "details": {
+            "image_name": "ILSVRC2012_val_00011233.JPEG"
+          }
+        },
+        {
+          "timestamp": "2025-07-21T12:09:10.342954",
+          "activity_type": "grid_deannotation",
+          "details": {
+            "image_name": "ILSVRC2012_val_00011993.JPEG"
+          }
+        }
+      ],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2025-07-21T12:09:13.200074"
+}

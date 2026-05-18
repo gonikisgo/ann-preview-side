@@ -1,0 +1,536 @@
+{
+  "session_id": "20250903_120443",
+  "username": "filip",
+  "start_time": "2025-09-03T12:04:43.968619",
+  "class_sessions": [
+    {
+      "class_id": "590",
+      "class_name": "hand-held computer, hand-held microcomputer",
+      "visit_number": 1,
+      "persistent_visit_number": 5,
+      "start_time": "2025-09-03T12:05:10.112421",
+      "end_time": "2025-09-03T12:05:33.861978",
+      "duration_seconds": 23,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "579",
+      "class_name": "grand piano, grand",
+      "visit_number": 1,
+      "persistent_visit_number": 10,
+      "start_time": "2025-09-03T12:05:33.869747",
+      "end_time": "2025-09-03T12:06:18.482076",
+      "duration_seconds": 44,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "546",
+      "class_name": "electric guitar",
+      "visit_number": 1,
+      "persistent_visit_number": 5,
+      "start_time": "2025-09-03T12:06:18.484031",
+      "end_time": "2025-09-03T12:06:23.014457",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "687",
+      "class_name": "organ, pipe organ",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-09-03T12:06:23.022856",
+      "end_time": "2025-09-03T12:12:24.562127",
+      "duration_seconds": 361,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-09-03T12:12:07.512094",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020881.JPEG",
+            "image_index": 34373,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:12:19.201752",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020881.JPEG",
+            "duration_seconds": 11
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00020881.JPEG",
+          "image_index": 34373,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:12:07.512094",
+          "end_time": "2025-09-03T12:12:19.201752",
+          "duration_seconds": 11
+        }
+      ]
+    },
+    {
+      "class_id": "884",
+      "class_name": "vault",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-09-03T12:12:24.570209",
+      "end_time": "2025-09-03T12:22:29.015322",
+      "duration_seconds": 604,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "579",
+      "class_name": "grand piano, grand",
+      "visit_number": 2,
+      "persistent_visit_number": 11,
+      "start_time": "2025-09-03T12:22:29.023746",
+      "end_time": "2025-09-03T12:22:37.538742",
+      "duration_seconds": 8,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "513",
+      "class_name": "cornet, horn, trumpet, trump",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-09-03T12:22:37.538742",
+      "end_time": "2025-09-03T12:22:41.629162",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "687",
+      "class_name": "organ, pipe organ",
+      "visit_number": 2,
+      "persistent_visit_number": 5,
+      "start_time": "2025-09-03T12:22:41.637176",
+      "end_time": "2025-09-03T12:31:36.855571",
+      "duration_seconds": 535,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 6,
+      "activities": [
+        {
+          "timestamp": "2025-09-03T12:23:52.864233",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020881.JPEG",
+            "image_index": 34373,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:24:27.799234",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020881.JPEG",
+            "duration_seconds": 34
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:24:27.803934",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00024907.JPEG",
+            "image_index": 34374,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:24:42.205029",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00024907.JPEG",
+            "duration_seconds": 14
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:24:42.208821",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00024984.JPEG",
+            "image_index": 34375,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:30:12.720078",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00024984.JPEG",
+            "duration_seconds": 330
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:30:12.720078",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025178.JPEG",
+            "image_index": 34376,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:30:57.141972",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025178.JPEG",
+            "duration_seconds": 44
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:30:57.141972",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025531.JPEG",
+            "image_index": 34377,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:31:18.194391",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025531.JPEG",
+            "duration_seconds": 21
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:31:18.197844",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025545.JPEG",
+            "image_index": 34378,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:31:32.606221",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025545.JPEG",
+            "duration_seconds": 14
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00020881.JPEG",
+          "image_index": 34373,
+          "persistent_visit_number": 2,
+          "start_time": "2025-09-03T12:23:52.856215",
+          "end_time": "2025-09-03T12:24:27.799234",
+          "duration_seconds": 34
+        },
+        {
+          "image_name": "ILSVRC2012_val_00024907.JPEG",
+          "image_index": 34374,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:24:27.799235",
+          "end_time": "2025-09-03T12:24:42.205029",
+          "duration_seconds": 14
+        },
+        {
+          "image_name": "ILSVRC2012_val_00024984.JPEG",
+          "image_index": 34375,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:24:42.205029",
+          "end_time": "2025-09-03T12:30:12.720078",
+          "duration_seconds": 330
+        },
+        {
+          "image_name": "ILSVRC2012_val_00025178.JPEG",
+          "image_index": 34376,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:30:12.720079",
+          "end_time": "2025-09-03T12:30:57.141972",
+          "duration_seconds": 44
+        },
+        {
+          "image_name": "ILSVRC2012_val_00025531.JPEG",
+          "image_index": 34377,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:30:57.141972",
+          "end_time": "2025-09-03T12:31:18.194391",
+          "duration_seconds": 21
+        },
+        {
+          "image_name": "ILSVRC2012_val_00025545.JPEG",
+          "image_index": 34378,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:31:18.194392",
+          "end_time": "2025-09-03T12:31:32.606221",
+          "duration_seconds": 14
+        }
+      ]
+    },
+    {
+      "class_id": "513",
+      "class_name": "cornet, horn, trumpet, trump",
+      "visit_number": 2,
+      "persistent_visit_number": 2,
+      "start_time": "2025-09-03T12:31:36.871130",
+      "end_time": "2025-09-03T12:36:35.098985",
+      "duration_seconds": 298,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2025-09-03T12:32:16.451814",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002171.JPEG",
+            "image_index": 25650,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:35:36.436954",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002171.JPEG",
+            "duration_seconds": 199
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:35:41.734168",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002171.JPEG",
+            "image_index": 25650,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:36:30.967623",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002171.JPEG",
+            "duration_seconds": 49
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00002171.JPEG",
+          "image_index": 25650,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:32:16.451814",
+          "end_time": "2025-09-03T12:35:36.436954",
+          "duration_seconds": 199
+        },
+        {
+          "image_name": "ILSVRC2012_val_00002171.JPEG",
+          "image_index": 25650,
+          "persistent_visit_number": 2,
+          "start_time": "2025-09-03T12:35:41.725780",
+          "end_time": "2025-09-03T12:36:30.967623",
+          "duration_seconds": 49
+        }
+      ]
+    },
+    {
+      "class_id": "687",
+      "class_name": "organ, pipe organ",
+      "visit_number": 3,
+      "persistent_visit_number": 6,
+      "start_time": "2025-09-03T12:36:35.098985",
+      "end_time": "2025-09-03T12:36:55.655649",
+      "duration_seconds": 20,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "884",
+      "class_name": "vault",
+      "visit_number": 2,
+      "persistent_visit_number": 2,
+      "start_time": "2025-09-03T12:36:55.662996",
+      "end_time": "2025-09-03T12:41:54.811395",
+      "duration_seconds": 299,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 3,
+      "activities": [
+        {
+          "timestamp": "2025-09-03T12:37:00.612387",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00003132.JPEG",
+            "image_index": 44204,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:38:06.787245",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00003132.JPEG",
+            "duration_seconds": 66
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:38:48.204754",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00019945.JPEG",
+            "image_index": 44226,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:38:57.132816",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00019945.JPEG",
+            "duration_seconds": 8
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:39:00.968410",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00019945.JPEG",
+            "image_index": 44226,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:41:37.243990",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00019945.JPEG",
+            "duration_seconds": 156
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00003132.JPEG",
+          "image_index": 44204,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:37:00.608372",
+          "end_time": "2025-09-03T12:38:06.787245",
+          "duration_seconds": 66
+        },
+        {
+          "image_name": "ILSVRC2012_val_00019945.JPEG",
+          "image_index": 44226,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:38:48.198233",
+          "end_time": "2025-09-03T12:38:57.132816",
+          "duration_seconds": 8
+        },
+        {
+          "image_name": "ILSVRC2012_val_00019945.JPEG",
+          "image_index": 44226,
+          "persistent_visit_number": 2,
+          "start_time": "2025-09-03T12:39:00.960270",
+          "end_time": "2025-09-03T12:41:37.243990",
+          "duration_seconds": 156
+        }
+      ]
+    },
+    {
+      "class_id": "513",
+      "class_name": "cornet, horn, trumpet, trump",
+      "visit_number": 3,
+      "persistent_visit_number": 3,
+      "start_time": "2025-09-03T12:41:54.827764",
+      "end_time": "2025-09-03T12:50:36.598685",
+      "duration_seconds": 521,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2025-09-03T12:42:05.996130",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002171.JPEG",
+            "image_index": 25650,
+            "persistent_visit_number": 3
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:46:55.266077",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002171.JPEG",
+            "duration_seconds": 289
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:46:55.270085",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002547.JPEG",
+            "image_index": 25651,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T12:50:24.458433",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002547.JPEG",
+            "duration_seconds": 209
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00002171.JPEG",
+          "image_index": 25650,
+          "persistent_visit_number": 3,
+          "start_time": "2025-09-03T12:42:05.986575",
+          "end_time": "2025-09-03T12:46:55.266077",
+          "duration_seconds": 289
+        },
+        {
+          "image_name": "ILSVRC2012_val_00002547.JPEG",
+          "image_index": 25651,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T12:46:55.266077",
+          "end_time": "2025-09-03T12:50:24.458433",
+          "duration_seconds": 209
+        }
+      ]
+    }
+  ],
+  "end_time": "2025-09-03T12:50:36.598685"
+}

@@ -1,0 +1,857 @@
+{
+  "session_id": "20251108_124810",
+  "username": "filip",
+  "start_time": "2025-11-08T12:48:10.036786",
+  "class_sessions": [
+    {
+      "class_id": "558",
+      "class_name": "flute, transverse flute",
+      "visit_number": 1,
+      "persistent_visit_number": 10,
+      "start_time": "2025-11-08T12:48:22.830912",
+      "end_time": "2025-11-09T14:27:15.679111",
+      "duration_seconds": 92332,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "650",
+      "class_name": "microphone, mike",
+      "visit_number": 1,
+      "persistent_visit_number": 7,
+      "start_time": "2025-11-09T16:17:02.423308",
+      "end_time": "2025-11-09T16:17:20.352359",
+      "duration_seconds": 17,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-11-09T16:17:02.612929",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00048122.JPEG",
+            "duration_seconds": 158
+          }
+        },
+        {
+          "timestamp": "2025-11-09T16:17:02.617310",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001982.JPEG",
+            "image_index": 32500,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-11-09T16:17:08.204859",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001982.JPEG",
+            "duration_seconds": 5
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00048122.JPEG",
+          "image_index": null,
+          "persistent_visit_number": null,
+          "start_time": "2025-11-09T16:14:24.540865",
+          "end_time": "2025-11-09T16:17:02.612929",
+          "duration_seconds": 158
+        },
+        {
+          "image_name": "ILSVRC2012_val_00001982.JPEG",
+          "image_index": 32500,
+          "persistent_visit_number": 2,
+          "start_time": "2025-11-09T16:17:02.612930",
+          "end_time": "2025-11-09T16:17:08.204859",
+          "duration_seconds": 5
+        }
+      ]
+    },
+    {
+      "class_id": "432",
+      "class_name": "bassoon",
+      "visit_number": 1,
+      "persistent_visit_number": 6,
+      "start_time": "2025-11-09T16:17:23.980235",
+      "end_time": "2025-11-09T16:17:27.979404",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "683",
+      "class_name": "oboe, hautboy, hautbois",
+      "visit_number": 1,
+      "persistent_visit_number": 5,
+      "start_time": "2025-11-09T16:17:27.979404",
+      "end_time": "2025-11-09T16:17:33.305941",
+      "duration_seconds": 5,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "699",
+      "class_name": "panpipe, pandean pipe, syrinx",
+      "visit_number": 1,
+      "persistent_visit_number": 7,
+      "start_time": "2025-11-09T16:17:33.306634",
+      "end_time": "2025-11-09T16:17:38.469498",
+      "duration_seconds": 5,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "579",
+      "class_name": "grand piano, grand",
+      "visit_number": 1,
+      "persistent_visit_number": 19,
+      "start_time": "2025-11-09T16:17:38.469498",
+      "end_time": "2025-11-09T16:17:40.034879",
+      "duration_seconds": 1,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "881",
+      "class_name": "upright, upright piano",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-11-09T16:17:40.034879",
+      "end_time": "2025-11-09T16:17:41.346164",
+      "duration_seconds": 1,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "494",
+      "class_name": "chime, bell, gong",
+      "visit_number": 1,
+      "persistent_visit_number": 15,
+      "start_time": "2025-11-09T16:17:41.351694",
+      "end_time": "2025-11-09T16:17:43.609398",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "541",
+      "class_name": "drum, membranophone, tympan",
+      "visit_number": 1,
+      "persistent_visit_number": 14,
+      "start_time": "2025-11-09T16:17:43.609398",
+      "end_time": "2025-11-09T16:17:45.158913",
+      "duration_seconds": 1,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "577",
+      "class_name": "gong, tam-tam",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-11-09T16:17:45.158913",
+      "end_time": "2025-11-09T16:17:47.191741",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "641",
+      "class_name": "maraca",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-11-09T16:17:47.198027",
+      "end_time": "2025-11-09T16:17:49.455973",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "642",
+      "class_name": "marimba, xylophone",
+      "visit_number": 1,
+      "persistent_visit_number": 6,
+      "start_time": "2025-11-09T16:17:49.455973",
+      "end_time": "2025-11-09T16:17:52.272584",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "822",
+      "class_name": "steel drum",
+      "visit_number": 1,
+      "persistent_visit_number": 12,
+      "start_time": "2025-11-09T16:17:52.272584",
+      "end_time": "2025-11-09T16:17:54.272458",
+      "duration_seconds": 1,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "420",
+      "class_name": "banjo",
+      "visit_number": 1,
+      "persistent_visit_number": 12,
+      "start_time": "2025-11-09T16:17:54.272458",
+      "end_time": "2025-11-09T16:17:56.428007",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "486",
+      "class_name": "cello, violoncello",
+      "visit_number": 1,
+      "persistent_visit_number": 9,
+      "start_time": "2025-11-09T16:17:56.437167",
+      "end_time": "2025-11-09T16:17:58.698635",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "889",
+      "class_name": "violin, fiddle",
+      "visit_number": 1,
+      "persistent_visit_number": 13,
+      "start_time": "2025-11-09T16:17:58.705134",
+      "end_time": "2025-11-09T16:18:02.111000",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "594",
+      "class_name": "harp",
+      "visit_number": 1,
+      "persistent_visit_number": 7,
+      "start_time": "2025-11-09T16:18:02.129997",
+      "end_time": "2025-11-09T16:18:04.641006",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "402",
+      "class_name": "acoustic guitar",
+      "visit_number": 1,
+      "persistent_visit_number": 8,
+      "start_time": "2025-11-09T16:18:04.656831",
+      "end_time": "2025-11-09T16:18:06.941086",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "546",
+      "class_name": "electric guitar",
+      "visit_number": 1,
+      "persistent_visit_number": 6,
+      "start_time": "2025-11-09T16:18:06.941086",
+      "end_time": "2025-11-09T16:18:08.894869",
+      "duration_seconds": 1,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "687",
+      "class_name": "organ, pipe organ",
+      "visit_number": 1,
+      "persistent_visit_number": 8,
+      "start_time": "2025-11-09T16:18:08.901683",
+      "end_time": "2025-11-09T16:18:10.807383",
+      "duration_seconds": 1,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "513",
+      "class_name": "cornet, horn, trumpet, trump",
+      "visit_number": 1,
+      "persistent_visit_number": 8,
+      "start_time": "2025-11-09T16:18:10.807383",
+      "end_time": "2025-11-09T16:18:12.861477",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "566",
+      "class_name": "French horn, horn",
+      "visit_number": 1,
+      "persistent_visit_number": 8,
+      "start_time": "2025-11-09T16:18:12.867512",
+      "end_time": "2025-11-09T16:18:15.274198",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "875",
+      "class_name": "trombone",
+      "visit_number": 1,
+      "persistent_visit_number": 11,
+      "start_time": "2025-11-09T16:18:15.289174",
+      "end_time": "2025-11-09T16:18:18.312943",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "401",
+      "class_name": "accordion, piano accordion, squeeze box",
+      "visit_number": 1,
+      "persistent_visit_number": 12,
+      "start_time": "2025-11-09T16:18:18.312943",
+      "end_time": "2025-11-09T16:18:20.712853",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "593",
+      "class_name": "harmonica, mouth organ, harp, mouth harp",
+      "visit_number": 1,
+      "persistent_visit_number": 9,
+      "start_time": "2025-11-09T16:18:20.712853",
+      "end_time": "2025-11-09T16:18:24.297860",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "684",
+      "class_name": "ocarina, sweet potato",
+      "visit_number": 1,
+      "persistent_visit_number": 9,
+      "start_time": "2025-11-09T16:18:24.304305",
+      "end_time": "2025-11-09T16:18:26.985711",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "699",
+      "class_name": "panpipe, pandean pipe, syrinx",
+      "visit_number": 2,
+      "persistent_visit_number": 8,
+      "start_time": "2025-11-09T16:18:26.992776",
+      "end_time": "2025-11-09T16:18:29.870621",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "432",
+      "class_name": "bassoon",
+      "visit_number": 2,
+      "persistent_visit_number": 7,
+      "start_time": "2025-11-09T16:18:29.870621",
+      "end_time": "2025-11-09T16:18:33.001666",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "683",
+      "class_name": "oboe, hautboy, hautbois",
+      "visit_number": 2,
+      "persistent_visit_number": 6,
+      "start_time": "2025-11-09T16:18:33.017629",
+      "end_time": "2025-11-09T16:18:35.368510",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "776",
+      "class_name": "sax, saxophone",
+      "visit_number": 1,
+      "persistent_visit_number": 7,
+      "start_time": "2025-11-09T16:18:35.368510",
+      "end_time": "2025-11-09T16:18:37.959525",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "558",
+      "class_name": "flute, transverse flute",
+      "visit_number": 2,
+      "persistent_visit_number": 11,
+      "start_time": "2025-11-09T16:18:37.982650",
+      "end_time": "2025-11-09T16:18:40.544973",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "650",
+      "class_name": "microphone, mike",
+      "visit_number": 2,
+      "persistent_visit_number": 8,
+      "start_time": "2025-11-09T16:18:40.561642",
+      "end_time": "2025-11-09T16:18:43.378299",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "542",
+      "class_name": "drumstick",
+      "visit_number": 1,
+      "persistent_visit_number": 8,
+      "start_time": "2025-11-09T16:18:43.378299",
+      "end_time": "2025-11-09T16:18:46.781076",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "819",
+      "class_name": "stage",
+      "visit_number": 1,
+      "persistent_visit_number": 8,
+      "start_time": "2025-11-09T16:18:46.781076",
+      "end_time": "2025-11-09T16:18:51.065808",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "432",
+      "class_name": "bassoon",
+      "visit_number": 3,
+      "persistent_visit_number": 8,
+      "start_time": "2025-11-09T16:18:51.066644",
+      "end_time": "2025-11-09T17:35:45.439232",
+      "duration_seconds": 4614,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 12,
+      "activities": [
+        {
+          "timestamp": "2025-11-09T17:20:37.449152",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001090.JPEG",
+            "image_index": 21600,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:20:39.660791",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001090.JPEG",
+            "duration_seconds": 2
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:20:39.660791",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001369.JPEG",
+            "image_index": 21601,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:20:43.100829",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001369.JPEG",
+            "duration_seconds": 3
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:20:43.103045",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002180.JPEG",
+            "image_index": 21602,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:27:49.792511",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002180.JPEG",
+            "duration_seconds": 426
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:27:49.797610",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002552.JPEG",
+            "image_index": 21603,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:29:30.671221",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00002552.JPEG",
+            "duration_seconds": 100
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:29:30.675636",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00003370.JPEG",
+            "image_index": 21604,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:29:52.229326",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00003370.JPEG",
+            "duration_seconds": 21
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:29:52.233748",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00004277.JPEG",
+            "image_index": 21605,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:30:05.636624",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00004277.JPEG",
+            "duration_seconds": 13
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:30:05.636624",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005802.JPEG",
+            "image_index": 21606,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:30:13.192041",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005802.JPEG",
+            "duration_seconds": 7
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:30:13.192041",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005838.JPEG",
+            "image_index": 21607,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:34:54.363633",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005838.JPEG",
+            "duration_seconds": 281
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:34:54.369137",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005955.JPEG",
+            "image_index": 21608,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:35:28.564927",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005955.JPEG",
+            "duration_seconds": 34
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:35:28.564927",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00011135.JPEG",
+            "image_index": 21609,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:35:35.999287",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00011135.JPEG",
+            "duration_seconds": 7
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:35:35.999287",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005955.JPEG",
+            "image_index": 21608,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:35:38.215801",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005955.JPEG",
+            "duration_seconds": 2
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:35:38.215801",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005838.JPEG",
+            "image_index": 21607,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-11-09T17:35:42.277600",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005838.JPEG",
+            "duration_seconds": 4
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00001090.JPEG",
+          "image_index": 21600,
+          "persistent_visit_number": 2,
+          "start_time": "2025-11-09T17:20:37.442814",
+          "end_time": "2025-11-09T17:20:39.660791",
+          "duration_seconds": 2
+        },
+        {
+          "image_name": "ILSVRC2012_val_00001369.JPEG",
+          "image_index": 21601,
+          "persistent_visit_number": 2,
+          "start_time": "2025-11-09T17:20:39.660791",
+          "end_time": "2025-11-09T17:20:43.100829",
+          "duration_seconds": 3
+        },
+        {
+          "image_name": "ILSVRC2012_val_00002180.JPEG",
+          "image_index": 21602,
+          "persistent_visit_number": 2,
+          "start_time": "2025-11-09T17:20:43.100830",
+          "end_time": "2025-11-09T17:27:49.792511",
+          "duration_seconds": 426
+        },
+        {
+          "image_name": "ILSVRC2012_val_00002552.JPEG",
+          "image_index": 21603,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-09T17:27:49.792512",
+          "end_time": "2025-11-09T17:29:30.671221",
+          "duration_seconds": 100
+        },
+        {
+          "image_name": "ILSVRC2012_val_00003370.JPEG",
+          "image_index": 21604,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-09T17:29:30.671221",
+          "end_time": "2025-11-09T17:29:52.229326",
+          "duration_seconds": 21
+        },
+        {
+          "image_name": "ILSVRC2012_val_00004277.JPEG",
+          "image_index": 21605,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-09T17:29:52.229326",
+          "end_time": "2025-11-09T17:30:05.636624",
+          "duration_seconds": 13
+        },
+        {
+          "image_name": "ILSVRC2012_val_00005802.JPEG",
+          "image_index": 21606,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-09T17:30:05.636624",
+          "end_time": "2025-11-09T17:30:13.192041",
+          "duration_seconds": 7
+        },
+        {
+          "image_name": "ILSVRC2012_val_00005838.JPEG",
+          "image_index": 21607,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-09T17:30:13.192042",
+          "end_time": "2025-11-09T17:34:54.363633",
+          "duration_seconds": 281
+        },
+        {
+          "image_name": "ILSVRC2012_val_00005955.JPEG",
+          "image_index": 21608,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-09T17:34:54.363634",
+          "end_time": "2025-11-09T17:35:28.564927",
+          "duration_seconds": 34
+        },
+        {
+          "image_name": "ILSVRC2012_val_00011135.JPEG",
+          "image_index": 21609,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-09T17:35:28.564927",
+          "end_time": "2025-11-09T17:35:35.999287",
+          "duration_seconds": 7
+        },
+        {
+          "image_name": "ILSVRC2012_val_00005955.JPEG",
+          "image_index": 21608,
+          "persistent_visit_number": 2,
+          "start_time": "2025-11-09T17:35:35.999287",
+          "end_time": "2025-11-09T17:35:38.215801",
+          "duration_seconds": 2
+        },
+        {
+          "image_name": "ILSVRC2012_val_00005838.JPEG",
+          "image_index": 21607,
+          "persistent_visit_number": 2,
+          "start_time": "2025-11-09T17:35:38.215802",
+          "end_time": "2025-11-09T17:35:42.277600",
+          "duration_seconds": 4
+        }
+      ]
+    },
+    {
+      "class_id": "683",
+      "class_name": "oboe, hautboy, hautbois",
+      "visit_number": 3,
+      "persistent_visit_number": 7,
+      "start_time": "2025-11-09T17:35:45.444063",
+      "end_time": "2025-11-09T17:52:14.007955",
+      "duration_seconds": 988,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2025-11-09T17:52:14.007955"
+}

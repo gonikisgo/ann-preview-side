@@ -1,0 +1,49 @@
+{
+  "session_id": "20251014_172352",
+  "username": "kacka",
+  "start_time": "2025-10-14T17:23:52.161361",
+  "class_sessions": [
+    {
+      "class_id": "17",
+      "class_name": "jay",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-14T17:24:04.578155",
+      "end_time": "2025-10-14T17:24:23.250449",
+      "duration_seconds": 18,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-10-14T17:24:06.532401",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001084.JPEG",
+            "image_index": 851,
+            "persistent_visit_number": 6
+          }
+        },
+        {
+          "timestamp": "2025-10-14T17:24:11.743762",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001084.JPEG",
+            "duration_seconds": 5
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00001084.JPEG",
+          "image_index": 851,
+          "persistent_visit_number": 6,
+          "start_time": "2025-10-14T17:24:06.529962",
+          "end_time": "2025-10-14T17:24:11.743762",
+          "duration_seconds": 5
+        }
+      ]
+    }
+  ],
+  "end_time": "2025-10-14T17:26:57.346772"
+}

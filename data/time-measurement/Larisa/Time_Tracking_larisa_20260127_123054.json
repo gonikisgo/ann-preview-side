@@ -1,0 +1,63 @@
+{
+  "session_id": "20260127_123054",
+  "username": "larisa",
+  "start_time": "2026-01-27T12:30:54.459621",
+  "class_sessions": [
+    {
+      "class_id": "0",
+      "class_name": "tench, Tinca tinca",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2026-01-27T12:31:00.200691",
+      "end_time": "2026-01-27T13:48:24.768898",
+      "duration_seconds": 4644,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "872",
+      "class_name": "tripod",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2026-01-27T13:48:24.770474",
+      "end_time": "2026-01-27T13:50:56.597262",
+      "duration_seconds": 151,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2026-01-27T13:50:18.817954",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000059.JPEG",
+            "image_index": 43600,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2026-01-27T13:50:36.339818",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000059.JPEG",
+            "duration_seconds": 17
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00000059.JPEG",
+          "image_index": 43600,
+          "persistent_visit_number": 1,
+          "start_time": "2026-01-27T13:50:18.817603",
+          "end_time": "2026-01-27T13:50:36.339809",
+          "duration_seconds": 17
+        }
+      ]
+    }
+  ],
+  "end_time": "2026-01-27T13:50:56.598726"
+}

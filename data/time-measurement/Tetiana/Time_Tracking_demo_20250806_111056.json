@@ -1,0 +1,37 @@
+{
+  "session_id": "20250806_111056",
+  "username": "demo",
+  "start_time": "2025-08-06T11:10:56.768785",
+  "class_sessions": [
+    {
+      "class_id": "853",
+      "class_name": "thatch, thatched roof",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-08-06T11:11:04.698598",
+      "end_time": "2025-08-06T11:12:17.182657",
+      "duration_seconds": 72,
+      "grid_annotations": 1,
+      "grid_deannotations": 1,
+      "detail_views": 0,
+      "activities": [
+        {
+          "timestamp": "2025-08-06T11:12:00.897649",
+          "activity_type": "grid_annotation",
+          "details": {
+            "image_name": "ILSVRC2012_val_00027137.JPEG"
+          }
+        },
+        {
+          "timestamp": "2025-08-06T11:12:08.714176",
+          "activity_type": "grid_deannotation",
+          "details": {
+            "image_name": "ILSVRC2012_val_00027137.JPEG"
+          }
+        }
+      ],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2025-08-06T11:12:17.182903"
+}

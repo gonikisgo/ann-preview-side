@@ -1,0 +1,118 @@
+{
+  "session_id": "20251212_172754",
+  "username": "demo",
+  "start_time": "2025-12-12T17:27:54.064807",
+  "class_sessions": [
+    {
+      "class_id": "22",
+      "class_name": "bald eagle, American eagle, Haliaeetus leucocephalus",
+      "visit_number": 1,
+      "persistent_visit_number": 8,
+      "start_time": "2025-12-12T17:28:01.387002",
+      "end_time": "2025-12-12T17:29:31.991326",
+      "duration_seconds": 90,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-12-12T17:28:12.679346",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000128.JPEG",
+            "image_index": 1100,
+            "persistent_visit_number": 3
+          }
+        },
+        {
+          "timestamp": "2025-12-12T17:28:55.564987",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000128.JPEG",
+            "duration_seconds": 42
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00000128.JPEG",
+          "image_index": 1100,
+          "persistent_visit_number": 3,
+          "start_time": "2025-12-12T17:28:12.663183",
+          "end_time": "2025-12-12T17:28:55.564979",
+          "duration_seconds": 42
+        }
+      ]
+    },
+    {
+      "class_id": "90",
+      "class_name": "lorikeet",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-12-12T17:29:32.002689",
+      "end_time": "2025-12-12T17:37:58.595464",
+      "duration_seconds": 506,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-12-12T17:35:02.249691",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00037672.JPEG",
+            "image_index": 4536,
+            "persistent_visit_number": 3
+          }
+        },
+        {
+          "timestamp": "2025-12-12T17:35:09.656031",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00037672.JPEG",
+            "duration_seconds": 7
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00037672.JPEG",
+          "image_index": 4536,
+          "persistent_visit_number": 3,
+          "start_time": "2025-12-12T17:35:02.233216",
+          "end_time": "2025-12-12T17:35:09.656022",
+          "duration_seconds": 7
+        }
+      ]
+    },
+    {
+      "class_id": "91",
+      "class_name": "coucal",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-12-12T17:37:58.613426",
+      "end_time": "2025-12-12T17:38:05.365576",
+      "duration_seconds": 6,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "90",
+      "class_name": "lorikeet",
+      "visit_number": 2,
+      "persistent_visit_number": 5,
+      "start_time": "2025-12-12T17:38:05.382641",
+      "end_time": "2025-12-12T17:38:32.074303",
+      "duration_seconds": 26,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2025-12-12T17:38:32.076081"
+}

@@ -1,0 +1,88 @@
+{
+  "session_id": "20260318_100948",
+  "username": "savinarm",
+  "start_time": "2026-03-18T10:09:48.935315",
+  "class_sessions": [
+    {
+      "class_id": "353",
+      "class_name": "gazelle",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2026-03-18T10:10:16.219155",
+      "end_time": "2026-03-18T11:03:16.468578",
+      "duration_seconds": 3180,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2026-03-18T10:31:02.463824",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00019066.JPEG",
+            "image_index": 17664,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2026-03-18T10:33:17.062424",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00019066.JPEG",
+            "duration_seconds": 134
+          }
+        },
+        {
+          "timestamp": "2026-03-18T10:35:56.153758",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00021795.JPEG",
+            "image_index": 17670,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2026-03-18T10:36:29.859144",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00021795.JPEG",
+            "duration_seconds": 33
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00019066.JPEG",
+          "image_index": 17664,
+          "persistent_visit_number": 2,
+          "start_time": "2026-03-18T10:31:02.450004",
+          "end_time": "2026-03-18T10:33:17.062418",
+          "duration_seconds": 134
+        },
+        {
+          "image_name": "ILSVRC2012_val_00021795.JPEG",
+          "image_index": 17670,
+          "persistent_visit_number": 2,
+          "start_time": "2026-03-18T10:35:56.141164",
+          "end_time": "2026-03-18T10:36:29.859139",
+          "duration_seconds": 33
+        }
+      ]
+    },
+    {
+      "class_id": "352",
+      "class_name": "impala, Aepyceros melampus",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2026-03-18T11:03:16.474138",
+      "end_time": "2026-03-18T11:58:23.443362",
+      "duration_seconds": 3306,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2026-03-18T11:58:23.445325"
+}

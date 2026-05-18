@@ -1,0 +1,49 @@
+{
+  "session_id": "20251021_171434",
+  "username": "demo",
+  "start_time": "2025-10-21T17:14:34.861449",
+  "class_sessions": [
+    {
+      "class_id": "211",
+      "class_name": "vizsla, Hungarian pointer",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-21T17:16:48.016868",
+      "end_time": "2025-10-21T17:51:59.290364",
+      "duration_seconds": 2111,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-10-21T17:17:10.206359",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005923.JPEG",
+            "image_index": 10552,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-10-21T17:51:59.290340",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00005923.JPEG",
+            "duration_seconds": 2089
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00005923.JPEG",
+          "image_index": 10552,
+          "persistent_visit_number": 1,
+          "start_time": "2025-10-21T17:17:10.197460",
+          "end_time": "2025-10-21T17:51:59.290316",
+          "duration_seconds": 2089
+        }
+      ]
+    }
+  ],
+  "end_time": "2025-10-21T17:51:59.292119"
+}

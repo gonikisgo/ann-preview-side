@@ -1,0 +1,105 @@
+{
+  "session_id": "20251204_193820",
+  "username": "demo",
+  "start_time": "2025-12-04T19:38:20.929880",
+  "class_sessions": [
+    {
+      "class_id": "13",
+      "class_name": "junco, snowbird",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-12-04T19:38:34.945345",
+      "end_time": "2025-12-04T19:48:37.797445",
+      "duration_seconds": 602,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-12-04T19:46:05.443463",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00047333.JPEG",
+            "image_index": 699,
+            "persistent_visit_number": 3
+          }
+        },
+        {
+          "timestamp": "2025-12-04T19:48:32.417875",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00047333.JPEG",
+            "duration_seconds": 146
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00047333.JPEG",
+          "image_index": 699,
+          "persistent_visit_number": 3,
+          "start_time": "2025-12-04T19:46:05.429948",
+          "end_time": "2025-12-04T19:48:32.417866",
+          "duration_seconds": 146
+        }
+      ]
+    },
+    {
+      "class_id": "14",
+      "class_name": "indigo bunting, indigo finch, indigo bird, Passerina cyanea",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-12-04T19:48:37.810728",
+      "end_time": "2025-12-04T19:48:43.171764",
+      "duration_seconds": 5,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "13",
+      "class_name": "junco, snowbird",
+      "visit_number": 2,
+      "persistent_visit_number": 5,
+      "start_time": "2025-12-04T19:48:43.200548",
+      "end_time": "2025-12-04T19:50:55.491228",
+      "duration_seconds": 132,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "14",
+      "class_name": "indigo bunting, indigo finch, indigo bird, Passerina cyanea",
+      "visit_number": 2,
+      "persistent_visit_number": 3,
+      "start_time": "2025-12-04T19:50:55.503226",
+      "end_time": "2025-12-04T19:51:10.005946",
+      "duration_seconds": 14,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "13",
+      "class_name": "junco, snowbird",
+      "visit_number": 3,
+      "persistent_visit_number": 6,
+      "start_time": "2025-12-04T19:51:10.030810",
+      "end_time": "2025-12-04T19:55:43.110810",
+      "duration_seconds": 273,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2025-12-04T19:55:43.113036"
+}

@@ -1,0 +1,105 @@
+{
+  "session_id": "20251127_094443",
+  "username": "demo",
+  "start_time": "2025-11-27T09:44:43.438306",
+  "class_sessions": [
+    {
+      "class_id": "913",
+      "class_name": "wreck",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-11-27T09:44:56.119491",
+      "end_time": "2025-11-27T09:45:03.920684",
+      "duration_seconds": 7,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "579",
+      "class_name": "grand piano, grand",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-11-27T09:45:03.930800",
+      "end_time": "2025-11-27T09:45:55.818282",
+      "duration_seconds": 51,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "683",
+      "class_name": "oboe, hautboy, hautbois",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-11-27T09:45:55.824999",
+      "end_time": "2025-11-27T09:46:14.051578",
+      "duration_seconds": 18,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "577",
+      "class_name": "gong, tam-tam",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-11-27T09:46:14.061891",
+      "end_time": "2025-11-27T09:46:23.601878",
+      "duration_seconds": 9,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "494",
+      "class_name": "chime, bell, gong",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-11-27T09:46:23.608549",
+      "end_time": "2025-11-27T10:12:27.091572",
+      "duration_seconds": 1563,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-11-27T09:46:44.711142",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00003767.JPEG",
+            "image_index": 24703,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-27T10:12:27.091557",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00003767.JPEG",
+            "duration_seconds": 1542
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00003767.JPEG",
+          "image_index": 24703,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-27T09:46:44.699414",
+          "end_time": "2025-11-27T10:12:27.091545",
+          "duration_seconds": 1542
+        }
+      ]
+    }
+  ],
+  "end_time": "2025-11-27T10:12:27.094028"
+}

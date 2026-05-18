@@ -1,0 +1,876 @@
+{
+  "session_id": "20251014_201852",
+  "username": "richard",
+  "start_time": "2025-10-14T20:18:52.423359",
+  "class_sessions": [
+    {
+      "class_id": "816",
+      "class_name": "spindle",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:19:53.695991",
+      "end_time": "2025-10-14T20:41:13.470583",
+      "duration_seconds": 1279,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "703",
+      "class_name": "park bench",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:41:13.488333",
+      "end_time": "2025-10-14T20:43:14.748319",
+      "duration_seconds": 121,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2025-10-14T20:42:25.868467",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00031251.JPEG",
+            "image_index": 35183,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:42:37.760988",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00031251.JPEG",
+            "duration_seconds": 11
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:43:05.387306",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00038706.JPEG",
+            "image_index": 35193,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:43:10.054460",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00038706.JPEG",
+            "duration_seconds": 4
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00031251.JPEG",
+          "image_index": 35183,
+          "persistent_visit_number": 2,
+          "start_time": "2025-10-14T20:42:25.836468",
+          "end_time": "2025-10-14T20:42:37.760988",
+          "duration_seconds": 11
+        },
+        {
+          "image_name": "ILSVRC2012_val_00038706.JPEG",
+          "image_index": 35193,
+          "persistent_visit_number": 2,
+          "start_time": "2025-10-14T20:43:05.372032",
+          "end_time": "2025-10-14T20:43:10.054460",
+          "duration_seconds": 4
+        }
+      ]
+    },
+    {
+      "class_id": "971",
+      "class_name": "bubble",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-10-14T20:43:14.766184",
+      "end_time": "2025-10-14T20:43:16.963937",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "919",
+      "class_name": "street sign",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-10-14T20:43:16.980730",
+      "end_time": "2025-10-14T20:43:18.747714",
+      "duration_seconds": 1,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "999",
+      "class_name": "toilet tissue, toilet paper, bathroom tissue",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:43:18.781006",
+      "end_time": "2025-10-14T20:43:21.270646",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "958",
+      "class_name": "hay",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:43:21.279839",
+      "end_time": "2025-10-14T20:43:24.882752",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "686",
+      "class_name": "oil filter",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:43:24.894786",
+      "end_time": "2025-10-14T20:43:27.009327",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "583",
+      "class_name": "guillotine",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:43:27.027221",
+      "end_time": "2025-10-14T20:43:32.324236",
+      "duration_seconds": 5,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "398",
+      "class_name": "abacus",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:43:32.349225",
+      "end_time": "2025-10-14T20:43:47.308308",
+      "duration_seconds": 14,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "600",
+      "class_name": "hook, claw",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:43:47.324928",
+      "end_time": "2025-10-14T20:43:51.481446",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "758",
+      "class_name": "reel",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-10-14T20:43:51.502192",
+      "end_time": "2025-10-14T20:45:53.897370",
+      "duration_seconds": 122,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-10-14T20:45:39.416658",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00044263.JPEG",
+            "image_index": 37943,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:45:45.422383",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00044263.JPEG",
+            "duration_seconds": 6
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00044263.JPEG",
+          "image_index": 37943,
+          "persistent_visit_number": 2,
+          "start_time": "2025-10-14T20:45:39.385830",
+          "end_time": "2025-10-14T20:45:45.422383",
+          "duration_seconds": 6
+        }
+      ]
+    },
+    {
+      "class_id": "785",
+      "class_name": "seat belt, seatbelt",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:45:53.925290",
+      "end_time": "2025-10-14T20:45:57.372464",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "902",
+      "class_name": "whistle",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:45:57.393420",
+      "end_time": "2025-10-14T20:46:02.129111",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "674",
+      "class_name": "mousetrap",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:46:02.161701",
+      "end_time": "2025-10-14T20:46:12.967906",
+      "duration_seconds": 10,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "623",
+      "class_name": "letter opener, paper knife, paperknife",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:46:13.001538",
+      "end_time": "2025-10-14T20:46:26.062438",
+      "duration_seconds": 13,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "816",
+      "class_name": "spindle",
+      "visit_number": 2,
+      "persistent_visit_number": 4,
+      "start_time": "2025-10-14T20:46:26.078351",
+      "end_time": "2025-10-14T20:46:29.343578",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "523",
+      "class_name": "crutch",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:46:29.377772",
+      "end_time": "2025-10-14T20:47:42.493728",
+      "duration_seconds": 73,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2025-10-14T20:47:27.617111",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00027513.JPEG",
+            "image_index": 26174,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:47:36.993596",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00027513.JPEG",
+            "duration_seconds": 9
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:47:37.016404",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00029808.JPEG",
+            "image_index": 26175,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:47:38.949802",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00029808.JPEG",
+            "duration_seconds": 1
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00027513.JPEG",
+          "image_index": 26174,
+          "persistent_visit_number": 2,
+          "start_time": "2025-10-14T20:47:27.605296",
+          "end_time": "2025-10-14T20:47:36.993596",
+          "duration_seconds": 9
+        },
+        {
+          "image_name": "ILSVRC2012_val_00029808.JPEG",
+          "image_index": 26175,
+          "persistent_visit_number": 2,
+          "start_time": "2025-10-14T20:47:36.993597",
+          "end_time": "2025-10-14T20:47:38.949802",
+          "duration_seconds": 1
+        }
+      ]
+    },
+    {
+      "class_id": "644",
+      "class_name": "matchstick",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:47:42.510801",
+      "end_time": "2025-10-14T20:47:50.406398",
+      "duration_seconds": 7,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "797",
+      "class_name": "sleeping bag",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:47:50.423090",
+      "end_time": "2025-10-14T20:49:01.705842",
+      "duration_seconds": 71,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 2,
+      "activities": [
+        {
+          "timestamp": "2025-10-14T20:48:32.996823",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020019.JPEG",
+            "image_index": 39873,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:48:45.440048",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020019.JPEG",
+            "duration_seconds": 12
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:48:45.460570",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020576.JPEG",
+            "image_index": 39874,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:48:47.267594",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020576.JPEG",
+            "duration_seconds": 1
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00020019.JPEG",
+          "image_index": 39873,
+          "persistent_visit_number": 1,
+          "start_time": "2025-10-14T20:48:32.973989",
+          "end_time": "2025-10-14T20:48:45.440048",
+          "duration_seconds": 12
+        },
+        {
+          "image_name": "ILSVRC2012_val_00020576.JPEG",
+          "image_index": 39874,
+          "persistent_visit_number": 2,
+          "start_time": "2025-10-14T20:48:45.440048",
+          "end_time": "2025-10-14T20:48:47.267594",
+          "duration_seconds": 1
+        }
+      ]
+    },
+    {
+      "class_id": "719",
+      "class_name": "piggy bank, penny bank",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:49:01.723795",
+      "end_time": "2025-10-14T20:49:11.103346",
+      "duration_seconds": 9,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "549",
+      "class_name": "envelope",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:49:11.135904",
+      "end_time": "2025-10-14T20:49:16.334727",
+      "duration_seconds": 5,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "540",
+      "class_name": "drilling platform, offshore rig",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:49:16.351034",
+      "end_time": "2025-10-14T20:49:20.715465",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "701",
+      "class_name": "parachute, chute",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:49:20.735265",
+      "end_time": "2025-10-14T20:49:23.951807",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "488",
+      "class_name": "chain",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:49:23.963597",
+      "end_time": "2025-10-14T20:49:28.494925",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "703",
+      "class_name": "park bench",
+      "visit_number": 2,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T20:49:28.530727",
+      "end_time": "2025-10-14T20:49:31.649552",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "854",
+      "class_name": "theater curtain, theatre curtain",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:49:31.677619",
+      "end_time": "2025-10-14T20:51:13.387291",
+      "duration_seconds": 101,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "506",
+      "class_name": "coil, spiral, volute, whorl, helix",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:51:13.584045",
+      "end_time": "2025-10-14T20:52:32.730392",
+      "duration_seconds": 79,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "877",
+      "class_name": "turnstile",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:52:32.746566",
+      "end_time": "2025-10-14T20:53:16.528607",
+      "duration_seconds": 43,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-10-14T20:52:50.140325",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00008149.JPEG",
+            "image_index": 43860,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-10-14T20:53:07.592554",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00008149.JPEG",
+            "duration_seconds": 17
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00008149.JPEG",
+          "image_index": 43860,
+          "persistent_visit_number": 2,
+          "start_time": "2025-10-14T20:52:50.113077",
+          "end_time": "2025-10-14T20:53:07.592554",
+          "duration_seconds": 17
+        }
+      ]
+    },
+    {
+      "class_id": "672",
+      "class_name": "mountain tent",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:53:16.561558",
+      "end_time": "2025-10-14T20:57:46.204625",
+      "duration_seconds": 269,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "917",
+      "class_name": "comic book",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:57:46.215830",
+      "end_time": "2025-10-14T20:59:05.649634",
+      "duration_seconds": 79,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "921",
+      "class_name": "book jacket, dust cover, dust jacket, dust wrapper",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T20:59:05.682951",
+      "end_time": "2025-10-14T21:01:11.017451",
+      "duration_seconds": 125,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "446",
+      "class_name": "binder, ring-binder",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T21:01:11.049122",
+      "end_time": "2025-10-14T21:12:13.961208",
+      "duration_seconds": 662,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "570",
+      "class_name": "gasmask, respirator, gas helmet",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T21:12:13.993512",
+      "end_time": "2025-10-14T21:12:32.121428",
+      "duration_seconds": 18,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "448",
+      "class_name": "birdhouse",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T21:12:32.138502",
+      "end_time": "2025-10-14T21:12:52.915098",
+      "duration_seconds": 20,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "879",
+      "class_name": "umbrella",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T21:12:52.931962",
+      "end_time": "2025-10-14T21:13:06.191286",
+      "duration_seconds": 13,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "640",
+      "class_name": "manhole cover",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T21:13:06.217327",
+      "end_time": "2025-10-14T21:14:56.149073",
+      "duration_seconds": 109,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "680",
+      "class_name": "nipple",
+      "visit_number": 1,
+      "persistent_visit_number": 3,
+      "start_time": "2025-10-14T21:14:56.184127",
+      "end_time": "2025-10-14T21:16:58.835424",
+      "duration_seconds": 122,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "850",
+      "class_name": "teddy, teddy bear",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T21:16:58.863959",
+      "end_time": "2025-10-14T21:17:46.265268",
+      "duration_seconds": 47,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "51",
+      "class_name": "triceratops",
+      "visit_number": 1,
+      "persistent_visit_number": 5,
+      "start_time": "2025-10-14T21:17:46.283691",
+      "end_time": "2025-10-14T21:27:27.470337",
+      "duration_seconds": 581,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "922",
+      "class_name": "menu",
+      "visit_number": 1,
+      "persistent_visit_number": 4,
+      "start_time": "2025-10-14T21:27:27.501333",
+      "end_time": "2025-10-14T21:27:38.179369",
+      "duration_seconds": 10,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "930",
+      "class_name": "French loaf",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T21:37:34.998287",
+      "end_time": "2025-10-14T21:40:42.967194",
+      "duration_seconds": 187,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "931",
+      "class_name": "bagel, beigel",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-14T21:40:42.991288",
+      "end_time": "2025-10-14T21:40:56.311676",
+      "duration_seconds": 13,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "960",
+      "class_name": "chocolate sauce, chocolate syrup",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-14T21:40:56.343524",
+      "end_time": "2025-10-14T21:43:15.882030",
+      "duration_seconds": 139,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "924",
+      "class_name": "guacamole",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-14T21:43:15.903739",
+      "end_time": "2025-10-14T21:43:29.445516",
+      "duration_seconds": 13,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "934",
+      "class_name": "hotdog, hot dog, red hot",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-14T21:43:29.479617",
+      "end_time": "2025-10-14T21:43:33.343565",
+      "duration_seconds": 3,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "933",
+      "class_name": "cheeseburger",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-10-14T21:43:33.370854",
+      "end_time": "2025-10-14T21:43:37.709495",
+      "duration_seconds": 4,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "924",
+      "class_name": "guacamole",
+      "visit_number": 2,
+      "persistent_visit_number": 2,
+      "start_time": "2025-10-14T21:43:37.725424",
+      "end_time": "2025-10-14T21:51:17.625519",
+      "duration_seconds": 459,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2025-10-14T21:51:17.628495"
+}

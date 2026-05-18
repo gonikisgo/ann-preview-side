@@ -1,0 +1,99 @@
+{
+  "session_id": "20260126_202015",
+  "username": "richard",
+  "start_time": "2026-01-26T20:20:15.720681",
+  "class_sessions": [
+    {
+      "class_id": "46",
+      "class_name": "green lizard, Lacerta viridis",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2026-01-26T20:21:06.997955",
+      "end_time": "2026-01-26T20:30:41.001705",
+      "duration_seconds": 574,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 3,
+      "activities": [
+        {
+          "timestamp": "2026-01-26T20:21:15.745619",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00012623.JPEG",
+            "image_index": 2307,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2026-01-26T20:21:25.837292",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00012623.JPEG",
+            "duration_seconds": 10
+          }
+        },
+        {
+          "timestamp": "2026-01-26T20:21:25.874541",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00013036.JPEG",
+            "image_index": 2308,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2026-01-26T20:27:05.225126",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00013036.JPEG",
+            "duration_seconds": 339
+          }
+        },
+        {
+          "timestamp": "2026-01-26T20:27:05.253632",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00013392.JPEG",
+            "image_index": 2309,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2026-01-26T20:30:32.000854",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00013392.JPEG",
+            "duration_seconds": 206
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00012623.JPEG",
+          "image_index": 2307,
+          "persistent_visit_number": 1,
+          "start_time": "2026-01-26T20:21:15.713498",
+          "end_time": "2026-01-26T20:21:25.837292",
+          "duration_seconds": 10
+        },
+        {
+          "image_name": "ILSVRC2012_val_00013036.JPEG",
+          "image_index": 2308,
+          "persistent_visit_number": 1,
+          "start_time": "2026-01-26T20:21:25.837292",
+          "end_time": "2026-01-26T20:27:05.225126",
+          "duration_seconds": 339
+        },
+        {
+          "image_name": "ILSVRC2012_val_00013392.JPEG",
+          "image_index": 2309,
+          "persistent_visit_number": 1,
+          "start_time": "2026-01-26T20:27:05.225127",
+          "end_time": "2026-01-26T20:30:32.000854",
+          "duration_seconds": 206
+        }
+      ]
+    }
+  ],
+  "end_time": "2026-01-26T22:21:45.536034"
+}

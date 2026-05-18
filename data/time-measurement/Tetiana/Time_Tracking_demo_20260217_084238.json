@@ -1,0 +1,77 @@
+{
+  "session_id": "20260217_084238",
+  "username": "demo",
+  "start_time": "2026-02-17T08:42:38.434939",
+  "class_sessions": [
+    {
+      "class_id": "516",
+      "class_name": "cradle",
+      "visit_number": 1,
+      "persistent_visit_number": 27,
+      "start_time": "2026-02-17T08:42:47.061999",
+      "end_time": "2026-02-17T08:49:01.079821",
+      "duration_seconds": 374,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2026-02-17T08:45:52.883394",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00038941.JPEG",
+            "image_index": 25846,
+            "persistent_visit_number": 3
+          }
+        },
+        {
+          "timestamp": "2026-02-17T08:46:56.259806",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00038941.JPEG",
+            "duration_seconds": 63
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00038941.JPEG",
+          "image_index": 25846,
+          "persistent_visit_number": 3,
+          "start_time": "2026-02-17T08:45:52.829376",
+          "end_time": "2026-02-17T08:46:56.259796",
+          "duration_seconds": 63
+        }
+      ]
+    },
+    {
+      "class_id": "431",
+      "class_name": "bassinet",
+      "visit_number": 1,
+      "persistent_visit_number": 21,
+      "start_time": "2026-02-17T08:49:01.092501",
+      "end_time": "2026-02-17T08:54:39.771056",
+      "duration_seconds": 338,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "516",
+      "class_name": "cradle",
+      "visit_number": 2,
+      "persistent_visit_number": 28,
+      "start_time": "2026-02-17T08:54:39.792559",
+      "end_time": "2026-02-17T09:02:56.694733",
+      "duration_seconds": 496,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2026-02-17T09:02:56.699089"
+}

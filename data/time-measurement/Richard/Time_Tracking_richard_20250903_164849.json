@@ -1,0 +1,772 @@
+{
+  "session_id": "20250903_164849",
+  "username": "richard",
+  "start_time": "2025-09-03T16:48:49.956913",
+  "class_sessions": [
+    {
+      "class_id": "954",
+      "class_name": "banana",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-09-03T16:49:09.703190",
+      "end_time": "2025-09-03T16:49:53.595570",
+      "duration_seconds": 43,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "718",
+      "class_name": "pier",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-09-03T16:49:53.619570",
+      "end_time": "2025-09-03T16:57:27.528804",
+      "duration_seconds": 453,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "821",
+      "class_name": "steel arch bridge",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-09-03T16:57:27.536792",
+      "end_time": "2025-09-03T16:57:34.042907",
+      "duration_seconds": 6,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "839",
+      "class_name": "suspension bridge",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-09-03T16:57:34.051151",
+      "end_time": "2025-09-03T16:57:36.375986",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "888",
+      "class_name": "viaduct",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-09-03T16:57:36.392465",
+      "end_time": "2025-09-03T16:58:47.726223",
+      "duration_seconds": 71,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "971",
+      "class_name": "bubble",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-09-03T16:58:47.750223",
+      "end_time": "2025-09-03T16:59:33.869799",
+      "duration_seconds": 46,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "821",
+      "class_name": "steel arch bridge",
+      "visit_number": 2,
+      "persistent_visit_number": 3,
+      "start_time": "2025-09-03T16:59:33.877799",
+      "end_time": "2025-09-03T16:59:35.471988",
+      "duration_seconds": 1,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "718",
+      "class_name": "pier",
+      "visit_number": 2,
+      "persistent_visit_number": 2,
+      "start_time": "2025-09-03T16:59:35.488298",
+      "end_time": "2025-09-03T17:54:55.609236",
+      "duration_seconds": 3320,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 26,
+      "activities": [
+        {
+          "timestamp": "2025-09-03T17:10:14.046620",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000121.JPEG",
+            "image_index": 35900,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:11:15.802207",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000121.JPEG",
+            "duration_seconds": 61
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:11:15.810418",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000652.JPEG",
+            "image_index": 35901,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:11:50.094319",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000652.JPEG",
+            "duration_seconds": 34
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:11:50.102343",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000702.JPEG",
+            "image_index": 35902,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:12:42.054039",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00000702.JPEG",
+            "duration_seconds": 51
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:12:42.062041",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001062.JPEG",
+            "image_index": 35903,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:12:56.368460",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00001062.JPEG",
+            "duration_seconds": 14
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:12:56.376637",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00004752.JPEG",
+            "image_index": 35904,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:13:04.457780",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00004752.JPEG",
+            "duration_seconds": 8
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:13:04.473826",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00004802.JPEG",
+            "image_index": 35905,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:14:51.064008",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00004802.JPEG",
+            "duration_seconds": 106
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:14:51.072168",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00006997.JPEG",
+            "image_index": 35906,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:16:31.019295",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00006997.JPEG",
+            "duration_seconds": 99
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:16:31.027444",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00007550.JPEG",
+            "image_index": 35907,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:17:21.426264",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00007550.JPEG",
+            "duration_seconds": 50
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:17:21.443006",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00010358.JPEG",
+            "image_index": 35908,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:21:41.568877",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00010358.JPEG",
+            "duration_seconds": 260
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:21:41.577152",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00014898.JPEG",
+            "image_index": 35909,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:22:15.426127",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00014898.JPEG",
+            "duration_seconds": 33
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:22:15.434129",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00018222.JPEG",
+            "image_index": 35910,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:23:47.611921",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00018222.JPEG",
+            "duration_seconds": 92
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:23:47.619960",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00018475.JPEG",
+            "image_index": 35911,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:27:02.161349",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00018475.JPEG",
+            "duration_seconds": 194
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:27:02.169574",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00018594.JPEG",
+            "image_index": 35912,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:27:40.464769",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00018594.JPEG",
+            "duration_seconds": 38
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:27:40.481036",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00018996.JPEG",
+            "image_index": 35913,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:28:32.072477",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00018996.JPEG",
+            "duration_seconds": 51
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:28:32.079283",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020648.JPEG",
+            "image_index": 35914,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:29:03.343273",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00020648.JPEG",
+            "duration_seconds": 31
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:29:03.354392",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00022899.JPEG",
+            "image_index": 35915,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:29:15.765870",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00022899.JPEG",
+            "duration_seconds": 12
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:29:15.773868",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00023136.JPEG",
+            "image_index": 35916,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:31:28.685803",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00023136.JPEG",
+            "duration_seconds": 132
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:31:28.698108",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00024181.JPEG",
+            "image_index": 35917,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:32:08.799272",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00024181.JPEG",
+            "duration_seconds": 40
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:32:08.807311",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00023136.JPEG",
+            "image_index": 35916,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:51:02.047601",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00023136.JPEG",
+            "duration_seconds": 1133
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:51:02.068656",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00024181.JPEG",
+            "image_index": 35917,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:51:31.449897",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00024181.JPEG",
+            "duration_seconds": 29
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:51:31.466116",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00026135.JPEG",
+            "image_index": 35918,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:52:11.815068",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00026135.JPEG",
+            "duration_seconds": 40
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:52:11.823281",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00026844.JPEG",
+            "image_index": 35919,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:52:25.161507",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00026844.JPEG",
+            "duration_seconds": 13
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:52:25.169609",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00029034.JPEG",
+            "image_index": 35920,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:52:54.126351",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00029034.JPEG",
+            "duration_seconds": 28
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:52:54.142849",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00029602.JPEG",
+            "image_index": 35921,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:53:20.689697",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00029602.JPEG",
+            "duration_seconds": 26
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:53:20.698008",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00030150.JPEG",
+            "image_index": 35922,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:54:01.077501",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00030150.JPEG",
+            "duration_seconds": 40
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:54:01.085712",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00030498.JPEG",
+            "image_index": 35923,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-09-03T17:54:47.603100",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00030498.JPEG",
+            "duration_seconds": 46
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00000121.JPEG",
+          "image_index": 35900,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:10:14.022230",
+          "end_time": "2025-09-03T17:11:15.802207",
+          "duration_seconds": 61
+        },
+        {
+          "image_name": "ILSVRC2012_val_00000652.JPEG",
+          "image_index": 35901,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:11:15.802207",
+          "end_time": "2025-09-03T17:11:50.094319",
+          "duration_seconds": 34
+        },
+        {
+          "image_name": "ILSVRC2012_val_00000702.JPEG",
+          "image_index": 35902,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:11:50.094319",
+          "end_time": "2025-09-03T17:12:42.054039",
+          "duration_seconds": 51
+        },
+        {
+          "image_name": "ILSVRC2012_val_00001062.JPEG",
+          "image_index": 35903,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:12:42.054039",
+          "end_time": "2025-09-03T17:12:56.368460",
+          "duration_seconds": 14
+        },
+        {
+          "image_name": "ILSVRC2012_val_00004752.JPEG",
+          "image_index": 35904,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:12:56.368461",
+          "end_time": "2025-09-03T17:13:04.457780",
+          "duration_seconds": 8
+        },
+        {
+          "image_name": "ILSVRC2012_val_00004802.JPEG",
+          "image_index": 35905,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:13:04.457780",
+          "end_time": "2025-09-03T17:14:51.064008",
+          "duration_seconds": 106
+        },
+        {
+          "image_name": "ILSVRC2012_val_00006997.JPEG",
+          "image_index": 35906,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:14:51.064009",
+          "end_time": "2025-09-03T17:16:31.019295",
+          "duration_seconds": 99
+        },
+        {
+          "image_name": "ILSVRC2012_val_00007550.JPEG",
+          "image_index": 35907,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:16:31.019295",
+          "end_time": "2025-09-03T17:17:21.426264",
+          "duration_seconds": 50
+        },
+        {
+          "image_name": "ILSVRC2012_val_00010358.JPEG",
+          "image_index": 35908,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:17:21.426375",
+          "end_time": "2025-09-03T17:21:41.568877",
+          "duration_seconds": 260
+        },
+        {
+          "image_name": "ILSVRC2012_val_00014898.JPEG",
+          "image_index": 35909,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:21:41.568878",
+          "end_time": "2025-09-03T17:22:15.426127",
+          "duration_seconds": 33
+        },
+        {
+          "image_name": "ILSVRC2012_val_00018222.JPEG",
+          "image_index": 35910,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:22:15.426128",
+          "end_time": "2025-09-03T17:23:47.611921",
+          "duration_seconds": 92
+        },
+        {
+          "image_name": "ILSVRC2012_val_00018475.JPEG",
+          "image_index": 35911,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:23:47.611921",
+          "end_time": "2025-09-03T17:27:02.161349",
+          "duration_seconds": 194
+        },
+        {
+          "image_name": "ILSVRC2012_val_00018594.JPEG",
+          "image_index": 35912,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:27:02.161350",
+          "end_time": "2025-09-03T17:27:40.464769",
+          "duration_seconds": 38
+        },
+        {
+          "image_name": "ILSVRC2012_val_00018996.JPEG",
+          "image_index": 35913,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:27:40.464769",
+          "end_time": "2025-09-03T17:28:32.072477",
+          "duration_seconds": 51
+        },
+        {
+          "image_name": "ILSVRC2012_val_00020648.JPEG",
+          "image_index": 35914,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:28:32.072477",
+          "end_time": "2025-09-03T17:29:03.343273",
+          "duration_seconds": 31
+        },
+        {
+          "image_name": "ILSVRC2012_val_00022899.JPEG",
+          "image_index": 35915,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:29:03.343273",
+          "end_time": "2025-09-03T17:29:15.765870",
+          "duration_seconds": 12
+        },
+        {
+          "image_name": "ILSVRC2012_val_00023136.JPEG",
+          "image_index": 35916,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:29:15.765870",
+          "end_time": "2025-09-03T17:31:28.685803",
+          "duration_seconds": 132
+        },
+        {
+          "image_name": "ILSVRC2012_val_00024181.JPEG",
+          "image_index": 35917,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:31:28.685803",
+          "end_time": "2025-09-03T17:32:08.799272",
+          "duration_seconds": 40
+        },
+        {
+          "image_name": "ILSVRC2012_val_00023136.JPEG",
+          "image_index": 35916,
+          "persistent_visit_number": 2,
+          "start_time": "2025-09-03T17:32:08.799272",
+          "end_time": "2025-09-03T17:51:02.047601",
+          "duration_seconds": 1133
+        },
+        {
+          "image_name": "ILSVRC2012_val_00024181.JPEG",
+          "image_index": 35917,
+          "persistent_visit_number": 2,
+          "start_time": "2025-09-03T17:51:02.047601",
+          "end_time": "2025-09-03T17:51:31.449897",
+          "duration_seconds": 29
+        },
+        {
+          "image_name": "ILSVRC2012_val_00026135.JPEG",
+          "image_index": 35918,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:51:31.449897",
+          "end_time": "2025-09-03T17:52:11.815068",
+          "duration_seconds": 40
+        },
+        {
+          "image_name": "ILSVRC2012_val_00026844.JPEG",
+          "image_index": 35919,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:52:11.815069",
+          "end_time": "2025-09-03T17:52:25.161507",
+          "duration_seconds": 13
+        },
+        {
+          "image_name": "ILSVRC2012_val_00029034.JPEG",
+          "image_index": 35920,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:52:25.161507",
+          "end_time": "2025-09-03T17:52:54.126351",
+          "duration_seconds": 28
+        },
+        {
+          "image_name": "ILSVRC2012_val_00029602.JPEG",
+          "image_index": 35921,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:52:54.126352",
+          "end_time": "2025-09-03T17:53:20.689697",
+          "duration_seconds": 26
+        },
+        {
+          "image_name": "ILSVRC2012_val_00030150.JPEG",
+          "image_index": 35922,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:53:20.689697",
+          "end_time": "2025-09-03T17:54:01.077501",
+          "duration_seconds": 40
+        },
+        {
+          "image_name": "ILSVRC2012_val_00030498.JPEG",
+          "image_index": 35923,
+          "persistent_visit_number": 1,
+          "start_time": "2025-09-03T17:54:01.077501",
+          "end_time": "2025-09-03T17:54:47.603100",
+          "duration_seconds": 46
+        }
+      ]
+    }
+  ],
+  "end_time": "2025-09-03T17:54:55.609236"
+}

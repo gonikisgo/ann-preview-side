@@ -1,0 +1,244 @@
+{
+  "session_id": "20251102_120641",
+  "username": "richard",
+  "start_time": "2025-11-02T12:06:41.651629",
+  "class_sessions": [
+    {
+      "class_id": "823",
+      "class_name": "stethoscope",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2025-11-02T12:06:49.862958",
+      "end_time": "2025-11-02T12:07:22.104367",
+      "duration_seconds": 32,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "426",
+      "class_name": "barometer",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-11-02T12:07:22.152487",
+      "end_time": "2025-11-02T12:08:07.986835",
+      "duration_seconds": 45,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "769",
+      "class_name": "rule, ruler",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-11-02T12:08:08.012003",
+      "end_time": "2025-11-02T12:08:10.539847",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "426",
+      "class_name": "barometer",
+      "visit_number": 2,
+      "persistent_visit_number": 3,
+      "start_time": "2025-11-02T12:08:10.569377",
+      "end_time": "2025-11-02T12:13:39.583370",
+      "duration_seconds": 329,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "769",
+      "class_name": "rule, ruler",
+      "visit_number": 2,
+      "persistent_visit_number": 3,
+      "start_time": "2025-11-02T12:13:39.610047",
+      "end_time": "2025-11-02T12:14:36.944169",
+      "duration_seconds": 57,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-11-02T12:14:20.862550",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00016267.JPEG",
+            "image_index": 38469,
+            "persistent_visit_number": 2
+          }
+        },
+        {
+          "timestamp": "2025-11-02T12:14:30.929920",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00016267.JPEG",
+            "duration_seconds": 10
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00016267.JPEG",
+          "image_index": 38469,
+          "persistent_visit_number": 2,
+          "start_time": "2025-11-02T12:14:20.827119",
+          "end_time": "2025-11-02T12:14:30.929920",
+          "duration_seconds": 10
+        }
+      ]
+    },
+    {
+      "class_id": "685",
+      "class_name": "odometer, hodometer, mileometer, milometer",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-11-02T12:14:36.979315",
+      "end_time": "2025-11-02T12:14:56.218724",
+      "duration_seconds": 19,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "778",
+      "class_name": "scale, weighing machine",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-11-02T12:14:56.252087",
+      "end_time": "2025-11-02T12:15:15.544572",
+      "duration_seconds": 19,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "704",
+      "class_name": "parking meter",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-11-02T12:15:15.577816",
+      "end_time": "2025-11-02T12:16:46.898933",
+      "duration_seconds": 91,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2025-11-02T12:16:25.539139",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00021293.JPEG",
+            "image_index": 35220,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2025-11-02T12:16:44.182881",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00021293.JPEG",
+            "duration_seconds": 18
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00021293.JPEG",
+          "image_index": 35220,
+          "persistent_visit_number": 1,
+          "start_time": "2025-11-02T12:16:25.505714",
+          "end_time": "2025-11-02T12:16:44.182881",
+          "duration_seconds": 18
+        }
+      ]
+    },
+    {
+      "class_id": "798",
+      "class_name": "slide rule, slipstick",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-11-02T12:16:46.934589",
+      "end_time": "2025-11-02T12:17:39.833635",
+      "duration_seconds": 52,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "438",
+      "class_name": "beaker",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-11-02T12:17:39.850565",
+      "end_time": "2025-11-02T12:17:42.632555",
+      "duration_seconds": 2,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "712",
+      "class_name": "Petri dish",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-11-02T12:17:42.665733",
+      "end_time": "2025-11-02T12:18:10.590620",
+      "duration_seconds": 27,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "438",
+      "class_name": "beaker",
+      "visit_number": 2,
+      "persistent_visit_number": 3,
+      "start_time": "2025-11-02T12:18:10.624148",
+      "end_time": "2025-11-02T12:19:11.112255",
+      "duration_seconds": 60,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "647",
+      "class_name": "measuring cup",
+      "visit_number": 1,
+      "persistent_visit_number": 2,
+      "start_time": "2025-11-02T12:19:11.137632",
+      "end_time": "2025-11-02T12:19:29.299922",
+      "duration_seconds": 18,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2025-11-02T12:19:29.302001"
+}

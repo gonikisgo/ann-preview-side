@@ -1,0 +1,217 @@
+{
+  "session_id": "20260312_083606",
+  "username": "savinarm",
+  "start_time": "2026-03-12T08:36:06.258030",
+  "class_sessions": [
+    {
+      "class_id": "348",
+      "class_name": "ram, tup",
+      "visit_number": 1,
+      "persistent_visit_number": 10,
+      "start_time": "2026-03-12T08:36:12.225196",
+      "end_time": "2026-03-12T10:07:05.718227",
+      "duration_seconds": 5453,
+      "grid_annotations": 0,
+      "grid_deannotations": 2,
+      "detail_views": 3,
+      "activities": [
+        {
+          "timestamp": "2026-03-12T09:23:54.878653",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025910.JPEG",
+            "image_index": 17425,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2026-03-12T09:28:27.585705",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00025910.JPEG",
+            "duration_seconds": 272
+          }
+        },
+        {
+          "timestamp": "2026-03-12T09:42:20.754219",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00035280.JPEG",
+            "image_index": 17430,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2026-03-12T09:43:51.849036",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00035280.JPEG",
+            "duration_seconds": 91
+          }
+        },
+        {
+          "timestamp": "2026-03-12T09:43:55.276347",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00035372.JPEG",
+            "image_index": 17431,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2026-03-12T09:44:42.350450",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00035372.JPEG",
+            "duration_seconds": 47
+          }
+        },
+        {
+          "timestamp": "2026-03-12T09:47:53.772272",
+          "activity_type": "grid_deannotation",
+          "details": {
+            "image_name": "ILSVRC2012_val_00035280.JPEG"
+          }
+        },
+        {
+          "timestamp": "2026-03-12T09:47:53.772286",
+          "activity_type": "grid_deannotation",
+          "details": {
+            "image_name": "ILSVRC2012_val_00035372.JPEG"
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00025910.JPEG",
+          "image_index": 17425,
+          "persistent_visit_number": 1,
+          "start_time": "2026-03-12T09:23:54.865805",
+          "end_time": "2026-03-12T09:28:27.585700",
+          "duration_seconds": 272
+        },
+        {
+          "image_name": "ILSVRC2012_val_00035280.JPEG",
+          "image_index": 17430,
+          "persistent_visit_number": 1,
+          "start_time": "2026-03-12T09:42:20.736214",
+          "end_time": "2026-03-12T09:43:51.849034",
+          "duration_seconds": 91
+        },
+        {
+          "image_name": "ILSVRC2012_val_00035372.JPEG",
+          "image_index": 17431,
+          "persistent_visit_number": 1,
+          "start_time": "2026-03-12T09:43:55.257855",
+          "end_time": "2026-03-12T09:44:42.350446",
+          "duration_seconds": 47
+        }
+      ]
+    },
+    {
+      "class_id": "353",
+      "class_name": "gazelle",
+      "visit_number": 1,
+      "persistent_visit_number": 1,
+      "start_time": "2026-03-12T10:07:05.724282",
+      "end_time": "2026-03-12T10:07:07.214523",
+      "duration_seconds": 1,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "348",
+      "class_name": "ram, tup",
+      "visit_number": 2,
+      "persistent_visit_number": 11,
+      "start_time": "2026-03-12T10:07:07.219976",
+      "end_time": "2026-03-12T15:14:58.390252",
+      "duration_seconds": 18471,
+      "grid_annotations": 0,
+      "grid_deannotations": 1,
+      "detail_views": 1,
+      "activities": [
+        {
+          "timestamp": "2026-03-12T10:11:37.050538",
+          "activity_type": "detail_view_open",
+          "details": {
+            "image_name": "ILSVRC2012_val_00040411.JPEG",
+            "image_index": 17435,
+            "persistent_visit_number": 1
+          }
+        },
+        {
+          "timestamp": "2026-03-12T10:52:08.825715",
+          "activity_type": "detail_view_close",
+          "details": {
+            "image_name": "ILSVRC2012_val_00040411.JPEG",
+            "duration_seconds": 2431
+          }
+        },
+        {
+          "timestamp": "2026-03-12T10:52:19.115110",
+          "activity_type": "grid_deannotation",
+          "details": {
+            "image_name": "ILSVRC2012_val_00040411.JPEG"
+          }
+        }
+      ],
+      "image_sessions": [
+        {
+          "image_name": "ILSVRC2012_val_00040411.JPEG",
+          "image_index": 17435,
+          "persistent_visit_number": 1,
+          "start_time": "2026-03-12T10:11:37.035116",
+          "end_time": "2026-03-12T10:52:08.825709",
+          "duration_seconds": 2431
+        }
+      ]
+    },
+    {
+      "class_id": "353",
+      "class_name": "gazelle",
+      "visit_number": 2,
+      "persistent_visit_number": 2,
+      "start_time": "2026-03-12T15:14:58.399288",
+      "end_time": "2026-03-12T15:47:06.786611",
+      "duration_seconds": 1928,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "349",
+      "class_name": "bighorn, bighorn sheep, cimarron, Rocky Mountain bighorn, Rocky Mountain sheep, Ovis canadensis",
+      "visit_number": 1,
+      "persistent_visit_number": 9,
+      "start_time": "2026-03-12T15:47:06.792907",
+      "end_time": "2026-03-12T15:54:41.128256",
+      "duration_seconds": 454,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    },
+    {
+      "class_id": "353",
+      "class_name": "gazelle",
+      "visit_number": 3,
+      "persistent_visit_number": 3,
+      "start_time": "2026-03-12T15:54:41.135433",
+      "end_time": "2026-03-12T16:35:33.155191",
+      "duration_seconds": 2452,
+      "grid_annotations": 0,
+      "grid_deannotations": 0,
+      "detail_views": 0,
+      "activities": [],
+      "image_sessions": []
+    }
+  ],
+  "end_time": "2026-03-12T16:35:33.160157"
+}
