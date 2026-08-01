@@ -17,10 +17,13 @@ An image is listed under every label its reannotation assigned to it, and
 carries only the boxes belonging to that label. Two synthetic labels cover
 the images that no ImageNet class describes:
 
-    -1  "Not sure"       image has at least one uncertain box
-    -2  "No label (OOD)" reannotated_labels is empty — no label at all
+    -1  "Not sure"       image has at least one box marked uncertain
+    -2  "No label (OOD)" nothing was boxed at all
 
-Those two overlap on purpose: an OOD image may still carry uncertain boxes.
+The two mirror the annotator's two actions. "Not sure" boxes an object the
+annotator could not place, so the image still has boxes; "None of ImageNet
+classes" is a verdict on the whole image and leaves it empty. That makes the
+groups disjoint — an image with an uncertain box is Not sure, never OOD.
 
 Usage:  python3 scripts/build_mappings.py [path/to/new_annotations.jsonl]
 """
@@ -131,12 +134,12 @@ def main():
             by_label[UNCERTAIN_LABEL].append(entry(uncertain))
             stats['images_with_uncertain_box'] += 1
 
-        if not labels:
-            # Nothing at all was assigned — not even an uncertain label. Any
-            # boxes such an image carries are uncertain ones.
+        if not boxes:
+            # "None of ImageNet classes": nothing worth boxing, so no labels either.
+            if labels:
+                sys.exit(f'{image} has labels {labels} but no boxes')
             by_label[OOD_LABEL].append(entry(boxes))
             stats['ood_images'] += 1
-            stats['ood_without_boxes'] += 0 if boxes else 1
 
         stats['images'] += 1
         stats['labels_assigned'] += len(positive)
@@ -173,8 +176,7 @@ def main():
     print(f'  boxes                   {stats["boxes"]}')
     print(f'  label assignments       {stats["labels_assigned"]}')
     print(f'  uncertain (-1) images   {stats["images_with_uncertain_box"]}')
-    print(f'  OOD (-2) images         {stats["ood_images"]} '
-          f'({stats["ood_without_boxes"]} of them without any box)')
+    print(f'  OOD (-2) images         {stats["ood_images"]}')
     print(f'  classes with no images  {len(empty)}{" → " + str(empty[:10]) if empty else ""}')
     print(f'Wrote {OUT_LABELS} ({OUT_LABELS.stat().st_size / 1e6:.1f} MB)')
     print(f'Wrote {OUT_IMAGES} ({OUT_IMAGES.stat().st_size / 1e6:.1f} MB)')

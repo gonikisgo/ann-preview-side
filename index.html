@@ -58,12 +58,12 @@
         <div class="special-links" id="specialLinks">
             <span class="special-links-title">Images without a class</span>
             <div class="special-chips">
-                <button class="special-chip" data-label="-2" title="Images left with no label at all">
+                <button class="special-chip" data-label="-2" title="Images marked &quot;None of ImageNet classes&quot; — nothing boxed">
                     <span class="special-chip-code">-2</span>
                     <span class="special-chip-name">No label (OOD)</span>
                     <span class="special-chip-count" id="specialCountOod">…</span>
                 </button>
-                <button class="special-chip" data-label="-1" title="Images with at least one box marked uncertain">
+                <button class="special-chip" data-label="-1" title="Images with at least one box marked &quot;Not sure&quot;">
                     <span class="special-chip-code">-1</span>
                     <span class="special-chip-name">Not sure</span>
                     <span class="special-chip-count" id="specialCountUncertain">…</span>
@@ -173,8 +173,8 @@
 
         // Synthetic labels for images no ImageNet class covers
         const SPECIAL_LABELS = {
-            '-2': 'Images the reannotation left with no label at all — no ImageNet class, and not even an uncertain one (out of distribution).',
-            '-1': 'Images carrying at least one box the annotators marked as uncertain. They can also appear under their regular classes.',
+            '-2': 'Images the annotators marked "None of ImageNet classes" — no object from the 1,000 categories is present, so nothing was boxed at all (out of distribution).',
+            '-1': 'Images with at least one box the annotators marked "Not sure" — an object they could not confidently place. These images can also appear under their regular classes.',
         };
 
         // ── Load JSON once ──
