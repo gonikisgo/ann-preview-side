@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Convert label_to_images.json to its inverse: image_to_annotations.json."""
+"""Convert label_to_images.json to its inverse: image_to_annotations.json.
+
+Both files are normally produced together by build_mappings.py straight from
+new_annotations.jsonl; this stays around for rebuilding the index on its own.
+"""
 
 import json
 import pathlib

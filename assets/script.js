@@ -657,8 +657,8 @@ function renderStatsChart() {
     const maxCount = Math.max(...statsData.map(d => d.count), 1);
     const barW = w / statsData.length;
     const isDark = document.documentElement.dataset.theme !== 'light';
-    const colorLow  = isDark ? '#0b4d2a' : '#b7ecd4';
-    const colorHigh = '#2fbf91';
+    const colorLow  = isDark ? '#5c2c02' : '#ffdcb8';
+    const colorHigh = '#f27405';
     ctx.clearRect(0, 0, w, h);
     statsData.forEach((d, i) => {
         const t = d.count / maxCount;

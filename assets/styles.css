@@ -5,9 +5,9 @@
 }
 
 :root {
-    --accent: #2fbf91;
-    --accent-dark: #0b6b3a;
-    --accent-light: #5de8b9;
+    --accent: #f27405;
+    --accent-dark: #8a4103;
+    --accent-light: #ffb066;
     --bg: #0d1117;
     --surface: #161b22;
     --surface2: #21262d;
@@ -35,7 +35,7 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(ellipse at 60% 40%, #0b3d2e 0%, #0d1117 70%);
+    background: radial-gradient(ellipse at 60% 40%, #3d1f0b 0%, #0d1117 70%);
     z-index: 100;
     transition: opacity 0.4s ease, visibility 0.4s ease;
 }
@@ -69,12 +69,12 @@ html, body {
     border-radius: var(--radius);
     padding: 2rem 2.4rem;
     width: min(480px, 92vw);
-    box-shadow: var(--shadow), 0 0 0 0 rgba(47,191,145,0);
+    box-shadow: var(--shadow), 0 0 0 0 rgba(242,116,5,0);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .search-panel:hover {
     transform: translateY(-3px) scale(1.01);
-    box-shadow: var(--shadow), 0 0 40px rgba(47,191,145,0.18);
+    box-shadow: var(--shadow), 0 0 40px rgba(242,116,5,0.18);
 }
 .search-label {
     display: block;
@@ -171,7 +171,7 @@ html, body {
 }
 .autocomplete-item:hover,
 .autocomplete-item.active {
-    background: rgba(47,191,145,0.12);
+    background: rgba(242,116,5,0.12);
 }
 .autocomplete-item-label {
     color: var(--accent);
@@ -304,6 +304,17 @@ html, body {
     font-weight: 700;
     margin-bottom: 0.3rem;
 }
+.results-note {
+    display: none;
+    max-width: 720px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    border-left: 3px solid var(--accent);
+    padding: 0.1rem 0 0.1rem 0.7rem;
+    margin: 0.5rem 0 0.6rem;
+}
+.results-note.visible { display: block; }
 .results-meta {
     color: var(--text-muted);
     font-size: 0.9rem;
@@ -472,7 +483,7 @@ html, body {
     line-height: 1;
 }
 .img-page-arrow:hover:not(:disabled) {
-    background: rgba(47,191,145,0.15);
+    background: rgba(242,116,5,0.15);
     border-color: var(--accent);
     color: var(--accent);
     transform: scale(1.1);
@@ -619,7 +630,7 @@ html, body {
     --shadow: 0 8px 32px rgba(0,0,0,0.12);
 }
 [data-theme="light"] #hero {
-    background: radial-gradient(ellipse at 60% 40%, #d4f5ea 0%, #f6f8fa 70%);
+    background: radial-gradient(ellipse at 60% 40%, #ffe6d1 0%, #f6f8fa 70%);
 }
 
 /* ─── BBOX FLAG FILTERS ─── */
@@ -706,7 +717,62 @@ html, body {
 .theme-btn:hover {
     color: var(--accent);
     border-color: var(--accent);
-    background: rgba(47,191,145,0.08);
+    background: rgba(242,116,5,0.08);
+}
+
+/* ─── SPECIAL COLLECTIONS (-1 / -2) ─── */
+.special-links {
+    margin-top: 1.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+    width: min(700px, 94vw);
+    box-shadow: var(--shadow);
+}
+.special-links-title {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+}
+.special-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+.special-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 220px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.special-chip:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+.special-chip-code {
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+.special-chip-name { flex: 1; text-align: left; }
+.special-chip-count {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
 }
 
 /* ─── STATS SECTION ─── */
@@ -793,7 +859,7 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(ellipse at 60% 40%, #0b3d2e 0%, #0d1117 70%);
+    background: radial-gradient(ellipse at 60% 40%, #3d1f0b 0%, #0d1117 70%);
     z-index: 200;
     transition: opacity 0.4s ease, visibility 0.4s ease;
     overflow-y: auto;
@@ -847,7 +913,7 @@ html, body {
 }
 .landing-card:hover {
     transform: translateY(-4px) scale(1.01);
-    box-shadow: var(--shadow), 0 0 40px rgba(47,191,145,0.18);
+    box-shadow: var(--shadow), 0 0 40px rgba(242,116,5,0.18);
     border-color: var(--accent);
 }
 .landing-card-icon {
@@ -867,5 +933,5 @@ html, body {
     line-height: 1.55;
 }
 [data-theme="light"] #landing {
-    background: radial-gradient(ellipse at 60% 40%, #d4f5ea 0%, #f6f8fa 70%);
+    background: radial-gradient(ellipse at 60% 40%, #ffe6d1 0%, #f6f8fa 70%);
 }

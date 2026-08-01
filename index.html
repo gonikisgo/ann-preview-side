@@ -55,6 +55,21 @@
             </div>
             <div class="search-error" id="heroError" role="alert" aria-live="polite"></div>
         </div>
+        <div class="special-links" id="specialLinks">
+            <span class="special-links-title">Images without a class</span>
+            <div class="special-chips">
+                <button class="special-chip" data-label="-2" title="Images left with no label at all">
+                    <span class="special-chip-code">-2</span>
+                    <span class="special-chip-name">No label (OOD)</span>
+                    <span class="special-chip-count" id="specialCountOod">…</span>
+                </button>
+                <button class="special-chip" data-label="-1" title="Images with at least one box marked uncertain">
+                    <span class="special-chip-code">-1</span>
+                    <span class="special-chip-name">Not sure</span>
+                    <span class="special-chip-count" id="specialCountUncertain">…</span>
+                </button>
+            </div>
+        </div>
         <div class="stats-section" id="statsSection">
             <div class="stats-title">Dataset Overview &mdash; Images per Class (0–999)</div>
             <div class="stats-loading" id="statsLoading">Loading statistics…</div>
@@ -107,6 +122,7 @@
     <!-- ── RESULTS ── -->
     <main id="results">
         <div class="results-heading" id="resultsHeading"></div>
+        <div class="results-note" id="resultsNote"></div>
         <div class="results-meta" id="resultsMeta"></div>
         <div class="image-grid" id="imageGrid"></div>
     </main>
@@ -154,6 +170,12 @@
         let hoverTimeout = null;
         let imgObserver = null; // IntersectionObserver for lazy loading
         let statsData = null;   // per-class stats for chart
+
+        // Synthetic labels for images no ImageNet class covers
+        const SPECIAL_LABELS = {
+            '-2': 'Images the reannotation left with no label at all — no ImageNet class, and not even an uncertain one (out of distribution).',
+            '-1': 'Images carrying at least one box the annotators marked as uncertain. They can also appear under their regular classes.',
+        };
 
         // ── Load JSON once ──
         async function ensureData() {
@@ -247,6 +269,9 @@
             // Heading
             document.getElementById('resultsHeading').textContent =
                 'Label ' + entry.label + ': ' + entry.class_name;
+            const note = document.getElementById('resultsNote');
+            note.textContent = SPECIAL_LABELS[entry.label] || '';
+            note.classList.toggle('visible', Boolean(SPECIAL_LABELS[entry.label]));
             document.getElementById('resultsMeta').innerHTML =
                 '<strong>' + currentImages.length + '</strong> image' +
                 (currentImages.length !== 1 ? 's' : '');
@@ -542,6 +567,9 @@
                 ['Original class name', imgObj.original_class_name || '—'],
                 ['Original class', imgObj.original_class || '—'],
             ];
+            if (imgObj.signed_category) {
+                rows.push(['Reannotation category', imgObj.signed_category]);
+            }
             let html = rows.map(([k, v]) =>
                 '<div class="img-page-meta-row">' +
                 '<span class="img-page-meta-key">' + escHtml(k) + '</span>' +
@@ -785,6 +813,25 @@
             document.getElementById('heroError').textContent = '';
         }
 
+        // ── Special collections (-1 / -2) ──
+        function updateSpecialCounts() {
+            if (!labelData) return;
+            const counts = {
+                specialCountOod: (labelData['-2']?.images || []).length,
+                specialCountUncertain: (labelData['-1']?.images || []).length,
+            };
+            for (const [id, n] of Object.entries(counts)) {
+                document.getElementById(id).textContent = n.toLocaleString();
+            }
+        }
+
+        document.getElementById('specialLinks').addEventListener('click', async e => {
+            const chip = e.target.closest('.special-chip');
+            if (!chip) return;
+            document.getElementById('heroInput').value = chip.dataset.label;
+            await doSearch(chip.dataset.label, document.getElementById('heroError'));
+        });
+
         // ── Landing → Annotation Preview ──
         document.getElementById('landingAnnotation').addEventListener('click', () => {
             showView('hero');
@@ -922,6 +969,7 @@
                     count: entry ? (entry.images || []).length : 0
                 });
             }
+            updateSpecialCounts();
             document.getElementById('statsLoading').style.display = 'none';
             const canvas = document.getElementById('statsCanvas');
             canvas.style.display = 'block';
@@ -949,8 +997,8 @@
             const maxCount = Math.max(...statsData.map(d => d.count), 1);
             const barW = w / statsData.length;
             const isDark = document.documentElement.dataset.theme !== 'light';
-            const colorLow  = isDark ? '#0b4d2a' : '#b7ecd4';
-            const colorHigh = '#2fbf91';
+            const colorLow  = isDark ? '#5c2c02' : '#ffdcb8';
+            const colorHigh = '#f27405';
             ctx.clearRect(0, 0, w, h);
             statsData.forEach((d, i) => {
                 const t = d.count / maxCount;
