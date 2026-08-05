@@ -125,6 +125,19 @@
         <div class="results-note" id="resultsNote"></div>
         <div class="results-meta" id="resultsMeta"></div>
         <div class="image-grid" id="imageGrid"></div>
+
+        <!-- Images that were originally this ImageNet class but are now labeled otherwise -->
+        <section class="reassigned-section" id="reassignedSection">
+            <hr class="section-separator">
+            <div class="reassigned-heading-row">
+                <div class="reassigned-heading" id="reassignedHeading"></div>
+                <button class="reassigned-toggle" id="reassignedToggle" type="button"
+                        aria-expanded="true" aria-controls="reassignedGrid"></button>
+            </div>
+            <div class="reassigned-note" id="reassignedNote"></div>
+            <div class="reassigned-breakdown" id="reassignedBreakdown"></div>
+            <div class="image-grid" id="reassignedGrid"></div>
+        </section>
     </main>
 
     <!-- ── IMAGE PAGE ── -->
@@ -165,6 +178,11 @@
         let imageAnnotationIndex = null; // Map: filename → [{label, class_name, bboxes}] (precomputed)
         const visibleFlags = new Set(['none', 'crowd', 'reflected', 'rendition', 'text']);
         let currentImages = []; // images for current search result
+        let reassignedImages = []; // originally this class, now annotated as something else
+        let navImages = [];     // currentImages + reassignedImages — image page navigation order
+        let originalClassIndex = null; // Map: wnid → Map(filename → {image, original_class, original_class_name})
+        let sortedWnids = [];   // wnid of ImageNet label i at index i
+        let reassignedCollapsed = localStorage.getItem('reassignedCollapsed') === '1';
         let currentEntry = null;
         let currentImageIndex = -1; // index of currently viewed image on image page
         let hoverTimeout = null;
@@ -191,6 +209,7 @@
                 labelData = rawLabel;
                 // Convert plain object to Map for O(1) lookups
                 imageAnnotationIndex = new Map(Object.entries(rawIndex));
+                buildOriginalClassIndex();
                 buildStatsData();
                 return true;
             } catch (e) {
@@ -226,6 +245,70 @@
             }
 
             return null;
+        }
+
+        // ── Original ImageNet class index ──
+        // Every ImageNet class started with the same 50 validation images. Group all
+        // images by the class they came from so a class page can show the ones that
+        // were reannotated as something else. ImageNet label i is the i-th wnid in
+        // alphabetical order, so sorting the 1,000 original classes recovers
+        // label → wnid without an extra mapping file.
+        function buildOriginalClassIndex() {
+            originalClassIndex = new Map();
+            for (const entry of Object.values(labelData)) {
+                for (const imgObj of entry.images || []) {
+                    if (!imgObj || !imgObj.image || !imgObj.original_class) continue;
+                    let bucket = originalClassIndex.get(imgObj.original_class);
+                    if (!bucket) {
+                        bucket = new Map();
+                        originalClassIndex.set(imgObj.original_class, bucket);
+                    }
+                    // The same image can appear under several labels — keep it once
+                    if (!bucket.has(imgObj.image)) {
+                        bucket.set(imgObj.image, {
+                            image:               imgObj.image,
+                            original_class:      imgObj.original_class,
+                            original_class_name: imgObj.original_class_name || '',
+                        });
+                    }
+                }
+            }
+            sortedWnids = [...originalClassIndex.keys()].sort();
+        }
+
+        // Sort key that keeps the synthetic labels (-1, -2) after the real classes
+        function labelSortKey(label) {
+            const n = Number(label);
+            return Number.isFinite(n) ? (n >= 0 ? n : 10000 - n) : 20000;
+        }
+
+        // ── Images that started as this class but ended up labeled otherwise ──
+        function buildReassignedImages(entry) {
+            if (!originalClassIndex) return [];
+            const label = Number(entry.label);
+            if (!Number.isInteger(label) || label < 0 || label >= sortedWnids.length) return [];
+            const bucket = originalClassIndex.get(sortedWnids[label]);
+            if (!bucket) return [];
+
+            const kept = new Set((entry.images || []).map(o => o.image));
+            const out = [];
+            for (const imgObj of bucket.values()) {
+                if (kept.has(imgObj.image)) continue;
+                const annotations = (imageAnnotationIndex && imageAnnotationIndex.get(imgObj.image)) || [];
+                out.push({
+                    ...imgObj,
+                    assignedLabels: annotations.map(a => ({ label: a.label, class_name: a.class_name || '' })),
+                    // Boxes from every label this image now carries
+                    bboxes: annotations.flatMap(a => a.bboxes || []),
+                });
+            }
+            // Group images that ended up in the same class together
+            out.sort((a, b) => {
+                const ka = labelSortKey(a.assignedLabels[0]?.label ?? Infinity);
+                const kb = labelSortKey(b.assignedLabels[0]?.label ?? Infinity);
+                return ka !== kb ? ka - kb : a.image.localeCompare(b.image);
+            });
+            return out;
         }
 
         // ── View management ──
@@ -265,6 +348,9 @@
         function renderResults(entry) {
             currentEntry = entry;
             currentImages = entry.images || [];
+            reassignedImages = buildReassignedImages(entry);
+            // Image page walks the class images first, then the reassigned ones
+            navImages = currentImages.concat(reassignedImages);
 
             // Heading
             document.getElementById('resultsHeading').textContent =
@@ -281,47 +367,156 @@
 
             if (currentImages.length === 0) {
                 grid.innerHTML = '<div class="info-msg">No images for this class.</div>';
-                return;
+            } else {
+                currentImages.forEach((imgObj, i) => grid.appendChild(createImageCard(imgObj, i)));
             }
 
-            const observer = getImgObserver();
-            currentImages.forEach((imgObj, i) => {
-                const card = document.createElement('div');
-                card.className = 'image-card';
-                card.dataset.index = i;
-
-                const img = document.createElement('img');
-                // Use IntersectionObserver lazy loading with prefetch ahead of viewport
-                img.dataset.src = imageUrl(imgObj);
-                img.alt = imgObj.original_class_name || entry.class_name;
-                observer.observe(img);
-
-                const bboxLayer = document.createElement('div');
-                bboxLayer.className = 'bbox-layer';
-
-                const hoverInfo = document.createElement('div');
-                hoverInfo.className = 'card-hover-info';
-                hoverInfo.innerHTML =
-                    '<div class="card-filename">' + escHtml(imgObj.image) + '</div>';
-
-                card.appendChild(img);
-                card.appendChild(bboxLayer);
-                card.appendChild(hoverInfo);
-                grid.appendChild(card);
-
-                card.addEventListener('click', () => openImagePage(i));
-                card.addEventListener('mouseenter', () => {
-                    hoverTimeout = setTimeout(() => showHoverPreview(imgObj), 1000);
-                });
-                card.addEventListener('mouseleave', () => hideHoverPreview());
-
-                // Draw bboxes when image loads
-                img.addEventListener('load', () => drawCardBbox(card, img, bboxLayer, imgObj));
-                if (img.complete) drawCardBbox(card, img, bboxLayer, imgObj);
-            });
+            renderReassignedSection(entry);
             updateCardVisibility();
             updateFlagCounts(currentImages);
         }
+
+        // ── One grid card; index points into navImages ──
+        function createImageCard(imgObj, index) {
+            const card = document.createElement('div');
+            card.className = 'image-card';
+            card.dataset.index = index;
+
+            const img = document.createElement('img');
+            // Use IntersectionObserver lazy loading with prefetch ahead of viewport
+            img.dataset.src = imageUrl(imgObj);
+            img.alt = imgObj.original_class_name || (currentEntry && currentEntry.class_name) || '';
+            getImgObserver().observe(img);
+
+            const bboxLayer = document.createElement('div');
+            bboxLayer.className = 'bbox-layer';
+
+            const hoverInfo = document.createElement('div');
+            hoverInfo.className = 'card-hover-info';
+            hoverInfo.innerHTML =
+                '<div class="card-filename">' + escHtml(imgObj.image) + '</div>';
+
+            card.appendChild(img);
+            card.appendChild(bboxLayer);
+            card.appendChild(hoverInfo);
+            if (imgObj.assignedLabels) card.appendChild(createAssignedLabelStrip(imgObj));
+
+            card.addEventListener('click', () => openImagePage(index));
+            card.addEventListener('mouseenter', () => {
+                hoverTimeout = setTimeout(() => showHoverPreview(imgObj), 1000);
+            });
+            card.addEventListener('mouseleave', () => hideHoverPreview());
+
+            // Draw bboxes when image loads
+            img.addEventListener('load', () => drawCardBbox(card, img, bboxLayer, imgObj));
+            if (img.complete) drawCardBbox(card, img, bboxLayer, imgObj);
+            return card;
+        }
+
+        // Chips naming the classes a reassigned image now belongs to
+        function createAssignedLabelStrip(imgObj) {
+            const strip = document.createElement('div');
+            strip.className = 'card-labels';
+            if (!imgObj.assignedLabels.length) {
+                strip.innerHTML = '<span class="card-label-chip card-label-chip-plain">no label</span>';
+                return strip;
+            }
+            imgObj.assignedLabels.forEach(a => {
+                const chip = document.createElement('button');
+                chip.className = 'card-label-chip';
+                chip.type = 'button';
+                chip.title = 'Open label ' + a.label + ': ' + a.class_name;
+                chip.innerHTML =
+                    '<span class="card-label-chip-code">' + escHtml(a.label) + '</span>' +
+                    '<span class="card-label-chip-name">' + escHtml(a.class_name) + '</span>';
+                chip.addEventListener('click', e => {
+                    e.stopPropagation();
+                    hideHoverPreview();
+                    document.getElementById('headerInput').value = a.label;
+                    doSearch(a.label, document.getElementById('header-error'));
+                });
+                strip.appendChild(chip);
+            });
+            return strip;
+        }
+
+        // ── "Originally this class" section ──
+        function renderReassignedSection(entry) {
+            const section = document.getElementById('reassignedSection');
+            const grid = document.getElementById('reassignedGrid');
+            grid.innerHTML = '';
+            document.getElementById('reassignedBreakdown').innerHTML = '';
+
+            if (!reassignedImages.length) {
+                section.classList.remove('visible');
+                return;
+            }
+
+            const wnid = sortedWnids[Number(entry.label)];
+            const originalName = reassignedImages[0].original_class_name || entry.class_name;
+            const originalTotal = originalClassIndex.get(wnid).size;
+            const kept = originalTotal - reassignedImages.length;
+
+            document.getElementById('reassignedHeading').textContent =
+                'Originally ' + originalName + ' — reannotated as other classes';
+            document.getElementById('reassignedNote').innerHTML =
+                '<strong>' + reassignedImages.length + '</strong> of the ' + originalTotal +
+                ' images ImageNet originally assigned to class ' + escHtml(entry.label) +
+                ' (<code>' + escHtml(wnid) + '</code>) are no longer labeled ' + escHtml(entry.label) +
+                '. They are shown below with the classes they now carry' +
+                (kept > 0 ? '; the other ' + kept + ' appear above.' : '.');
+
+            // Where did they go? — one chip per destination class
+            const counts = new Map();
+            for (const imgObj of reassignedImages) {
+                for (const a of imgObj.assignedLabels) {
+                    const cur = counts.get(a.label);
+                    if (cur) cur.count++;
+                    else counts.set(a.label, { label: a.label, class_name: a.class_name, count: 1 });
+                }
+            }
+            const breakdown = [...counts.values()].sort((a, b) =>
+                b.count - a.count || labelSortKey(a.label) - labelSortKey(b.label));
+            document.getElementById('reassignedBreakdown').innerHTML = breakdown.map(d =>
+                '<button class="reassigned-chip" type="button" data-label="' + escHtml(d.label) + '">' +
+                '<span class="reassigned-chip-code">' + escHtml(d.label) + '</span>' +
+                escHtml(d.class_name) +
+                '<span class="reassigned-chip-count">' + d.count + '</span>' +
+                '</button>'
+            ).join('');
+
+            const offset = currentImages.length;
+            reassignedImages.forEach((imgObj, i) => grid.appendChild(createImageCard(imgObj, offset + i)));
+            section.classList.add('visible');
+            applyReassignedCollapsed();
+        }
+
+        // ── Collapse / expand the reassigned grid (preference is remembered) ──
+        function applyReassignedCollapsed() {
+            const section = document.getElementById('reassignedSection');
+            const btn = document.getElementById('reassignedToggle');
+            section.classList.toggle('collapsed', reassignedCollapsed);
+            btn.setAttribute('aria-expanded', String(!reassignedCollapsed));
+            btn.innerHTML = '<span class="reassigned-toggle-chevron">&#9662;</span>' +
+                (reassignedCollapsed
+                    ? 'Show ' + reassignedImages.length + ' image' + (reassignedImages.length !== 1 ? 's' : '')
+                    : 'Hide images');
+        }
+
+        document.getElementById('reassignedToggle').addEventListener('click', () => {
+            reassignedCollapsed = !reassignedCollapsed;
+            localStorage.setItem('reassignedCollapsed', reassignedCollapsed ? '1' : '0');
+            applyReassignedCollapsed();
+            // Cards laid out while hidden have no size — redraw their boxes once shown
+            if (!reassignedCollapsed) requestAnimationFrame(refreshAllCardBboxes);
+        });
+
+        document.getElementById('reassignedBreakdown').addEventListener('click', e => {
+            const chip = e.target.closest('.reassigned-chip');
+            if (!chip) return;
+            document.getElementById('headerInput').value = chip.dataset.label;
+            doSearch(chip.dataset.label, document.getElementById('header-error'));
+        });
 
         // ── Bbox flag filter ──
         function imagePassesFilter(imgObj) {
@@ -332,13 +527,16 @@
         }
 
         function updateCardVisibility() {
-            const grid = document.getElementById('imageGrid');
             let visible = 0;
-            grid.querySelectorAll('.image-card').forEach(card => {
-                const imgObj = currentImages[Number(card.dataset.index)];
+            document.querySelectorAll('#imageGrid .image-card').forEach(card => {
+                const imgObj = navImages[Number(card.dataset.index)];
                 const show = !imgObj || imagePassesFilter(imgObj);
                 card.style.display = show ? '' : 'none';
                 if (show) visible++;
+            });
+            document.querySelectorAll('#reassignedGrid .image-card').forEach(card => {
+                const imgObj = navImages[Number(card.dataset.index)];
+                card.style.display = (!imgObj || imagePassesFilter(imgObj)) ? '' : 'none';
             });
             const total = currentImages.length;
             document.getElementById('resultsMeta').innerHTML =
@@ -464,11 +662,10 @@
 
         // ── Redraw all card bboxes ──
         function refreshAllCardBboxes() {
-            const grid = document.getElementById('imageGrid');
-            const cards = grid.querySelectorAll('.image-card');
+            const cards = document.querySelectorAll('#imageGrid .image-card, #reassignedGrid .image-card');
             cards.forEach(card => {
                 const i = Number(card.dataset.index);
-                const imgObj = currentImages[i];
+                const imgObj = navImages[i];
                 if (!imgObj) return;
                 const img = card.querySelector('img');
                 const layer = card.querySelector('.bbox-layer');
@@ -521,7 +718,7 @@
         }
 
         function navigateImagePage(index) {
-            if (index < 0 || index >= currentImages.length) return;
+            if (index < 0 || index >= navImages.length) return;
             currentImageIndex = index;
             const url = new URL(window.location.href);
             url.searchParams.set('img', index);
@@ -531,7 +728,7 @@
         }
 
         function renderImagePage(index) {
-            const imgObj = currentImages[index];
+            const imgObj = navImages[index];
             if (!imgObj) return;
             currentImageIndex = index;
 
@@ -543,9 +740,11 @@
             layer.innerHTML = '';
 
             document.getElementById('imgPagePrev').disabled = index <= 0;
-            document.getElementById('imgPageNext').disabled = index >= currentImages.length - 1;
-            document.getElementById('imgPageCounter').textContent =
-                'Image ' + (index + 1) + ' / ' + currentImages.length;
+            document.getElementById('imgPageNext').disabled = index >= navImages.length - 1;
+            document.getElementById('imgPageCounter').textContent = index < currentImages.length
+                ? 'Image ' + (index + 1) + ' / ' + currentImages.length
+                : 'Reannotated elsewhere — image ' + (index - currentImages.length + 1) +
+                  ' / ' + reassignedImages.length;
 
             renderImagePageMeta(document.getElementById('imgPageMeta'), imgObj);
 
@@ -569,6 +768,11 @@
             ];
             if (imgObj.signed_category) {
                 rows.push(['Reannotation category', imgObj.signed_category]);
+            }
+            if (imgObj.assignedLabels) {
+                rows.push(['Now labeled', imgObj.assignedLabels.length
+                    ? imgObj.assignedLabels.map(a => a.label + ': ' + a.class_name).join(', ')
+                    : '—']);
             }
             let html = rows.map(([k, v]) =>
                 '<div class="img-page-meta-row">' +
@@ -864,7 +1068,7 @@
             if (imagePage.classList.contains('visible') && currentImageIndex >= 0) {
                 const img = document.getElementById('imgPageImg');
                 const layer = document.getElementById('imgPageBboxLayer');
-                const imgObj = currentImages[currentImageIndex];
+                const imgObj = navImages[currentImageIndex];
                 if (imgObj) drawImagePageBbox(img, layer, imgObj);
             }
         }
@@ -885,7 +1089,7 @@
             redrawAllBboxes();
             const imagePage = document.getElementById('image-page');
             if (imagePage.classList.contains('visible') && currentImageIndex >= 0) {
-                const imgObj = currentImages[currentImageIndex];
+                const imgObj = navImages[currentImageIndex];
                 if (imgObj) renderImagePageMeta(document.getElementById('imgPageMeta'), imgObj);
             }
         });
@@ -924,7 +1128,7 @@
             if (currentImageIndex > 0) navigateImagePage(currentImageIndex - 1);
         });
         document.getElementById('imgPageNext').addEventListener('click', () => {
-            if (currentImageIndex < currentImages.length - 1) navigateImagePage(currentImageIndex + 1);
+            if (currentImageIndex < navImages.length - 1) navigateImagePage(currentImageIndex + 1);
         });
         document.addEventListener('keydown', e => {
             const imagePage = document.getElementById('image-page');
@@ -936,7 +1140,7 @@
                 if (currentImageIndex > 0) navigateImagePage(currentImageIndex - 1);
             } else if (e.key === 'ArrowRight') {
                 e.preventDefault();
-                if (currentImageIndex < currentImages.length - 1) navigateImagePage(currentImageIndex + 1);
+                if (currentImageIndex < navImages.length - 1) navigateImagePage(currentImageIndex + 1);
             }
         });
 
@@ -1062,7 +1266,7 @@
             if (imagePage.classList.contains('visible') && currentImageIndex >= 0) {
                 const img = document.getElementById('imgPageImg');
                 const layer = document.getElementById('imgPageBboxLayer');
-                const imgObj = currentImages[currentImageIndex];
+                const imgObj = navImages[currentImageIndex];
                 if (imgObj) drawImagePageBbox(img, layer, imgObj);
             }
         });
@@ -1089,7 +1293,7 @@
 
             if (imgParam !== null) {
                 const index = parseInt(imgParam, 10);
-                if (!isNaN(index) && index >= 0 && index < currentImages.length) {
+                if (!isNaN(index) && index >= 0 && index < navImages.length) {
                     renderImagePage(index);
                     showView('image');
                     return;
@@ -1131,7 +1335,7 @@
 
             if (imgParam !== null) {
                 const index = parseInt(imgParam, 10);
-                if (!isNaN(index) && index >= 0 && index < currentImages.length) {
+                if (!isNaN(index) && index >= 0 && index < navImages.length) {
                     renderImagePage(index);
                     showView('image');
                     return;
