@@ -456,6 +456,14 @@
             const originalName = reassignedImages[0].original_class_name || entry.class_name;
             const originalTotal = originalClassIndex.get(wnid).size;
             const kept = originalTotal - reassignedImages.length;
+            // The grid above can also hold images from other original classes, so name
+            // both counts whenever they differ
+            let keptNote = '.';
+            if (kept > 0) {
+                keptNote = currentImages.length > kept
+                    ? '; the other ' + kept + ' appear among the ' + currentImages.length + ' images above.'
+                    : '; the other ' + kept + ' appear above.';
+            }
 
             document.getElementById('reassignedHeading').textContent =
                 'Originally ' + originalName + ' — reannotated as other classes';
@@ -463,8 +471,7 @@
                 '<strong>' + reassignedImages.length + '</strong> of the ' + originalTotal +
                 ' images ImageNet originally assigned to class ' + escHtml(entry.label) +
                 ' (<code>' + escHtml(wnid) + '</code>) are no longer labeled ' + escHtml(entry.label) +
-                '. They are shown below with the classes they now carry' +
-                (kept > 0 ? '; the other ' + kept + ' appear above.' : '.');
+                '. They are shown below with the classes they now carry' + keptNote;
 
             // Where did they go? — one chip per destination class
             const counts = new Map();
